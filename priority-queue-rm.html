@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Priority Queue - SBI AI Companion RM</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://code.iconify.design/iconify-icon/1.0.7/iconify-icon.min.js"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <script src="navigation.js"></script>
+    <style>
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background-color: #080C10;
+            color: #FFFFFF;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        .glass-card {
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            backdrop-filter: blur(12px);
+        }
+
+        .teal-accent { color: #14B8A6; }
+        .teal-bg { background: #14B8A6; }
+        .teal-gradient { background: linear-gradient(135deg, #14B8A6 0%, #0D9488 100%); }
+        
+        .priority-high { color: #EF4444; background: rgba(239, 68, 68, 0.1); border: 1px solid rgba(239, 68, 68, 0.2); }
+        .priority-med { color: #F59E0B; background: rgba(245, 158, 11, 0.1); border: 1px solid rgba(245, 158, 11, 0.2); }
+        .priority-low { color: #3B82F6; background: rgba(59, 130, 246, 0.1); border: 1px solid rgba(59, 130, 246, 0.2); }
+
+        ::-webkit-scrollbar { display: none; }
+
+        .chip-active {
+            background: #14B8A6;
+            color: #FFFFFF;
+            border-color: #14B8A6;
+        }
+
+        .action-btn-gray {
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            color: #9CA3AF;
+        }
+    </style>
+  <style>sd-component { display: block; }</style>
+  <script src="https://cdn.jsdelivr.net/npm/petite-vue@0.4.1/dist/petite-vue.iife.js" defer init></script>
+    <script src="theme.js"></script>
+</head>
+<body>
+    <div class="w-full h-screen flex flex-col bg-[#080C10] overflow-hidden">
+        
+        <!-- RM Shared Header -->
+        <!-- component: RMHeader (54700645-2a18-4646-a2b0-928837ab3141) -->
+<div v-scope="{ ...{&quot;showNotification&quot;:true}, $emit() {} }">
+<header class="shrink-0 pt-14 px-5 pb-4 flex items-center justify-between z-40 bg-[#080C10]">
+    <div class="flex items-center gap-3">
+        <button @click="$emit('toggleMenu')" id="menu-toggle" class="w-10 h-10 flex items-center justify-center rounded-full bg-white/[0.03] border border-white/[0.08] backdrop-blur-[12px] active:scale-90 transition-transform">
+            <iconify-icon icon="lucide:menu" class="text-xl"></iconify-icon>
+        </button>
+        <div class="flex items-center gap-2 cursor-pointer" @click="$emit('profileClick')">
+            <img src="https://api.dicebear.com/7.x/avataaars/svg?seed=RahulMehta&backgroundColor=b6e3f4" alt="Rahul" class="w-9 h-9 rounded-full border border-teal-500/30">
+            <div>
+                <p class="text-[10px] font-bold text-gray-500 uppercase leading-none mb-1">RM Workspace</p>
+                <h1 class="text-sm font-bold text-white leading-none">Rahul Mehta</h1>
+            </div>
+        </div>
+    </div>
+    <div class="flex items-center gap-2">
+        <button @click="$emit('search')" class="w-10 h-10 flex items-center justify-center rounded-full bg-white/[0.03] border border-white/[0.08] backdrop-blur-[12px] active:scale-90 transition-transform">
+            <iconify-icon icon="lucide:search" class="text-lg"></iconify-icon>
+        </button>
+        <div class="relative">
+            <button @click="$emit('notifications')" class="w-10 h-10 flex items-center justify-center rounded-full bg-white/[0.03] border border-white/[0.08] backdrop-blur-[12px] active:scale-90 transition-transform">
+                <iconify-icon icon="lucide:bell" class="text-lg"></iconify-icon>
+            </button>
+            <span v-if="showNotification" class="absolute top-2.5 right-2.5 w-2 h-2 bg-red-500 rounded-full border border-[#080C10]"></span>
+        </div>
+        <button @click="$emit('settings')" class="w-10 h-10 flex items-center justify-center rounded-full bg-white/[0.03] border border-white/[0.08] backdrop-blur-[12px] active:scale-90 transition-transform">
+            <iconify-icon icon="lucide:settings" class="text-lg"></iconify-icon>
+        </button>
+    </div>
+</header>
+</div>
+<!-- /component: RMHeader (54700645-2a18-4646-a2b0-928837ab3141) -->
+
+        <!-- Main Content -->
+        <main class="flex-1 overflow-y-auto px-5 space-y-6 pb-[34px]">
+            
+            <!-- Page Title Area -->
+            <section class="pt-2 flex items-center justify-between">
+                <div>
+                    <h1 class="text-xl font-extrabold text-white tracking-tight">Priority Queue</h1>
+                    <p class="text-[10px] font-bold text-gray-500 uppercase tracking-widest mt-0.5">28 cases require action</p>
+                </div>
+                <button id="filter-sort-btn" class="w-10 h-10 flex items-center justify-center rounded-xl glass-card text-gray-400 active:scale-95 transition-transform">
+                    <iconify-icon icon="lucide:sliders-horizontal" class="text-lg"></iconify-icon>
+                </button>
+            </section>
+
+            <!-- Filter Chips -->
+            <section class="flex gap-2 overflow-x-auto no-scrollbar pb-1" id="filter-chips">
+                <button data-filter="all" class="shrink-0 px-4 py-2 rounded-xl border border-teal-500/30 text-xs font-bold chip-active transition-all">All</button>
+                <button data-filter="high" class="shrink-0 px-4 py-2 rounded-xl border border-white/5 bg-white/5 text-xs font-bold text-red-400 hover:bg-red-500/10 transition-all">High Priority</button>
+                <button data-filter="med" class="shrink-0 px-4 py-2 rounded-xl border border-white/5 bg-white/5 text-xs font-bold text-orange-400 hover:bg-orange-500/10 transition-all">Medium</button>
+                <button data-filter="new" class="shrink-0 px-4 py-2 rounded-xl border border-white/5 bg-white/5 text-xs font-bold text-blue-400 hover:bg-blue-500/10 transition-all">New</button>
+            </section>
+
+            <!-- Queue List -->
+            <div class="space-y-4">
+                
+                <!-- Card 1: High Priority -->
+                <div class="glass-card rounded-3xl p-5 space-y-4 hover:border-white/20 transition-all group cursor-pointer priority-card" data-priority="high" onclick="goTo('customer-details.html?id=priya')">
+                    <div class="flex items-start justify-between">
+                        <div class="flex items-center gap-3">
+                            <img src="https://api.dicebear.com/7.x/avataaars/svg?seed=Priya" alt="Priya" class="w-11 h-11 rounded-full border-2 border-red-500/30">
+                            <div>
+                                <h3 class="text-sm font-bold text-white leading-none">Priya Sharma</h3>
+                                <p class="text-[10px] text-gray-500 mt-1.5 font-medium">Last Contact: 2 days ago</p>
+                            </div>
+                        </div>
+                        <span class="priority-high px-2 py-1 rounded-lg text-[9px] font-black uppercase tracking-wider">High</span>
+                    </div>
+                    
+                    <div class="space-y-2">
+                        <div class="flex items-center gap-2">
+                            <iconify-icon icon="lucide:credit-card" class="text-red-400 text-sm"></iconify-icon>
+                            <span class="text-xs font-bold text-white">Credit Card Upgrade Eligible</span>
+                        </div>
+                        <p class="text-[11px] text-gray-400 leading-relaxed italic">"Priya has reached 'Digital Leader' status. Recommend Platinum upgrade."</p>
+                    </div>
+
+                    <div class="flex items-center justify-between pt-2">
+                        <div class="flex gap-2">
+                            <button onclick="event.stopPropagation(); showToast('Simulating call...');" class="w-10 h-10 rounded-xl bg-teal-500/10 border border-teal-500/20 text-teal-400 flex items-center justify-center active:scale-90 transition-all">
+                                <iconify-icon icon="lucide:phone" class="text-lg"></iconify-icon>
+                            </button>
+                            <button onclick="event.stopPropagation(); goTo('meeting-scheduler.html');" class="w-10 h-10 rounded-xl action-btn-gray flex items-center justify-center active:scale-90 transition-all">
+                                <iconify-icon icon="lucide:calendar" class="text-lg"></iconify-icon>
+                            </button>
+                            <button onclick="event.stopPropagation(); goTo('rm-chat.html');" class="w-10 h-10 rounded-xl action-btn-gray flex items-center justify-center active:scale-90 transition-all">
+                                <iconify-icon icon="lucide:message-square" class="text-lg"></iconify-icon>
+                            </button>
+                        </div>
+                        <span class="text-[10px] font-bold text-teal-400 uppercase tracking-widest">Pending</span>
+                    </div>
+                </div>
+
+                <!-- Card 2: Medium Priority -->
+                <div class="glass-card rounded-3xl p-5 space-y-4 group cursor-pointer priority-card" data-priority="med" onclick="goTo('customer-details.html?id=vikram')">
+                    <div class="flex items-start justify-between">
+                        <div class="flex items-center gap-3">
+                            <img src="https://api.dicebear.com/7.x/avataaars/svg?seed=Vikram" alt="Vikram" class="w-11 h-11 rounded-full border-2 border-orange-500/30">
+                            <div>
+                                <h3 class="text-sm font-bold text-white leading-none">Vikram Singh</h3>
+                                <p class="text-[10px] text-gray-500 mt-1.5 font-medium">Last Contact: 5 days ago</p>
+                            </div>
+                        </div>
+                        <span class="priority-med px-2 py-1 rounded-lg text-[9px] font-black uppercase tracking-wider">Medium</span>
+                    </div>
+                    
+                    <div class="space-y-2">
+                        <div class="flex items-center gap-2">
+                            <iconify-icon icon="lucide:home" class="text-orange-400 text-sm"></iconify-icon>
+                            <span class="text-xs font-bold text-white">Home Loan Follow-up</span>
+                        </div>
+                        <p class="text-[11px] text-gray-400 leading-relaxed italic">"Application stuck at document verification stage for 48 hours."</p>
+                    </div>
+
+                    <div class="flex items-center justify-between pt-2">
+                        <div class="flex gap-2">
+                            <button onclick="event.stopPropagation(); showToast('Simulating call...');" class="w-10 h-10 rounded-xl bg-teal-500/10 border border-teal-500/20 text-teal-400 flex items-center justify-center active:scale-90 transition-all">
+                                <iconify-icon icon="lucide:phone" class="text-lg"></iconify-icon>
+                            </button>
+                            <button onclick="event.stopPropagation(); goTo('meeting-scheduler.html');" class="w-10 h-10 rounded-xl action-btn-gray flex items-center justify-center active:scale-90 transition-all">
+                                <iconify-icon icon="lucide:calendar" class="text-lg"></iconify-icon>
+                            </button>
+                            <button onclick="event.stopPropagation(); goTo('rm-chat.html');" class="w-10 h-10 rounded-xl action-btn-gray flex items-center justify-center active:scale-90 transition-all">
+                                <iconify-icon icon="lucide:message-square" class="text-lg"></iconify-icon>
+                            </button>
+                        </div>
+                        <span class="text-[10px] font-bold text-orange-400 uppercase tracking-widest">In Progress</span>
+                    </div>
+                </div>
+
+                <!-- Card 3: Low Priority -->
+                <div class="glass-card rounded-3xl p-5 space-y-4 group cursor-pointer priority-card" data-priority="new" onclick="goTo('customer-details.html?id=anjali')">
+                    <div class="flex items-start justify-between">
+                        <div class="flex items-center gap-3">
+                            <img src="https://api.dicebear.com/7.x/avataaars/svg?seed=Anjali" alt="Anjali" class="w-11 h-11 rounded-full border-2 border-blue-500/30">
+                            <div>
+                                <h3 class="text-sm font-bold text-white leading-none">Anjali Gupta</h3>
+                                <p class="text-[10px] text-gray-500 mt-1.5 font-medium">Last Contact: Just now</p>
+                            </div>
+                        </div>
+                        <span class="priority-low px-2 py-1 rounded-lg text-[9px] font-black uppercase tracking-wider">Low</span>
+                    </div>
+                    
+                    <div class="space-y-2">
+                        <div class="flex items-center gap-2">
+                            <iconify-icon icon="lucide:trending-up" class="text-blue-400 text-sm"></iconify-icon>
+                            <span class="text-xs font-bold text-white">Investment Opportunity</span>
+                        </div>
+                        <p class="text-[11px] text-gray-400 leading-relaxed italic">"Anjali has ₹2L idle in savings. Recommend short-term FD or Liquid Fund."</p>
+                    </div>
+
+                    <div class="flex items-center justify-between pt-2">
+                        <div class="flex gap-2">
+                            <button onclick="event.stopPropagation(); showToast('Simulating call...');" class="w-10 h-10 rounded-xl bg-teal-500/10 border border-teal-500/20 text-teal-400 flex items-center justify-center active:scale-90 transition-all">
+                                <iconify-icon icon="lucide:phone" class="text-lg"></iconify-icon>
+                            </button>
+                            <button onclick="event.stopPropagation(); goTo('meeting-scheduler.html');" class="w-10 h-10 rounded-xl action-btn-gray flex items-center justify-center active:scale-90 transition-all">
+                                <iconify-icon icon="lucide:calendar" class="text-lg"></iconify-icon>
+                            </button>
+                            <button onclick="event.stopPropagation(); goTo('rm-chat.html');" class="w-10 h-10 rounded-xl action-btn-gray flex items-center justify-center active:scale-90 transition-all">
+                                <iconify-icon icon="lucide:message-square" class="text-lg"></iconify-icon>
+                            </button>
+                        </div>
+                        <span class="text-[10px] font-bold text-blue-400 uppercase tracking-widest">New</span>
+                    </div>
+                </div>
+
+                <!-- Card 4: High Priority -->
+                <div class="glass-card rounded-3xl p-5 space-y-4 group cursor-pointer priority-card" data-priority="high" onclick="goTo('customer-details.html?id=rahul')">
+                    <div class="flex items-start justify-between">
+                        <div class="flex items-center gap-3">
+                            <img src="https://api.dicebear.com/7.x/avataaars/svg?seed=Rahul" alt="Rahul" class="w-11 h-11 rounded-full border-2 border-red-500/30">
+                            <div>
+                                <h3 class="text-sm font-bold text-white leading-none">Rahul Verma</h3>
+                                <p class="text-[10px] text-gray-500 mt-1.5 font-medium">Last Contact: 1 week ago</p>
+                            </div>
+                        </div>
+                        <span class="priority-high px-2 py-1 rounded-lg text-[9px] font-black uppercase tracking-wider">High</span>
+                    </div>
+                    
+                    <div class="space-y-2">
+                        <div class="flex items-center gap-2">
+                            <iconify-icon icon="lucide:alert-circle" class="text-red-400 text-sm"></iconify-icon>
+                            <span class="text-xs font-bold text-white">Fraud Alert Response</span>
+                        </div>
+                        <p class="text-[11px] text-gray-400 leading-relaxed italic">"Potential fraudulent activity blocked on debit card. Action required to unblock."</p>
+                    </div>
+
+                    <div class="flex items-center justify-between pt-2">
+                        <div class="flex gap-2">
+                            <button onclick="event.stopPropagation(); showToast('Simulating call...');" class="w-10 h-10 rounded-xl bg-teal-500/10 border border-teal-500/20 text-teal-400 flex items-center justify-center active:scale-90 transition-all">
+                                <iconify-icon icon="lucide:phone" class="text-lg"></iconify-icon>
+                            </button>
+                            <button onclick="event.stopPropagation(); goTo('meeting-scheduler.html');" class="w-10 h-10 rounded-xl action-btn-gray flex items-center justify-center active:scale-90 transition-all">
+                                <iconify-icon icon="lucide:calendar" class="text-lg"></iconify-icon>
+                            </button>
+                            <button onclick="event.stopPropagation(); goTo('rm-chat.html');" class="w-10 h-10 rounded-xl action-btn-gray flex items-center justify-center active:scale-90 transition-all">
+                                <iconify-icon icon="lucide:message-square" class="text-lg"></iconify-icon>
+                            </button>
+                        </div>
+                        <span class="text-[10px] font-bold text-teal-400 uppercase tracking-widest">Pending</span>
+                    </div>
+                </div>
+
+            </div>
+        </main>
+
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const filterBtns = document.querySelectorAll('#filter-chips button');
+            const cards = document.querySelectorAll('.priority-card');
+
+            filterBtns.forEach(btn => {
+                btn.addEventListener('click', () => {
+                    // Update active styling
+                    filterBtns.forEach(b => {
+                        b.classList.remove('chip-active', 'border-teal-500/30');
+                        if (b !== filterBtns[0]) {
+                            b.classList.add('bg-white/5', 'border-white/5');
+                        }
+                    });
+                    
+                    btn.classList.add('chip-active', 'border-teal-500/30');
+                    if (btn !== filterBtns[0]) {
+                        btn.classList.remove('bg-white/5', 'border-white/5');
+                    }
+                    
+                    if (btn === filterBtns[0]) {
+                        // All button special case
+                        btn.classList.add('chip-active', 'border-teal-500/30');
+                    } else {
+                        filterBtns[0].classList.remove('chip-active');
+                    }
+
+                    const filterType = btn.getAttribute('data-filter');
+
+                    cards.forEach(card => {
+                        if (filterType === 'all' || card.getAttribute('data-priority') === filterType) {
+                            card.style.display = 'block';
+                        } else {
+                            card.style.display = 'none';
+                        }
+                    });
+                });
+            });
+        });
+    </script>
+</body>
+</html>

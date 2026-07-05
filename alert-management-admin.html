@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Alert Management - SBI AI Companion Admin</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://code.iconify.design/iconify-icon/1.0.7/iconify-icon.min.js"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        @import url('https://fonts.cdnfonts.com/css/satoshi');
+        
+        body {
+            font-family: 'Plus Jakarta Sans', 'Satoshi', sans-serif;
+            background-color: #080C10;
+            color: #FFFFFF;
+            margin: 0;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        .glass-card {
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            backdrop-filter: blur(12px);
+        }
+
+        .teal-accent { color: #14B8A6; }
+        .teal-bg { background: #14B8A6; }
+        .teal-gradient { background: linear-gradient(135deg, #14B8A6 0%, #0D9488 100%); }
+        .teal-glow { box-shadow: 0 0 15px rgba(20, 184, 166, 0.2); }
+
+        ::-webkit-scrollbar { display: none; }
+
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+
+        .tab-active {
+            color: #14B8A6;
+            border-bottom: 2px solid #14B8A6;
+        }
+
+        .alert-critical { border-left: 4px solid #EF4444; }
+        .alert-warning { border-left: 4px solid #F59E0B; }
+        .alert-info { border-left: 4px solid #3B82F6; }
+
+        .detail-transition {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.3s ease-out, opacity 0.2s ease;
+            opacity: 0;
+        }
+
+        .expanded .detail-transition {
+            max-height: 500px;
+            opacity: 1;
+            margin-top: 1rem;
+        }
+    </style>
+    <script src="theme.js"></script>
+</head>
+<body>
+    <div class="w-full h-screen flex flex-col bg-[#080C10] overflow-hidden">
+        
+        <!-- Header Section -->
+        <header class="shrink-0 pt-14 px-5 pb-4 flex items-center justify-between z-40 bg-[#080C10]">
+            <div class="flex items-center gap-4">
+                <a href="https://draft-3ee4b358-a485-4656-ade8-fe3281c925fc.preview.superdesign.dev" id="nav-back-to-admin-dashboard" class="w-10 h-10 flex items-center justify-center rounded-full glass-card active:scale-90 transition-transform">
+                    <iconify-icon icon="lucide:chevron-left" class="text-xl"></iconify-icon>
+                </a>
+                <div>
+                    <h1 class="text-lg font-bold text-white tracking-tight leading-none">Alert Management</h1>
+                    <p class="text-[10px] font-bold text-gray-500 uppercase tracking-widest mt-1">System Monitoring</p>
+                </div>
+            </div>
+            <button id="alert-settings-btn" class="w-10 h-10 flex items-center justify-center rounded-full glass-card active:scale-90 transition-transform">
+                <iconify-icon icon="lucide:settings-2" class="text-lg"></iconify-icon>
+            </button>
+        </header>
+
+        <!-- Main Scrollable Content -->
+        <main class="flex-1 overflow-y-auto px-5 space-y-6 pb-[34px]">
+            
+            <!-- Severity Filter Tabs -->
+            <section class="pt-2">
+                <div class="flex items-center gap-6 border-b border-white/5 no-scrollbar overflow-x-auto">
+                    <button class="pb-3 text-xs font-black uppercase tracking-widest tab-active shrink-0">All</button>
+                    <button class="pb-3 text-xs font-black uppercase tracking-widest text-gray-500 shrink-0">Critical</button>
+                    <button class="pb-3 text-xs font-black uppercase tracking-widest text-gray-500 shrink-0">Warning</button>
+                    <button class="pb-3 text-xs font-black uppercase tracking-widest text-gray-500 shrink-0">Info</button>
+                </div>
+            </section>
+
+            <!-- Status Filter Chips -->
+            <section class="flex gap-2 overflow-x-auto no-scrollbar py-1">
+                <button class="shrink-0 px-4 py-2 rounded-xl bg-teal-500/10 border border-teal-500/20 text-[10px] font-black text-teal-400 uppercase tracking-widest">Active (3)</button>
+                <button class="shrink-0 px-4 py-2 rounded-xl glass-card text-[10px] font-bold text-gray-500 uppercase tracking-widest">Acknowledged</button>
+                <button class="shrink-0 px-4 py-2 rounded-xl glass-card text-[10px] font-bold text-gray-500 uppercase tracking-widest">Resolved</button>
+            </section>
+
+            <!-- Alert Categories Breakdown -->
+            <section class="space-y-3">
+                <h2 class="text-[10px] font-bold text-gray-500 uppercase tracking-[2px] ml-1">Alert Categories</h2>
+                <div class="grid grid-cols-3 gap-3">
+                    <div class="glass-card rounded-2xl p-3 flex flex-col items-center gap-1.5 text-center">
+                        <iconify-icon icon="lucide:activity" class="text-teal-400 text-lg"></iconify-icon>
+                        <span class="text-[9px] font-bold text-white uppercase tracking-tighter leading-none">System</span>
+                        <span class="text-xs font-black text-white">08</span>
+                    </div>
+                    <div class="glass-card rounded-2xl p-3 flex flex-col items-center gap-1.5 text-center">
+                        <iconify-icon icon="lucide:shield-alert" class="text-orange-400 text-lg"></iconify-icon>
+                        <span class="text-[9px] font-bold text-white uppercase tracking-tighter leading-none">Security</span>
+                        <span class="text-xs font-black text-white">02</span>
+                    </div>
+                    <div class="glass-card rounded-2xl p-3 flex flex-col items-center gap-1.5 text-center">
+                        <iconify-icon icon="lucide:database" class="text-blue-400 text-lg"></iconify-icon>
+                        <span class="text-[9px] font-bold text-white uppercase tracking-tighter leading-none">Database</span>
+                        <span class="text-xs font-black text-white">05</span>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Alert List -->
+            <section class="space-y-4">
+                <div class="flex items-center justify-between px-1">
+                    <h2 class="text-[10px] font-bold text-gray-500 uppercase tracking-[2px]">Live Alert Feed</h2>
+                    <iconify-icon icon="lucide:refresh-cw" class="text-teal-400 text-sm"></iconify-icon>
+                </div>
+
+                <!-- Alert Card 1: Critical -->
+                <div class="alert-item glass-card rounded-3xl p-5 alert-critical relative overflow-hidden group active:scale-[0.98] transition-all" onclick="this.classList.toggle('expanded')">
+                    <div class="flex items-start justify-between mb-3">
+                        <div class="space-y-1">
+                            <div class="flex items-center gap-2">
+                                <span class="w-6 h-6 rounded-lg bg-red-500/10 flex items-center justify-center">
+                                    <iconify-icon icon="lucide:alert-octagon" class="text-red-500 text-sm"></iconify-icon>
+                                </span>
+                                <h3 class="text-sm font-bold text-white uppercase tracking-tight">Latency Spike (Mumbai-02)</h3>
+                            </div>
+                            <p class="text-[9px] font-medium text-gray-500">Node: API-GWAY-MUM-02 • 12m ago</p>
+                        </div>
+                        <div class="flex flex-col items-end gap-1.5">
+                            <span class="px-2 py-0.5 rounded-md bg-red-500 text-[8px] font-black text-white uppercase tracking-widest">Critical</span>
+                            <span class="w-2 h-2 rounded-full bg-red-500 teal-glow"></span>
+                        </div>
+                    </div>
+                    
+                    <p class="text-[11px] text-gray-400 leading-snug">
+                        API gateway reporting response times > 500ms for more than 5 consecutive minutes. Affecting 4.2% of total users.
+                    </p>
+
+                    <!-- Expanded Detail -->
+                    <div class="detail-transition">
+                        <div class="pt-4 border-t border-white/5 space-y-4">
+                            <div class="grid grid-cols-2 gap-4">
+                                <div>
+                                    <p class="text-[9px] font-bold text-gray-500 uppercase tracking-widest mb-1">Source IP</p>
+                                    <p class="text-[11px] font-mono text-gray-300 tracking-tighter">10.42.128.02</p>
+                                </div>
+                                <div>
+                                    <p class="text-[9px] font-bold text-gray-500 uppercase tracking-widest mb-1">Impact Level</p>
+                                    <p class="text-[11px] text-red-400 font-bold">High (Critical)</p>
+                                </div>
+                            </div>
+                            <div class="space-y-1.5">
+                                <p class="text-[9px] font-bold text-gray-500 uppercase tracking-widest">Remediation Steps</p>
+                                <p class="text-[10px] text-gray-400 leading-relaxed italic">"Auto-scaling group triggered. Redirecting traffic to Chennai-01 gateway."</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Actions -->
+                    <div class="flex items-center gap-2 mt-4">
+                        <button id="alert-1-resolve-btn" class="flex-1 h-10 rounded-xl bg-teal-500/10 border border-teal-500/20 text-[10px] font-black text-teal-400 uppercase tracking-widest active:scale-95 transition-all">Resolve</button>
+                        <button id="alert-1-ack-btn" class="flex-1 h-10 rounded-xl glass-card text-[10px] font-bold text-white uppercase tracking-widest active:scale-95 transition-all">Acknowledge</button>
+                        <button id="alert-1-ignore-btn" class="w-10 h-10 flex items-center justify-center rounded-xl glass-card text-gray-500 active:scale-95 transition-all">
+                            <iconify-icon icon="lucide:eye-off" class="text-base"></iconify-icon>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Alert Card 2: Warning -->
+                <div class="alert-item glass-card rounded-3xl p-5 alert-warning relative overflow-hidden transition-all" onclick="this.classList.toggle('expanded')">
+                    <div class="flex items-start justify-between mb-3">
+                        <div class="space-y-1">
+                            <div class="flex items-center gap-2">
+                                <span class="w-6 h-6 rounded-lg bg-orange-500/10 flex items-center justify-center">
+                                    <iconify-icon icon="lucide:database" class="text-orange-500 text-sm"></iconify-icon>
+                                </span>
+                                <h3 class="text-sm font-bold text-white uppercase tracking-tight">DB Memory Utilization</h3>
+                            </div>
+                            <p class="text-[9px] font-medium text-gray-500">Instance: RDS-AURORA-MAIN • 1h ago</p>
+                        </div>
+                        <div class="flex flex-col items-end gap-1.5">
+                            <span class="px-2 py-0.5 rounded-md bg-orange-500 text-[8px] font-black text-white uppercase tracking-widest">Warning</span>
+                            <span class="w-2 h-2 rounded-full bg-orange-500"></span>
+                        </div>
+                    </div>
+                    
+                    <p class="text-[11px] text-gray-400 leading-snug">
+                        Database memory usage exceeded 85%. Current usage at 88.4%. Auto-scaling threshold approaching.
+                    </p>
+
+                    <div class="detail-transition">
+                         <!-- Details placeholder -->
+                    </div>
+
+                    <div class="flex items-center gap-2 mt-4">
+                        <button id="alert-2-resolve-btn" class="flex-1 h-10 rounded-xl bg-teal-500/10 border border-teal-500/20 text-[10px] font-black text-teal-400 uppercase tracking-widest active:scale-95 transition-all">Resolve</button>
+                        <button id="alert-2-ignore-btn" class="w-10 h-10 flex items-center justify-center rounded-xl glass-card text-gray-500 active:scale-95 transition-all">
+                            <iconify-icon icon="lucide:eye-off" class="text-base"></iconify-icon>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Alert Card 3: Info -->
+                <div class="alert-item glass-card rounded-3xl p-5 alert-info relative overflow-hidden transition-all opacity-80" onclick="this.classList.toggle('expanded')">
+                    <div class="flex items-start justify-between mb-3">
+                        <div class="space-y-1">
+                            <div class="flex items-center gap-2">
+                                <span class="w-6 h-6 rounded-lg bg-blue-500/10 flex items-center justify-center">
+                                    <iconify-icon icon="lucide:shield-check" class="text-blue-500 text-sm"></iconify-icon>
+                                </span>
+                                <h3 class="text-sm font-bold text-white uppercase tracking-tight">Routine Backup Sync</h3>
+                            </div>
+                            <p class="text-[9px] font-medium text-gray-500">S3 Bucket: ARCHIVE-SBI-01 • 3h ago</p>
+                        </div>
+                        <div class="flex flex-col items-end gap-1.5">
+                            <span class="px-2 py-0.5 rounded-md bg-blue-500 text-[8px] font-black text-white uppercase tracking-widest">Info</span>
+                            <span class="w-2 h-2 rounded-full bg-blue-500"></span>
+                        </div>
+                    </div>
+                    
+                    <p class="text-[11px] text-gray-400 leading-snug">
+                        Weekly redundant backup completed for all Customer 360 data models across all regions.
+                    </p>
+
+                    <div class="detail-transition">
+                         <!-- Details placeholder -->
+                    </div>
+
+                    <div class="flex items-center gap-2 mt-4">
+                        <button id="alert-3-ack-btn" class="flex-1 h-10 rounded-xl glass-card text-[10px] font-bold text-white uppercase tracking-widest active:scale-95 transition-all">Acknowledge</button>
+                    </div>
+                </div>
+
+                <!-- Alert Card 4: Critical (Resolved State Simulation) -->
+                <div class="alert-item glass-card rounded-3xl p-5 border-white/5 relative overflow-hidden transition-all opacity-50 grayscale">
+                    <div class="flex items-start justify-between mb-3">
+                        <div class="space-y-1">
+                            <div class="flex items-center gap-2">
+                                <span class="w-6 h-6 rounded-lg bg-green-500/10 flex items-center justify-center">
+                                    <iconify-icon icon="lucide:check-circle" class="text-green-500 text-sm"></iconify-icon>
+                                </span>
+                                <h3 class="text-sm font-bold text-white uppercase tracking-tight">Auth Failure Spike</h3>
+                            </div>
+                            <p class="text-[9px] font-medium text-gray-500">System: AUTH-SSO-MAIN • 5h ago</p>
+                        </div>
+                        <div class="flex flex-col items-end gap-1.5">
+                            <span class="px-2 py-0.5 rounded-md bg-green-500 text-[8px] font-black text-white uppercase tracking-widest">Resolved</span>
+                        </div>
+                    </div>
+                    
+                    <p class="text-[11px] text-gray-400 leading-snug">
+                        BFA (Brute Force Attack) detected on RM login endpoint from multiple IPs. Automated IP blocking deployed.
+                    </p>
+                </div>
+            </section>
+
+        </main>
+
+        <!-- Fixed Summary Bar / Quick Switcher -->
+        <footer class="shrink-0 pb-[34px] px-5 pt-3 bg-[#080C10]/95 backdrop-blur-xl border-t border-white/5 z-50 flex items-center justify-between">
+            <div class="flex items-center gap-4">
+                <div class="flex items-center gap-1.5">
+                    <div class="w-1.5 h-1.5 rounded-full bg-red-500 status-dot"></div>
+                    <span class="text-[9px] font-black text-red-500 uppercase tracking-tighter">1 Critical</span>
+                </div>
+                <div class="flex items-center gap-1.5">
+                    <div class="w-1.5 h-1.5 rounded-full bg-orange-500 status-dot"></div>
+                    <span class="text-[9px] font-black text-orange-400 uppercase tracking-tighter">2 Warning</span>
+                </div>
+            </div>
+            <a href="https://draft-8ec47b2f-7a27-429f-b36e-c928e0ffe5cf.preview.superdesign.dev" class="flex items-center gap-1.5">
+                <span class="text-[9px] font-black text-teal-400 uppercase tracking-tighter">View Audit Logs</span>
+                <iconify-icon icon="lucide:arrow-right" class="text-[10px] text-teal-400"></iconify-icon>
+            </a>
+        </footer>
+
+    </div>
+
+    <!-- Interactivity Script -->
+    <script>
+        // Simple visual feedback for buttons
+        document.querySelectorAll('button').forEach(btn => {
+            btn.addEventListener('click', (e) => {
+                e.stopPropagation(); // Prevent card expansion when clicking buttons
+                const id = e.currentTarget.id;
+                // console.log(`Alert action triggered: ${id}`);
+                // In a real app, this would update the state and UI
+            });
+        });
+
+        // Note: Expand/Collapse logic is handled by the inline onclick="this.classList.toggle('expanded')" 
+        // and the CSS transitions defined in the <style> tag.
+    </script>
+</body>
+</html>

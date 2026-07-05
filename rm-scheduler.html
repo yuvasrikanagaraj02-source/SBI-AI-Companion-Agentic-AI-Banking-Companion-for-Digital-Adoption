@@ -1,0 +1,417 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RM Scheduler - SBI AI Companion</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://code.iconify.design/iconify-icon/1.0.7/iconify-icon.min.js"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background-color: #080C10;
+            color: #FFFFFF;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        .glass-card {
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            backdrop-filter: blur(12px);
+        }
+
+        .teal-accent { color: #14B8A6; }
+        .teal-bg { background: #14B8A6; }
+        .teal-gradient { background: linear-gradient(135deg, #14B8A6 0%, #0D9488 100%); }
+        
+        .personal-bg { background: #3B82F6; }
+        .meeting-bg { background: #14B8A6; }
+        .call-bg { background: #F59E0B; }
+        .followup-bg { background: #FBBF24; }
+
+        ::-webkit-scrollbar { display: none; }
+        
+        .calendar-grid {
+            display: grid;
+            grid-template-cols: repeat(7, 1fr);
+        }
+        
+        .calendar-day-active {
+            background: rgba(20, 184, 166, 0.1);
+            border: 1px solid rgba(20, 184, 166, 0.3);
+        }
+    </style>
+    <script src="navigation.js"></script>
+    <script src="theme.js"></script>
+</head>
+<body>
+    <div class="w-full h-screen flex flex-col bg-[#080C10] overflow-hidden">
+        
+    <!-- Header Reusable Component -->
+    <header class="shrink-0 pt-14 px-6 pb-4 flex items-center gap-4 bg-[#080C10] z-40">
+        <button id="menu-toggle" class="w-10 h-10 flex items-center justify-center rounded-full glass-card active:scale-90 transition-transform">
+            <iconify-icon icon="lucide:menu" class="text-xl text-white"></iconify-icon>
+        </button>
+        <button onclick="safeBack('rm-dashboard.html')" class="w-10 h-10 flex items-center justify-center rounded-full glass-card active:scale-95 transition-all">
+            <iconify-icon icon="lucide:arrow-left" class="text-xl text-white"></iconify-icon>
+        </button>
+        <h1 class="text-xl font-bold text-white tracking-tight capitalize" id="page-title-header">Scheduler</h1>
+        <div class="flex-1"></div>
+        <button onclick="goTo('rm-ai.html')" class="w-10 h-10 flex items-center justify-center rounded-full glass-card active:scale-95 transition-all">
+            <iconify-icon icon="lucide:sparkles" class="text-xl text-teal-400"></iconify-icon>
+        </button>
+    </header>
+
+        <!-- Main Workspace -->
+        <main class="flex-1 overflow-y-auto px-5 space-y-6 pb-[34px]">
+            
+            <!-- Page Header & Timezone -->
+            <section class="pt-2">
+                <div class="flex items-center justify-between mb-2">
+                    <div class="flex items-center gap-2">
+                        <button onclick="safeBack('rm-dashboard.html')" id="back-to-dashboard" class="text-gray-400 hover:text-white transition-colors">
+                            <iconify-icon icon="lucide:chevron-left" class="text-xl"></iconify-icon>
+                        </button>
+                        <h2 class="text-xl font-extrabold tracking-tight" id="page-title">Scheduler</h2>
+                    </div>
+                    <div class="flex items-center gap-2 px-3 py-1.5 rounded-full glass-card">
+                        <span class="text-[10px] font-bold text-gray-400 uppercase tracking-widest">IST (UTC+5:30)</span>
+                        <iconify-icon icon="lucide:chevron-down" class="text-[10px] text-gray-500"></iconify-icon>
+                    </div>
+                </div>
+                
+                <!-- Availability Indicator -->
+                <div class="flex items-center gap-2 mt-2">
+                    <div class="w-2 h-2 rounded-full bg-green-500 animate-pulse shadow-[0_0_8px_rgba(34,197,94,0.5)]"></div>
+                    <span class="text-[11px] font-bold text-gray-400 uppercase tracking-widest">Available until 2:30 PM</span>
+                </div>
+            </section>
+
+            <!-- View Toggle -->
+            <section class="space-y-4">
+                <div class="flex p-1 rounded-xl glass-card">
+                    <button class="flex-1 py-2 text-[11px] font-bold uppercase tracking-widest rounded-lg teal-gradient text-white">Month</button>
+                    <button class="flex-1 py-2 text-[11px] font-bold uppercase tracking-widest text-gray-500">Week</button>
+                    <button class="flex-1 py-2 text-[11px] font-bold uppercase tracking-widest text-gray-500">Day</button>
+                </div>
+                
+                <div class="flex items-center justify-between">
+                    <button class="w-8 h-8 flex items-center justify-center rounded-lg glass-card">
+                        <iconify-icon icon="lucide:chevron-left" class="text-gray-400"></iconify-icon>
+                    </button>
+                    <h3 class="text-base font-bold text-white">May 2026</h3>
+                    <button class="w-8 h-8 flex items-center justify-center rounded-lg glass-card">
+                        <iconify-icon icon="lucide:chevron-right" class="text-gray-400"></iconify-icon>
+                    </button>
+                </div>
+            </section>
+
+            <!-- Month Calendar Section -->
+            <section class="glass-card rounded-3xl p-4">
+                <div class="calendar-grid mb-4">
+                    <span class="text-center text-[10px] font-bold text-gray-600 uppercase">S</span>
+                    <span class="text-center text-[10px] font-bold text-gray-600 uppercase">M</span>
+                    <span class="text-center text-[10px] font-bold text-gray-600 uppercase">T</span>
+                    <span class="text-center text-[10px] font-bold text-gray-600 uppercase">W</span>
+                    <span class="text-center text-[10px] font-bold text-gray-600 uppercase">T</span>
+                    <span class="text-center text-[10px] font-bold text-gray-600 uppercase">F</span>
+                    <span class="text-center text-[10px] font-bold text-gray-600 uppercase">S</span>
+                </div>
+                <div class="calendar-grid gap-1">
+                    <!-- Week 1 snippet -->
+                    <div class="h-10 flex flex-col items-center justify-center text-[12px] font-bold text-gray-700">26</div>
+                    <div class="h-10 flex flex-col items-center justify-center text-[12px] font-bold text-gray-700">27</div>
+                    <div class="h-10 flex flex-col items-center justify-center text-[12px] font-bold text-gray-700">28</div>
+                    <div class="h-10 flex flex-col items-center justify-center text-[12px] font-bold text-gray-700">29</div>
+                    <div class="h-10 flex flex-col items-center justify-center text-[12px] font-bold text-gray-700">30</div>
+                    <div class="h-10 flex flex-col items-center justify-center text-[12px] font-bold text-white">1</div>
+                    <div class="h-10 flex flex-col items-center justify-center text-[12px] font-bold text-white">2</div>
+                    <!-- Week 2 -->
+                    <div class="h-10 flex flex-col items-center justify-center text-[12px] font-bold text-white">3</div>
+                    <div class="h-10 flex flex-col items-center justify-center text-[12px] font-bold text-white relative">
+                        4
+                        <div class="flex gap-0.5 mt-0.5">
+                            <span class="w-1 h-1 rounded-full meeting-bg"></span>
+                            <span class="w-1 h-1 rounded-full call-bg"></span>
+                        </div>
+                    </div>
+                    <div class="h-10 flex flex-col items-center justify-center text-[12px] font-bold text-white">5</div>
+                    <div class="h-10 flex flex-col items-center justify-center text-[12px] font-bold text-white calendar-day-active rounded-xl">6</div>
+                    <div class="h-10 flex flex-col items-center justify-center text-[12px] font-bold text-white relative">
+                        7
+                        <span class="absolute top-1 right-1 w-1.5 h-1.5 rounded-full followup-bg"></span>
+                    </div>
+                    <div class="h-10 flex flex-col items-center justify-center text-[12px] font-bold text-white">8</div>
+                    <div class="h-10 flex flex-col items-center justify-center text-[12px] font-bold text-white">9</div>
+                    <!-- Row continues... -->
+                    <div class="h-10 flex flex-col items-center justify-center text-[12px] font-bold text-white">10</div>
+                    <div class="h-10 flex flex-col items-center justify-center text-[12px] font-bold text-white relative">
+                        11
+                        <span class="w-1 h-1 rounded-full personal-bg mt-0.5"></span>
+                    </div>
+                    <div class="h-10 flex flex-col items-center justify-center text-[12px] font-bold text-white">12</div>
+                    <div class="h-10 flex flex-col items-center justify-center text-[12px] font-bold text-white">13</div>
+                    <div class="h-10 flex flex-col items-center justify-center text-[12px] font-bold text-white">14</div>
+                    <div class="h-10 flex flex-col items-center justify-center text-[12px] font-bold text-white">15</div>
+                    <div class="h-10 flex flex-col items-center justify-center text-[12px] font-bold text-white">16</div>
+                </div>
+                
+                <!-- Legend -->
+                <div class="mt-6 flex flex-wrap gap-4 border-t border-white/5 pt-4">
+                    <div class="flex items-center gap-2">
+                        <span class="w-2 h-2 rounded-full personal-bg"></span>
+                        <span class="text-[10px] font-bold text-gray-500 uppercase tracking-widest">Personal</span>
+                    </div>
+                    <div class="flex items-center gap-2">
+                        <span class="w-2 h-2 rounded-full meeting-bg"></span>
+                        <span class="text-[10px] font-bold text-gray-500 uppercase tracking-widest">Meeting</span>
+                    </div>
+                    <div class="flex items-center gap-2">
+                        <span class="w-2 h-2 rounded-full call-bg"></span>
+                        <span class="text-[10px] font-bold text-gray-500 uppercase tracking-widest">Calls</span>
+                    </div>
+                    <div class="flex items-center gap-2">
+                        <span class="w-2 h-2 rounded-full followup-bg"></span>
+                        <span class="text-[10px] font-bold text-gray-500 uppercase tracking-widest">Follow-ups</span>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Upcoming Events List -->
+            <section class="space-y-4">
+                <div class="flex items-center justify-between">
+                    <h2 class="text-xs font-bold text-gray-500 uppercase tracking-[2px]">Upcoming Today</h2>
+                    <span class="text-[10px] font-bold text-teal-400">3 Pending</span>
+                </div>
+                
+                <div class="space-y-3">
+                    <!-- Event 1 -->
+                    <div class="glass-card rounded-2xl p-4 flex gap-4">
+                        <div class="flex flex-col items-center justify-center border-r border-white/10 pr-4 shrink-0">
+                            <p class="text-sm font-black text-white">2:30</p>
+                            <p class="text-[10px] font-bold text-gray-500 uppercase">PM</p>
+                        </div>
+                        <div class="flex-1 space-y-2">
+                            <div class="flex items-center justify-between">
+                                <span class="px-2 py-0.5 rounded-md bg-teal-500/10 text-[9px] font-bold text-teal-400 uppercase border border-teal-500/20 tracking-tighter">Meeting</span>
+                                <span class="text-[10px] text-gray-500">45 Min</span>
+                            </div>
+                            <h4 class="text-sm font-bold text-white leading-none">Portfolio Review</h4>
+                            <p class="text-xs text-gray-400">Customer: <span class="text-white">Priya Sharma</span></p>
+                            <div class="flex gap-2 pt-1">
+                                <button id="join-call-1" class="flex-1 py-1.5 rounded-lg teal-bg text-[10px] font-black text-white uppercase active:scale-95 transition-all">Join Call</button>
+                                <button id="edit-event-1" class="w-9 h-9 rounded-lg glass-card flex items-center justify-center text-gray-400">
+                                    <iconify-icon icon="lucide:edit-3"></iconify-icon>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Event 2 -->
+                    <div class="glass-card rounded-2xl p-4 flex gap-4 opacity-80">
+                        <div class="flex flex-col items-center justify-center border-r border-white/10 pr-4 shrink-0">
+                            <p class="text-sm font-black text-white">4:00</p>
+                            <p class="text-[10px] font-bold text-gray-500 uppercase">PM</p>
+                        </div>
+                        <div class="flex-1 space-y-2">
+                            <div class="flex items-center justify-between">
+                                <span class="px-2 py-0.5 rounded-md bg-orange-500/10 text-[9px] font-bold text-orange-400 uppercase border border-orange-500/20 tracking-tighter">Call</span>
+                                <span class="text-[10px] text-gray-500">15 Min</span>
+                            </div>
+                            <h4 class="text-sm font-bold text-white leading-none">KYC Follow-up</h4>
+                            <p class="text-xs text-gray-400">Customer: <span class="text-white">Vikram Roy</span></p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Quick Schedule -->
+            <section class="space-y-4">
+                <div class="flex items-center justify-between">
+                    <h2 class="text-xs font-bold text-gray-500 uppercase tracking-[2px]">Quick Schedule</h2>
+                    <iconify-icon icon="lucide:plus" class="text-teal-400"></iconify-icon>
+                </div>
+                <div class="grid grid-cols-2 gap-3">
+                    <button class="glass-card rounded-2xl p-4 flex flex-col items-center gap-2 active:scale-95 transition-all">
+                        <iconify-icon icon="lucide:phone-call" class="text-orange-400 text-xl"></iconify-icon>
+                        <p class="text-[11px] font-bold text-white uppercase tracking-tighter">15 Min Call</p>
+                    </button>
+                    <button class="glass-card rounded-2xl p-4 flex flex-col items-center gap-2 active:scale-95 transition-all">
+                        <iconify-icon icon="lucide:video" class="text-teal-400 text-xl"></iconify-icon>
+                        <p class="text-[11px] font-bold text-white uppercase tracking-tighter">1 Hour Meeting</p>
+                    </button>
+                    <button class="glass-card rounded-2xl p-4 flex flex-col items-center gap-2 active:scale-95 transition-all">
+                        <iconify-icon icon="lucide:rotate-cw" class="text-yellow-400 text-xl"></iconify-icon>
+                        <p class="text-[11px] font-bold text-white uppercase tracking-tighter">Follow-up Call</p>
+                    </button>
+                    <button class="glass-card rounded-2xl p-4 flex flex-col items-center gap-2 active:scale-95 transition-all">
+                        <iconify-icon icon="lucide:clipboard-check" class="text-blue-400 text-xl"></iconify-icon>
+                        <p class="text-[11px] font-bold text-white uppercase tracking-tighter">Review Session</p>
+                    </button>
+                </div>
+                
+                <!-- Reschedule Tip -->
+                <div class="flex items-center gap-3 p-4 rounded-2xl bg-indigo-500/10 border border-indigo-500/20">
+                    <iconify-icon icon="lucide:info" class="text-indigo-400 text-xl"></iconify-icon>
+                    <p class="text-[11px] text-indigo-200 leading-tight">Pro Tip: Drag events in the week view to quickly reschedule meetings.</p>
+                </div>
+            </section>
+
+            <!-- Calendar Sync & Settings -->
+            <section class="glass-card rounded-[2rem] p-6 space-y-6">
+                <div class="flex items-center justify-between">
+                    <h3 class="text-sm font-bold text-white">Calendar Sync</h3>
+                    <div class="w-10 h-5 bg-teal-500 rounded-full relative p-1 flex items-center justify-end">
+                        <div class="w-3 h-3 bg-white rounded-full"></div>
+                    </div>
+                </div>
+                
+                <div class="space-y-4">
+                    <div class="flex items-center justify-between">
+                        <div class="flex items-center gap-3">
+                            <div class="w-5 h-5 bg-blue-500 rounded flex items-center justify-center">
+                                <iconify-icon icon="lucide:check" class="text-white text-[10px]"></iconify-icon>
+                            </div>
+                            <span class="text-xs font-bold text-gray-400">Personal Calendar</span>
+                        </div>
+                        <span class="text-[10px] font-bold text-blue-400 uppercase tracking-widest">Active</span>
+                    </div>
+                    <div class="flex items-center justify-between">
+                        <div class="flex items-center gap-3">
+                            <div class="w-5 h-5 bg-teal-500 rounded flex items-center justify-center">
+                                <iconify-icon icon="lucide:check" class="text-white text-[10px]"></iconify-icon>
+                            </div>
+                            <span class="text-xs font-bold text-gray-400">SBI Customer CRM</span>
+                        </div>
+                        <span class="text-[10px] font-bold text-teal-400 uppercase tracking-widest">Active</span>
+                    </div>
+                    <div class="flex items-center justify-between opacity-50">
+                        <div class="flex items-center gap-3">
+                            <div class="w-5 h-5 bg-white/10 rounded flex items-center justify-center"></div>
+                            <span class="text-xs font-bold text-gray-400">Google Calendar</span>
+                        </div>
+                        <span class="text-[10px] font-bold text-gray-600 uppercase tracking-widest underline decoration-dotted">Sync</span>
+                    </div>
+                </div>
+            </section>
+
+        </main>
+    </div>
+
+    <!-- Sidebar Navigation Drawer (Hidden by default) -->
+    <div id="sidebar" class="fixed inset-0 z-50 pointer-events-none opacity-0 transition-opacity duration-300">
+        <div class="sidebar-overlay absolute inset-0 bg-black/40" id="sidebar-overlay"></div>
+        <aside class="absolute top-0 left-0 w-72 h-full bg-[#0F1419] shadow-2xl transition-transform duration-300 -translate-x-full" id="sidebar-content">
+            <div class="p-6 flex flex-col h-full">
+                <div class="flex items-center gap-3 mb-10">
+                    <img src="https://api.dicebear.com/7.x/avataaars/svg?seed=RahulMehta&backgroundColor=b6e3f4" class="w-12 h-12 rounded-xl border-2 border-teal-500">
+                    <div>
+                        <h2 class="text-base font-bold text-white leading-none">Rahul Mehta</h2>
+                        <p class="text-[10px] text-teal-400 font-bold mt-1 uppercase tracking-widest">Premium RM</p>
+                    </div>
+                </div>
+
+                <nav class="flex-1 space-y-1 overflow-y-auto pb-4 no-scrollbar">
+                    <a href="rm-dashboard.html" class="flex items-center gap-3 p-3 rounded-xl text-gray-400 hover:text-white hover:bg-white/5 transition-all">
+                        <iconify-icon icon="lucide:layout-dashboard" class="text-xl"></iconify-icon>
+                        <span class="text-sm font-bold">Dashboard</span>
+                    </a>
+                    <a href="rm-customers.html" class="flex items-center gap-3 p-3 rounded-xl text-gray-400 hover:text-white hover:bg-white/5 transition-all">
+                        <iconify-icon icon="lucide:users" class="text-xl"></iconify-icon>
+                        <span class="text-sm font-bold">Assigned Customers</span>
+                    </a>
+                    <a href="rm-customer-details.html" class="flex items-center gap-3 p-3 rounded-xl text-gray-400 hover:text-white hover:bg-white/5 transition-all">
+                        <iconify-icon icon="lucide:contact" class="text-xl"></iconify-icon>
+                        <span class="text-sm font-bold">Customer Details</span>
+                    </a>
+                    <a href="rm-loan-approvals.html" class="flex items-center gap-3 p-3 rounded-xl text-gray-400 hover:text-white hover:bg-white/5 transition-all">
+                        <iconify-icon icon="lucide:file-check" class="text-xl"></iconify-icon>
+                        <span class="text-sm font-bold">Loan Approvals</span>
+                    </a>
+                    <a href="rm-investments.html" class="flex items-center gap-3 p-3 rounded-xl text-gray-400 hover:text-white hover:bg-white/5 transition-all">
+                        <iconify-icon icon="lucide:line-chart" class="text-xl"></iconify-icon>
+                        <span class="text-sm font-bold">Investment Suggestions</span>
+                    </a>
+                    <a href="rm-meetings.html" class="flex items-center gap-3 p-3 rounded-xl text-gray-400 hover:text-white hover:bg-white/5 transition-all">
+                        <iconify-icon icon="lucide:calendar" class="text-xl"></iconify-icon>
+                        <span class="text-sm font-bold">Meeting Schedule</span>
+                    </a>
+                    <a href="rm-priority-queue.html" class="flex items-center gap-3 p-3 rounded-xl text-gray-400 hover:text-white hover:bg-white/5 transition-all">
+                        <iconify-icon icon="lucide:list-ordered" class="text-xl"></iconify-icon>
+                        <span class="text-sm font-bold">Priority Queue</span>
+                    </a>
+                    <a href="rm-scheduler.html" class="flex items-center gap-3 p-3 rounded-xl bg-teal-500/10 text-teal-400 border border-teal-500/20 transition-all">
+                        <iconify-icon icon="lucide:calendar-clock" class="text-xl"></iconify-icon>
+                        <span class="text-sm font-bold">Scheduler</span>
+                    </a>
+                    <a href="rm-ai.html" class="flex items-center gap-3 p-3 rounded-xl text-gray-400 hover:text-white hover:bg-white/5 transition-all">
+                        <iconify-icon icon="lucide:sparkles" class="text-xl"></iconify-icon>
+                        <span class="text-sm font-bold">AI Insights</span>
+                    </a>
+                    <a href="rm-chat.html" class="flex items-center gap-3 p-3 rounded-xl text-gray-400 hover:text-white hover:bg-white/5 transition-all">
+                        <iconify-icon icon="lucide:message-square" class="text-xl"></iconify-icon>
+                        <span class="text-sm font-bold">RM AI Chat</span>
+                    </a>
+                    <a href="rm-notifications.html" class="flex items-center gap-3 p-3 rounded-xl text-gray-400 hover:text-white hover:bg-white/5 transition-all">
+                        <iconify-icon icon="lucide:bell" class="text-xl"></iconify-icon>
+                        <span class="text-sm font-bold">Notifications</span>
+                    </a>
+                    <a href="rm-profile.html" class="flex items-center gap-3 p-3 rounded-xl text-gray-400 hover:text-white hover:bg-white/5 transition-all">
+                        <iconify-icon icon="lucide:user" class="text-xl"></iconify-icon>
+                        <span class="text-sm font-bold">Profile</span>
+                    </a>
+                </nav>
+
+                <div class="pt-6 border-t border-white/5 mt-auto">
+                    <button onclick="goTo('login.html')" class="w-full h-12 flex items-center justify-center gap-3 rounded-xl bg-red-500/10 border border-red-500/20 text-red-500 text-xs font-black uppercase tracking-widest active:scale-95 transition-all">
+                        <iconify-icon icon="lucide:log-out" class="text-lg"></iconify-icon>
+                        Logout
+                    </button>
+                </div>
+            </div>
+        </aside>
+    </div>
+
+    <script>
+        // Set dynamic title using navigation.js utility
+        const filename = window.location.pathname.split('/').pop().replace('.html', '');
+        const formattedTitle = formatPageTitle(filename);
+        
+        document.querySelectorAll('#page-title').forEach(el => {
+            el.innerText = formattedTitle;
+        });
+        
+        document.title = `SBI AI Companion - RM ${formattedTitle}`;
+
+        // Sidebar interactions
+        const menuBtn = document.getElementById('menu-toggle');
+        const sidebar = document.getElementById('sidebar');
+        const sidebarOverlay = document.getElementById('sidebar-overlay');
+        const sidebarContent = document.getElementById('sidebar-content');
+
+        const openSidebar = () => {
+            if(!sidebar) return;
+            sidebar.classList.remove('pointer-events-none', 'opacity-0');
+            sidebar.classList.add('opacity-100');
+            sidebarContent.classList.remove('-translate-x-full');
+            sidebarContent.classList.add('translate-x-0');
+        };
+
+        const closeSidebar = () => {
+            if(!sidebar) return;
+            sidebar.classList.add('opacity-0');
+            sidebarContent.classList.remove('translate-x-0');
+            sidebarContent.classList.add('-translate-x-full');
+            setTimeout(() => {
+                sidebar.classList.add('pointer-events-none');
+            }, 300);
+        };
+
+        if(menuBtn) menuBtn.addEventListener('click', openSidebar);
+        if(sidebarOverlay) sidebarOverlay.addEventListener('click', closeSidebar);
+    </script>
+</body>
+</html>

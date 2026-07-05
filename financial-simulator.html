@@ -1,0 +1,414 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Financial Simulator - SBI AI Companion</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://code.iconify.design/iconify-icon/1.0.7/iconify-icon.min.js"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap"
+        rel="stylesheet">
+    <style>
+        @import url('https://fonts.cdnfonts.com/css/satoshi');
+
+        body {
+            font-family: 'Plus Jakarta Sans', 'Satoshi', sans-serif;
+            background-color: #080C10;
+            color: #FFFFFF;
+        }
+
+        .glass-card {
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            backdrop-filter: blur(10px);
+        }
+
+        .teal-gradient-text {
+            background: linear-gradient(135deg, #2DD4BF 0%, #0D9488 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .teal-btn {
+            background: linear-gradient(135deg, #14B8A6 0%, #0D9488 100%);
+        }
+
+        .active-goal {
+            background: rgba(20, 184, 166, 0.1);
+            border: 1px solid rgba(20, 184, 166, 0.3);
+            color: #14B8A6;
+        }
+
+        input[type=range] {
+            -webkit-appearance: none;
+            width: 100%;
+            background: transparent;
+        }
+
+        input[type=range]::-webkit-slider-runnable-track {
+            width: 100%;
+            height: 4px;
+            cursor: pointer;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 2px;
+        }
+
+        input[type=range]::-webkit-slider-thumb {
+            height: 18px;
+            width: 18px;
+            border-radius: 50%;
+            background: #14B8A6;
+            cursor: pointer;
+            -webkit-appearance: none;
+            margin-top: -7px;
+            box-shadow: 0 0 10px rgba(20, 184, 166, 0.5);
+        }
+
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+    </style>
+    <style>
+        sd-component {
+            display: block;
+        }
+    </style>
+    <script src="https://cdn.jsdelivr.net/npm/petite-vue@0.4.1/dist/petite-vue.iife.js" defer init></script>
+    <script src="theme.js"></script>
+</head>
+
+<body>
+    <div class="w-full h-screen flex flex-col bg-[#080C10]">
+
+        <!-- Reusable Dashboard Header -->
+        <!-- component: DashboardHeader (d3ea3d75-e428-4958-8674-cb7d606f8ded) -->
+        <div
+            v-scope="{ ...{&quot;userName&quot;:&quot;Priya&quot;,&quot;digitalScore&quot;:82,&quot;profileImg&quot;:&quot;https://api.dicebear.com/7.x/avataaars/svg?seed=Priya&backgroundColor=b6e3f4&quot;,&quot;hasNotifications&quot;:true}, $emit() {} }">
+            <header class="shrink-0 pt-14 px-6 pb-4 flex items-center justify-between bg-[#080C10]">
+                <div class="flex items-center gap-3">
+                    <button onclick="window.location.href='customer-dashboard.html'"
+                        class="w-10 h-10 flex items-center justify-center rounded-full bg-white/[0.03] border border-white/[0.08] backdrop-blur-[10px] active:scale-95 transition-all">
+                        <iconify-icon icon="lucide:chevron-left" class="text-xl text-white"></iconify-icon>
+                    </button>
+                    <div class="relative"><img :src="profileImg" :alt="userName"
+                            class="w-10 h-10 rounded-full border-2 border-teal-500/30">
+                        <div
+                            class="absolute bottom-0 right-0 w-2.5 h-2.5 bg-green-500 border-2 border-[#080C10] rounded-full shadow-[0_0_8px_#14B8A6]">
+                        </div>
+                    </div>
+                    <div>
+                        <h1 class="text-sm font-medium text-gray-400">Hello {{ userName }} 👋</h1>
+                        <p class="text-base font-bold text-white tracking-tight">Digital Success: <span
+                                class="text-teal-400">{{ digitalScore }}/100</span></p>
+                    </div>
+                </div>
+                <div class="flex items-center gap-4">
+                    <button onclick="window.location.href='search.html'"
+                        class="w-11 h-11 flex items-center justify-center rounded-full bg-white/[0.03] border border-white/[0.08] backdrop-blur-[10px]"><iconify-icon
+                            icon="lucide:search" class="text-xl text-white"></iconify-icon></button>
+                    <div class="relative"><button onclick="window.location.href='notifications.html'"
+                            class="w-11 h-11 flex items-center justify-center rounded-full bg-white/[0.03] border border-white/[0.08] backdrop-blur-[10px]"><iconify-icon
+                                icon="lucide:bell" class="text-xl text-white"></iconify-icon></button><span
+                            v-if="hasNotifications"
+                            class="absolute top-2.5 right-2.5 w-2 h-2 bg-red-500 rounded-full border border-[#080C10]"></span>
+                    </div>
+                </div>
+            </header>
+        </div>
+        <!-- /component: DashboardHeader (d3ea3d75-e428-4958-8674-cb7d606f8ded) -->
+
+        <!-- Main Scrollable Content -->
+        <main class="flex-1 overflow-y-auto px-6 space-y-6 pb-32">
+
+            <!-- Goal Selector -->
+            <section class="space-y-4 pt-2">
+                <div class="flex items-center justify-between">
+                    <h2 class="text-sm font-bold text-white tracking-wide uppercase">Select Your Goal</h2>
+                    <iconify-icon icon="lucide:info" class="text-gray-500 text-sm"></iconify-icon>
+                </div>
+                <div class="flex gap-3 overflow-x-auto no-scrollbar pb-2">
+                    <button onclick="window.location.href='#'"
+                        class="shrink-0 active-goal px-4 py-2.5 rounded-2xl flex items-center gap-2 text-xs font-bold transition-all">
+                        <iconify-icon icon="lucide:home" class="text-lg"></iconify-icon> Dream House
+                    </button>
+                    <button onclick="window.location.href='#'"
+                        class="shrink-0 glass-card px-4 py-2.5 rounded-2xl flex items-center gap-2 text-xs font-bold text-gray-400 hover:text-white transition-all">
+                        <iconify-icon icon="lucide:umbrella" class="text-lg"></iconify-icon> Retirement
+                    </button>
+                    <button onclick="window.location.href='#'"
+                        class="shrink-0 glass-card px-4 py-2.5 rounded-2xl flex items-center gap-2 text-xs font-bold text-gray-400 hover:text-white transition-all">
+                        <iconify-icon icon="lucide:graduation-cap" class="text-lg"></iconify-icon> Education
+                    </button>
+                    <button onclick="window.location.href='#'"
+                        class="shrink-0 glass-card px-4 py-2.5 rounded-2xl flex items-center gap-2 text-xs font-bold text-gray-400 hover:text-white transition-all">
+                        <iconify-icon icon="lucide:heart" class="text-lg"></iconify-icon> Marriage
+                    </button>
+                    <button onclick="window.location.href='#'"
+                        class="shrink-0 glass-card px-4 py-2.5 rounded-2xl flex items-center gap-2 text-xs font-bold text-gray-400 hover:text-white transition-all">
+                        <iconify-icon icon="lucide:car" class="text-lg"></iconify-icon> Luxury Car
+                    </button>
+                </div>
+            </section>
+
+            <!-- Simulator Calculator -->
+            <section class="glass-card rounded-[2.5rem] p-6 space-y-6">
+                <!-- Target Amount -->
+                <div class="space-y-3">
+                    <div class="flex justify-between items-end">
+                        <label class="text-[11px] font-bold text-gray-500 uppercase tracking-widest">Target
+                            Amount</label>
+                        <span class="text-xl font-extrabold text-white">₹1.5 Cr</span>
+                    </div>
+                    <input type="range" min="1000000" max="50000000" step="1000000" value="15000000" id="target-range">
+                </div>
+
+                <!-- Time Period -->
+                <div class="space-y-3">
+                    <div class="flex justify-between items-end">
+                        <label class="text-[11px] font-bold text-gray-500 uppercase tracking-widest">Years to
+                            Achieve</label>
+                        <span class="text-xl font-extrabold text-white">12 Years</span>
+                    </div>
+                    <input type="range" min="1" max="30" step="1" value="12" id="years-range">
+                </div>
+
+                <!-- Monthly Contribution -->
+                <div class="space-y-3">
+                    <div class="flex justify-between items-end">
+                        <label class="text-[11px] font-bold text-gray-500 uppercase tracking-widest">Monthly SIP</label>
+                        <span class="text-xl font-extrabold text-teal-400">₹45,500</span>
+                    </div>
+                    <input type="range" min="5000" max="200000" step="5000" value="45500" id="sip-range">
+                </div>
+
+                <div class="pt-4 flex items-center gap-3">
+                    <div
+                        class="flex-1 h-12 glass-card rounded-2xl flex items-center justify-center gap-2 border-teal-500/20">
+                        <span class="text-[11px] font-bold text-gray-400">Expected Rate:</span>
+                        <span class="text-sm font-bold text-white">12% p.a.</span>
+                    </div>
+                    <button id="recalculate-btn"
+                        class="w-12 h-12 rounded-2xl teal-btn flex items-center justify-center shadow-lg shadow-teal-500/20">
+                        <iconify-icon icon="lucide:refresh-cw" class="text-xl text-white"></iconify-icon>
+                    </button>
+                </div>
+            </section>
+
+            <!-- Visualization: Projected Returns -->
+            <section class="space-y-4">
+                <h2 class="text-sm font-bold text-white tracking-wide uppercase">Projection Strategy</h2>
+                <div class="glass-card rounded-[2rem] p-6 relative overflow-hidden">
+                    <!-- SVG Chart Overlay -->
+                    <div class="w-full h-40 relative mb-4">
+                        <svg viewBox="0 0 300 100" class="w-full h-full">
+                            <!-- Area under curve -->
+                            <path d="M0 100 C 50 95, 100 80, 150 60 C 200 40, 250 20, 300 0 L 300 100 L 0 100 Z"
+                                fill="url(#grad1)" />
+                            <!-- Main line -->
+                            <path d="M0 100 C 50 95, 100 80, 150 60 C 200 40, 250 20, 300 0" fill="none"
+                                stroke="#14B8A6" stroke-width="3" />
+
+                            <defs>
+                                <linearGradient id="grad1" x1="0%" y1="0%" x2="0%" y2="100%">
+                                    <stop offset="0%" style="stop-color:#14B8A6;stop-opacity:0.2" />
+                                    <stop offset="100%" style="stop-color:#14B8A6;stop-opacity:0" />
+                                </linearGradient>
+                            </defs>
+                        </svg>
+                        <!-- Floating Data Tooltip -->
+                        <div class="absolute top-4 right-4 glass-card px-3 py-1.5 rounded-lg border-teal-500/20">
+                            <p class="text-[10px] text-gray-400 font-bold uppercase">Estimated Value</p>
+                            <p class="text-sm font-extrabold text-white">₹1.84 Cr</p>
+                        </div>
+                    </div>
+
+                    <!-- Breakdown -->
+                    <div class="grid grid-cols-2 gap-4">
+                        <div class="space-y-1">
+                            <p class="text-[10px] text-gray-500 font-bold uppercase tracking-tighter">Invested Amount
+                            </p>
+                            <div class="flex items-center gap-2">
+                                <div class="w-1.5 h-1.5 rounded-full bg-gray-500"></div>
+                                <span class="text-sm font-extrabold text-white">₹65.5 Lakh</span>
+                            </div>
+                        </div>
+                        <div class="space-y-1 text-right">
+                            <p class="text-[10px] text-gray-500 font-bold uppercase tracking-tighter">Wealth Gain</p>
+                            <div class="flex items-center gap-2 justify-end">
+                                <span class="text-sm font-extrabold text-teal-400">+₹1.19 Cr</span>
+                                <div class="w-1.5 h-1.5 rounded-full bg-teal-400"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- AI Companion Insights -->
+            <section class="space-y-4">
+                <div class="flex items-center justify-between">
+                    <h2 class="text-sm font-bold text-white tracking-wide uppercase">AI Recommendations</h2>
+                    <span
+                        class="px-2 py-0.5 rounded-full bg-teal-500/10 text-[10px] text-teal-400 font-bold uppercase border border-teal-500/20">Optimal</span>
+                </div>
+                <div class="glass-card rounded-[2rem] p-5 relative bg-indigo-500/5">
+                    <div class="flex gap-4">
+                        <div class="shrink-0 w-12 h-12 rounded-2xl bg-teal-500/20 flex items-center justify-center">
+                            <iconify-icon icon="lucide:sparkles" class="text-2xl text-teal-400"></iconify-icon>
+                        </div>
+                        <div class="space-y-2">
+                            <p class="text-xs font-bold text-white leading-relaxed">
+                                To reach <span class="text-teal-400">₹1.5 Cr</span> in 12 years, we suggest a <span
+                                    class="text-indigo-400 underline decoration-indigo-500/30">Step-Up SIP</span> of 10%
+                                annually.
+                            </p>
+                            <p class="text-[11px] text-gray-400 leading-normal">
+                                This reduces your initial monthly commitment by 18% while still meeting your goal
+                                safely.
+                            </p>
+                        </div>
+                    </div>
+                    <button onclick="window.location.href='#'"
+                        class="w-full mt-4 h-12 rounded-2xl teal-btn text-[12px] font-bold text-white uppercase tracking-widest flex items-center justify-center gap-2 shadow-xl shadow-teal-500/20">
+                        Apply AI Strategy <iconify-icon icon="lucide:arrow-right" class="text-lg"></iconify-icon>
+                    </button>
+                </div>
+            </section>
+
+            <!-- Goal Timeline -->
+            <section class="space-y-4 pb-10">
+                <h2 class="text-sm font-bold text-white tracking-wide uppercase">Timeline & Milestones</h2>
+                <div
+                    class="relative pl-6 space-y-8 before:content-[''] before:absolute before:left-[7px] before:top-2 before:bottom-2 before:w-[1px] before:bg-white/10">
+                    <!-- Milestone 1 -->
+                    <div class="relative">
+                        <div
+                            class="absolute -left-[23px] top-1 w-4 h-4 rounded-full bg-[#080C10] border-2 border-teal-500 z-10">
+                        </div>
+                        <div class="space-y-1">
+                            <p class="text-xs font-bold text-teal-400">Year 3: The Launchpad</p>
+                            <p class="text-[11px] text-gray-400">Wealth reaches ₹22 Lakhs. Compounding starts taking
+                                effect.</p>
+                        </div>
+                    </div>
+                    <!-- Milestone 2 -->
+                    <div class="relative">
+                        <div
+                            class="absolute -left-[23px] top-1 w-4 h-4 rounded-full bg-[#080C10] border-2 border-white/20 z-10">
+                        </div>
+                        <div class="space-y-1">
+                            <p class="text-xs font-bold text-white">Year 7: Milestone Achieved</p>
+                            <p class="text-[11px] text-gray-400">Target 50% reached. Consider rebalancing for safety.
+                            </p>
+                        </div>
+                    </div>
+                    <!-- Milestone 3 -->
+                    <div class="relative">
+                        <div
+                            class="absolute -left-[23px] top-1 w-4 h-4 rounded-full bg-[#080C10] border-2 border-white/20 z-10">
+                        </div>
+                        <div class="space-y-1 text-gray-500">
+                            <p class="text-xs font-bold">Year 12: Goal Success</p>
+                            <p class="text-[11px]">Final corpus of ₹1.84 Cr ready for withdrawal.</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <!-- Reusable Bottom Navigation -->
+        <!-- component: BottomNavigation (48010275-ed6b-4d74-b54f-3b4490ba3dc3) -->
+        <div
+            v-scope="{ ...{&quot;activeItem&quot;:&quot;invest&quot;,&quot;homeHref&quot;:&quot;customer-dashboard.html&quot;,&quot;investHref&quot;:&quot;#&quot;,&quot;payHref&quot;:&quot;payments.html&quot;,&quot;menuHref&quot;:&quot;menu.html&quot;}, $emit() {} }">
+            <nav
+                class="fixed bottom-0 left-0 right-0 h-[84px] bg-[#080C10]/95 backdrop-blur-xl border-t border-white/5 px-6 flex items-center justify-between pb-[24px] z-50">
+                <a :href="homeHref" class="flex flex-col items-center gap-1 transition-colors"
+                    :class="{ 'text-teal-400': activeItem === 'home', 'text-gray-500 hover:text-white': activeItem !== 'home' }">
+                    <iconify-icon icon="lucide:layout-dashboard" class="text-xl"></iconify-icon>
+                    <span class="text-[10px] font-bold">Home</span>
+                </a>
+                <a :href="investHref" class="flex flex-col items-center gap-1 transition-colors"
+                    :class="{ 'text-teal-400': activeItem === 'invest', 'text-gray-500 hover:text-white': activeItem !== 'invest' }">
+                    <iconify-icon icon="lucide:line-chart" class="text-xl"></iconify-icon>
+                    <span class="text-[10px] font-bold">Invest</span>
+                </a>
+                <div class="relative -top-6">
+                    <button onclick="window.location.href='ai-copilot.html'"
+                        class="w-16 h-16 rounded-full bg-gradient-to-br from-[#14B8A6] to-[#0D9488] shadow-2xl shadow-teal-500/40 flex items-center justify-center border-[6px] border-[#080C10] transition-transform active:scale-95">
+                        <iconify-icon icon="lucide:sparkles" class="text-2xl text-white"></iconify-icon>
+                    </button>
+                </div>
+                <a :href="payHref" class="flex flex-col items-center gap-1 transition-colors"
+                    :class="{ 'text-teal-400': activeItem === 'pay', 'text-gray-500 hover:text-white': activeItem !== 'pay' }">
+                    <iconify-icon icon="lucide:send" class="text-xl"></iconify-icon>
+                    <span class="text-[10px] font-bold">Pay</span>
+                </a>
+                <a :href="menuHref" class="flex flex-col items-center gap-1 transition-colors"
+                    :class="{ 'text-teal-400': activeItem === 'menu', 'text-gray-500 hover:text-white': activeItem !== 'menu' }">
+                    <iconify-icon icon="lucide:settings-2" class="text-xl"></iconify-icon>
+                    <span class="text-[10px] font-bold">Menu</span>
+                </a>
+            </nav>
+        </div>
+        <!-- /component: BottomNavigation (48010275-ed6b-4d74-b54f-3b4490ba3dc3) -->
+
+    </div>
+
+    <script>
+        // Simple reactive-like behavior for the range sliders
+        const targetRange = document.getElementById('target-range');
+        const yearsRange = document.getElementById('years-range');
+        const sipRange = document.getElementById('sip-range');
+        const recalculateBtn = document.getElementById('recalculate-btn');
+
+        const updateValues = () => {
+            // Simple visual feedback on slide
+            console.log('Calculating with:', {
+                target: targetRange.value,
+                years: yearsRange.value,
+                sip: sipRange.value
+            });
+        };
+
+        targetRange.addEventListener('input', updateValues);
+        yearsRange.addEventListener('input', updateValues);
+        sipRange.addEventListener('input', updateValues);
+
+        recalculateBtn.addEventListener('click', () => {
+            recalculateBtn.classList.add('animate-spin');
+
+            const graphPath = document.querySelector('path[fill="none"]');
+            const graphArea = document.querySelector('path[fill="url(#grad1)"]');
+
+            if (graphPath && graphArea) {
+                graphPath.style.transition = "all 0.8s ease-in-out";
+                graphArea.style.transition = "all 0.8s ease-in-out";
+
+                // Animate to a higher projected curve
+                graphPath.setAttribute('d', 'M0 100 C 50 85, 100 65, 150 45 C 200 25, 250 5, 300 -10');
+                graphArea.setAttribute('d', 'M0 100 C 50 85, 100 65, 150 45 C 200 25, 250 5, 300 -10 L 300 100 L 0 100 Z');
+            }
+
+            setTimeout(() => {
+                recalculateBtn.classList.remove('animate-spin');
+
+                // Update Estimated Value text
+                const estimatedValue = document.querySelector('.absolute.top-4.right-4 .text-sm.font-extrabold.text-white');
+                if (estimatedValue) estimatedValue.innerText = '₹1.92 Cr';
+
+                // Update AI Recommendation text
+                const aiRecValue = document.querySelector('.bg-indigo-500\\/5 p span.text-teal-400');
+                if (aiRecValue) aiRecValue.innerText = '₹1.92 Cr';
+            }, 800);
+        });
+    </script>
+</body>
+
+</html>

@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SBI AI Companion - Placeholder</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://code.iconify.design/iconify-icon/1.0.7/iconify-icon.min.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <script src="navigation.js"></script>
+    <style>
+        @import url('https://fonts.cdnfonts.com/css/satoshi');
+        body { font-family: 'Plus Jakarta Sans', 'Satoshi', sans-serif; background-color: #080C10; color: #FFFFFF; }
+        .glass-card { background: rgba(255, 255, 255, 0.03); border: 1px solid rgba(255, 255, 255, 0.08); backdrop-filter: blur(10px); }
+        .teal-btn { background: linear-gradient(135deg, #14B8A6 0%, #0D9488 100%); }
+    </style>
+    <script src="theme.js"></script>
+</head>
+<body class="w-full h-screen flex flex-col bg-[#080C10]">
+    
+    <!-- Header -->
+    <header class="shrink-0 pt-14 px-6 pb-4 flex items-center justify-between">
+        <div class="flex items-center gap-4">
+            <button onclick="safeBack('kyc-center.html')" class="w-10 h-10 flex items-center justify-center rounded-full glass-card active:scale-95 transition-all">
+                <iconify-icon icon="lucide:arrow-left" class="text-xl text-white"></iconify-icon>
+            </button>
+            <h1 class="text-xl font-bold text-white tracking-tight">KYC Center</h1>
+        </div>
+        <button onclick="goTo('ai-companion.html?context=kyc')" id="help-btn" class="w-10 h-10 flex items-center justify-center rounded-full glass-card active:scale-95 transition-all">
+            <iconify-icon icon="lucide:help-circle" class="text-xl text-white"></iconify-icon>
+        </button>
+    </header>
+
+    <!-- Navigation Tabs -->
+    <nav class="shrink-0 px-6 border-b border-white/5 overflow-x-auto flex whitespace-nowrap" style="scrollbar-width: none; -ms-overflow-style: none;">
+        <a href="kyc-center.html" class="px-4 py-3 text-sm font-medium text-gray-500 block no-underline transition-colors hover:text-white">Current Status</a>
+        <a href="document-upload.html" class="px-4 py-3 text-sm font-medium text-gray-500 block no-underline transition-colors hover:text-white">Document Upload</a>
+        <a href="verification.html" class="px-4 py-3 text-sm font-bold text-teal-400 border-b-2 border-teal-400 block no-underline">Verification</a>
+        <a href="kyc-history.html" class="px-4 py-3 text-sm font-medium text-gray-500 block no-underline transition-colors hover:text-white">History</a>
+    </nav>
+
+    <main class="flex-1 overflow-y-auto px-6 space-y-6 pt-6 pb-32">
+        
+        <!-- Verification Overview -->
+        <section class="glass-card rounded-3xl p-6 relative overflow-hidden">
+            <div class="absolute top-0 right-0 w-32 h-32 bg-blue-500/10 blur-[60px] rounded-full"></div>
+            <div class="flex items-center gap-4 mb-2">
+                <div class="w-12 h-12 rounded-xl bg-blue-500/10 flex items-center justify-center border border-blue-500/20">
+                    <iconify-icon icon="lucide:shield-check" class="text-2xl text-blue-400"></iconify-icon>
+                </div>
+                <div>
+                    <h2 class="text-base font-bold text-white">Identity Verification</h2>
+                    <p class="text-[11px] text-gray-400 font-medium">Verify your identity to unlock full features.</p>
+                </div>
+            </div>
+            
+            <div class="mt-5 p-4 rounded-2xl bg-white/5 border border-white/10 flex items-start gap-3">
+                <iconify-icon icon="lucide:info" class="text-lg text-teal-400 shrink-0 mt-0.5"></iconify-icon>
+                <p class="text-xs text-gray-300 leading-relaxed">
+                    As per RBI guidelines, we need to verify your identity. Please complete one of the verification methods below.
+                </p>
+            </div>
+        </section>
+
+        <!-- Verification Methods -->
+        <section class="space-y-4">
+            <h3 class="text-sm font-bold text-white uppercase tracking-wider">Available Methods</h3>
+            
+            <!-- Method 1: Video KYC -->
+            <div class="glass-card rounded-3xl p-5 border-teal-500/30 relative overflow-hidden group cursor-pointer active:scale-[0.98] transition-all" onclick="showToast('Initializing Video KYC...'); setTimeout(() => goTo('kyc-completed.html'), 1500);">
+                <div class="absolute inset-0 bg-gradient-to-r from-teal-500/10 to-transparent opacity-50"></div>
+                <div class="flex items-center justify-between relative z-10">
+                    <div class="flex items-center gap-4">
+                        <div class="w-12 h-12 rounded-full bg-teal-500/20 flex items-center justify-center border border-teal-500/30">
+                            <iconify-icon icon="lucide:video" class="text-2xl text-teal-400"></iconify-icon>
+                        </div>
+                        <div>
+                            <div class="flex items-center gap-2">
+                                <h4 class="text-sm font-bold text-white">Video KYC</h4>
+                                <span class="px-2 py-0.5 rounded text-[8px] font-black uppercase tracking-widest bg-teal-500/20 text-teal-400">Recommended</span>
+                            </div>
+                            <p class="text-[11px] text-gray-400 mt-1">Connect with an agent in 2 mins</p>
+                        </div>
+                    </div>
+                    <iconify-icon icon="lucide:chevron-right" class="text-xl text-gray-500 group-hover:text-teal-400 transition-colors"></iconify-icon>
+                </div>
+            </div>
+
+            <!-- Method 2: Offline Aadhaar (XML) -->
+            <input type="file" id="aadhaar-xml-upload" class="hidden" accept=".xml,.zip" onchange="if(this.files[0]) { showToast('Aadhaar XML uploaded!'); setTimeout(() => goTo('kyc-completed.html'), 1500); }">
+            <div class="glass-card rounded-3xl p-5 border-white/10 relative overflow-hidden group cursor-pointer hover:border-white/20 active:scale-[0.98] transition-all" onclick="document.getElementById('aadhaar-xml-upload').click()">
+                <div class="flex items-center justify-between relative z-10">
+                    <div class="flex items-center gap-4">
+                        <div class="w-12 h-12 rounded-full bg-white/5 flex items-center justify-center border border-white/10">
+                            <iconify-icon icon="lucide:file-text" class="text-2xl text-gray-400"></iconify-icon>
+                        </div>
+                        <div>
+                            <h4 class="text-sm font-bold text-white">Offline Aadhaar</h4>
+                            <p class="text-[11px] text-gray-400 mt-1">Upload Aadhaar Paperless XML</p>
+                        </div>
+                    </div>
+                    <iconify-icon icon="lucide:chevron-right" class="text-xl text-gray-500 group-hover:text-white transition-colors"></iconify-icon>
+                </div>
+            </div>
+
+            <!-- Method 3: In-Branch -->
+            <div class="glass-card rounded-3xl p-5 border-white/10 relative overflow-hidden group cursor-pointer hover:border-white/20 active:scale-[0.98] transition-all" onclick="showToast('Appointment Scheduled!'); setTimeout(() => goTo('kyc-completed.html'), 1500);">
+                <div class="flex items-center justify-between relative z-10">
+                    <div class="flex items-center gap-4">
+                        <div class="w-12 h-12 rounded-full bg-white/5 flex items-center justify-center border border-white/10">
+                            <iconify-icon icon="lucide:building-2" class="text-2xl text-gray-400"></iconify-icon>
+                        </div>
+                        <div>
+                            <h4 class="text-sm font-bold text-white">Branch Visit</h4>
+                            <p class="text-[11px] text-gray-400 mt-1">Biometric verification at branch</p>
+                        </div>
+                    </div>
+                    <iconify-icon icon="lucide:chevron-right" class="text-xl text-gray-500 group-hover:text-white transition-colors"></iconify-icon>
+                </div>
+            </div>
+        </section>
+
+        <!-- Security Note -->
+        <div class="flex items-center justify-center gap-2 mt-8 opacity-60">
+            <iconify-icon icon="lucide:lock" class="text-sm text-gray-400"></iconify-icon>
+            <span class="text-[10px] font-bold text-gray-400 uppercase tracking-widest">End-to-End Encrypted</span>
+        </div>
+    </main>
+
+    <!-- Bottom Navigation Reusable Component -->
+    <nav class="fixed bottom-0 left-0 right-0 h-[84px] bg-[#080C10]/95 backdrop-blur-[24px] border-t border-white/5 px-6 flex items-center justify-between pb-[24px] z-50">
+        <a href="dashboard.html" class="flex flex-col items-center gap-1 transition-colors duration-[250ms] text-gray-500 hover:text-white" data-nav="home">
+            <iconify-icon icon="lucide:layout-dashboard" class="text-xl"></iconify-icon>
+            <span class="text-[10px] font-bold">Home</span>
+        </a>
+        <a href="investments.html" class="flex flex-col items-center gap-1 transition-colors duration-[250ms] text-gray-500 hover:text-white" data-nav="invest">
+            <iconify-icon icon="lucide:line-chart" class="text-xl"></iconify-icon>
+            <span class="text-[10px] font-bold">Invest</span>
+        </a>
+        <div class="relative -top-6">
+            <button onclick="goTo('ai-companion.html')" class="w-[68px] h-[68px] rounded-full bg-gradient-to-br from-[#14B8A6] to-[#0D9488] shadow-[0_0_40px_rgba(20,184,166,0.45)] flex items-center justify-center border-[6px] border-[#080C10] transition-transform active:scale-95">
+                <iconify-icon icon="lucide:sparkles" class="text-2xl text-white"></iconify-icon>
+            </button>
+        </div>
+        <a href="payments.html" class="flex flex-col items-center gap-1 transition-colors duration-[250ms] text-gray-500 hover:text-white" data-nav="pay">
+            <iconify-icon icon="lucide:send" class="text-xl"></iconify-icon>
+            <span class="text-[10px] font-bold">Pay</span>
+        </a>
+        <a href="menu.html" class="flex flex-col items-center gap-1 transition-colors duration-[250ms] text-gray-500 hover:text-white" data-nav="menu">
+            <iconify-icon icon="lucide:settings-2" class="text-xl"></iconify-icon>
+            <span class="text-[10px] font-bold">Menu</span>
+        </a>
+    </nav>
+    <script>
+        // Set dynamic title
+        const filename = window.location.pathname.split('/').pop().replace('.html', '').replace(/-/g, ' ');
+        document.getElementById('page-title').innerText = filename || 'Module';
+        document.getElementById('content-title').innerText = filename || 'Module';
+        
+        // Highlight active navigation tab
+        if (typeof setActiveNav === 'function') {
+            setActiveNav('home');
+        }
+    </script>
+</body>
+</html>

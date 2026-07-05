@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SBI AI Companion - RM Customers</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://code.iconify.design/iconify-icon/1.0.7/iconify-icon.min.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <script src="navigation.js"></script>
+    <style>
+        @import url('https://fonts.cdnfonts.com/css/satoshi');
+        body { font-family: 'Plus Jakarta Sans', 'Satoshi', sans-serif; background-color: #080C10; color: #FFFFFF; }
+        .glass-card { background: rgba(255, 255, 255, 0.03); border: 1px solid rgba(255, 255, 255, 0.08); backdrop-filter: blur(10px); }
+        .teal-btn { background: linear-gradient(135deg, #14B8A6 0%, #0D9488 100%); }
+    </style>
+    <script src="theme.js"></script>
+</head>
+<body class="w-full h-screen flex flex-col bg-[#080C10]">
+    
+    <!-- Reusable RM Header -->
+    <header class="shrink-0 pt-14 px-6 pb-4 flex items-center gap-4 bg-[#080C10] z-40 relative">
+        <button id="menu-toggle" class="w-10 h-10 flex items-center justify-center rounded-full glass-card active:scale-90 transition-transform">
+            <iconify-icon icon="lucide:menu" class="text-xl text-white"></iconify-icon>
+        </button>
+        <button onclick="safeBack('rm-dashboard.html')" class="w-10 h-10 flex items-center justify-center rounded-full glass-card active:scale-95 transition-all">
+            <iconify-icon icon="lucide:arrow-left" class="text-xl text-white"></iconify-icon>
+        </button>
+        <h1 class="text-xl font-bold text-white tracking-tight capitalize" id="page-title">Customers</h1>
+        <div class="flex-1"></div>
+        <button onclick="goTo('rm-ai.html')" class="w-10 h-10 flex items-center justify-center rounded-full glass-card active:scale-95 transition-all">
+            <iconify-icon icon="lucide:sparkles" class="text-xl text-teal-400"></iconify-icon>
+        </button>
+    </header>
+
+    <main class="flex-1 overflow-y-auto px-6 space-y-6 pt-2 pb-32 relative">
+        
+        <!-- Search and Filter -->
+        <div class="flex gap-3">
+            <div class="relative flex-1">
+                <input type="text" placeholder="Search customers..." class="w-full h-12 bg-white/5 border border-white/10 rounded-2xl pl-11 pr-4 text-sm text-white placeholder-gray-500 focus:outline-none focus:border-teal-500/50 transition-all">
+                <iconify-icon icon="lucide:search" class="absolute left-4 top-1/2 -translate-y-1/2 text-lg text-gray-500"></iconify-icon>
+            </div>
+            <button class="w-12 h-12 rounded-2xl bg-white/5 border border-white/10 flex items-center justify-center active:scale-95 transition-all">
+                <iconify-icon icon="lucide:sliders-horizontal" class="text-lg text-white"></iconify-icon>
+            </button>
+        </div>
+
+        <div class="flex gap-2 overflow-x-auto pb-2 scrollbar-hide">
+            <button class="px-4 py-2 rounded-xl bg-teal-500 text-white text-xs font-bold shrink-0">All (142)</button>
+            <button class="px-4 py-2 rounded-xl glass-card text-gray-400 text-xs font-bold shrink-0 hover:bg-white/5 transition-all">High Net Worth (38)</button>
+            <button class="px-4 py-2 rounded-xl glass-card text-red-400 text-xs font-bold shrink-0 hover:bg-white/5 transition-all">At Risk (3)</button>
+            <button class="px-4 py-2 rounded-xl glass-card text-gray-400 text-xs font-bold shrink-0 hover:bg-white/5 transition-all">Pending KYC (12)</button>
+        </div>
+
+        <!-- Customer List -->
+        <div class="space-y-4">
+            
+            <div class="glass-card rounded-3xl p-5 cursor-pointer active:scale-[0.98] transition-all" onclick="goTo('rm-customer-details.html')">
+                <div class="flex justify-between items-start mb-4">
+                    <div class="flex items-center gap-3">
+                        <img src="https://i.pravatar.cc/150?img=11" alt="Sarah Jenkins" class="w-12 h-12 rounded-full border border-white/10">
+                        <div>
+                            <h3 class="text-sm font-bold text-white flex items-center gap-2">Sarah Jenkins <iconify-icon icon="lucide:check-circle" class="text-teal-400 text-xs"></iconify-icon></h3>
+                            <p class="text-[11px] text-gray-400 mt-0.5">Premium Plus</p>
+                        </div>
+                    </div>
+                    <div class="w-8 h-8 rounded-full bg-green-500/10 flex items-center justify-center">
+                        <span class="text-xs font-black text-green-400">92</span>
+                    </div>
+                </div>
+                <div class="grid grid-cols-2 gap-4 border-t border-white/10 pt-4">
+                    <div>
+                        <p class="text-[10px] font-bold text-gray-500 uppercase tracking-widest mb-1">Total AUM</p>
+                        <p class="text-sm font-bold text-white">₹85.4 Lakhs</p>
+                    </div>
+                    <div>
+                        <p class="text-[10px] font-bold text-gray-500 uppercase tracking-widest mb-1">Next Action</p>
+                        <p class="text-xs font-bold text-teal-400">FD Renewal Due</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="glass-card rounded-3xl p-5 cursor-pointer active:scale-[0.98] transition-all" onclick="goTo('rm-customer-details.html')">
+                <div class="flex justify-between items-start mb-4">
+                    <div class="flex items-center gap-3">
+                        <img src="https://i.pravatar.cc/150?img=33" alt="Rahul Sharma" class="w-12 h-12 rounded-full border border-white/10">
+                        <div>
+                            <h3 class="text-sm font-bold text-white flex items-center gap-2">Rahul Sharma <iconify-icon icon="lucide:check-circle" class="text-teal-400 text-xs"></iconify-icon></h3>
+                            <p class="text-[11px] text-gray-400 mt-0.5">Corporate</p>
+                        </div>
+                    </div>
+                    <div class="w-8 h-8 rounded-full bg-yellow-500/10 flex items-center justify-center">
+                        <span class="text-xs font-black text-yellow-400">65</span>
+                    </div>
+                </div>
+                <div class="grid grid-cols-2 gap-4 border-t border-white/10 pt-4">
+                    <div>
+                        <p class="text-[10px] font-bold text-gray-500 uppercase tracking-widest mb-1">Total AUM</p>
+                        <p class="text-sm font-bold text-white">₹1.2 Crores</p>
+                    </div>
+                    <div>
+                        <p class="text-[10px] font-bold text-gray-500 uppercase tracking-widest mb-1">Next Action</p>
+                        <p class="text-xs font-bold text-yellow-400">Low Engagement</p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="glass-card rounded-3xl p-5 cursor-pointer active:scale-[0.98] transition-all border-l-4 border-l-red-500" onclick="goTo('rm-customer-details.html')">
+                <div class="flex justify-between items-start mb-4">
+                    <div class="flex items-center gap-3">
+                        <img src="https://i.pravatar.cc/150?img=68" alt="Amit Patel" class="w-12 h-12 rounded-full border border-white/10">
+                        <div>
+                            <h3 class="text-sm font-bold text-white flex items-center gap-2">Amit Patel</h3>
+                            <p class="text-[11px] text-gray-400 mt-0.5">Standard</p>
+                        </div>
+                    </div>
+                    <div class="w-8 h-8 rounded-full bg-red-500/10 flex items-center justify-center">
+                        <span class="text-xs font-black text-red-400">41</span>
+                    </div>
+                </div>
+                <div class="grid grid-cols-2 gap-4 border-t border-white/10 pt-4">
+                    <div>
+                        <p class="text-[10px] font-bold text-gray-500 uppercase tracking-widest mb-1">Total AUM</p>
+                        <p class="text-sm font-bold text-white">₹15.2 Lakhs</p>
+                    </div>
+                    <div>
+                        <p class="text-[10px] font-bold text-gray-500 uppercase tracking-widest mb-1">Next Action</p>
+                        <p class="text-xs font-bold text-red-400">Large Withdrawal</p>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </main>
+
+    <!-- Shared RM Bottom Nav -->
+    <nav class="fixed bottom-0 left-0 right-0 h-[84px] bg-[#080C10]/95 backdrop-blur-xl border-t border-white/5 px-6 flex items-center justify-between pb-[24px] z-50">
+        <button onclick="goTo('rm-dashboard.html')" class="flex flex-col items-center gap-1 transition-colors text-gray-500 hover:text-white" data-nav="home">
+            <iconify-icon icon="lucide:layout-dashboard" class="text-xl"></iconify-icon>
+            <span class="text-[10px] font-bold">Dashboard</span>
+        </button>
+        <button onclick="goTo('rm-customers.html')" class="flex flex-col items-center gap-1 transition-colors text-teal-400" data-nav="customers">
+            <iconify-icon icon="lucide:users" class="text-xl"></iconify-icon>
+            <span class="text-[10px] font-bold">Customers</span>
+        </button>
+        <div class="relative -top-6">
+            <button onclick="goTo('rm-ai.html')" class="w-16 h-16 rounded-full bg-gradient-to-br from-[#14B8A6] to-[#0D9488] shadow-2xl shadow-teal-500/40 flex items-center justify-center border-[6px] border-[#080C10] transition-transform active:scale-95">
+                <iconify-icon icon="lucide:sparkles" class="text-2xl text-white"></iconify-icon>
+            </button>
+        </div>
+        <button onclick="goTo('rm-meetings.html')" class="flex flex-col items-center gap-1 transition-colors text-gray-500 hover:text-white" data-nav="meetings">
+            <iconify-icon icon="lucide:calendar" class="text-xl"></iconify-icon>
+            <span class="text-[10px] font-bold">Meetings</span>
+        </button>
+        <button onclick="goTo('rm-profile.html')" class="flex flex-col items-center gap-1 transition-colors text-gray-500 hover:text-white" data-nav="profile">
+            <iconify-icon icon="lucide:user" class="text-xl"></iconify-icon>
+            <span class="text-[10px] font-bold">Profile</span>
+        </button>
+    </nav>
+
+    <!-- Sidebar Navigation Drawer -->
+    <div id="sidebar" class="fixed inset-0 z-50 pointer-events-none opacity-0 transition-opacity duration-300">
+        <div class="sidebar-overlay absolute inset-0 bg-black/40" id="sidebar-overlay"></div>
+        <aside class="absolute top-0 left-0 w-72 h-full bg-[#0F1419] shadow-2xl transition-transform duration-300 -translate-x-full" id="sidebar-content">
+            <div class="p-6 flex flex-col h-full">
+                <div class="flex items-center gap-3 mb-10">
+                    <img src="https://api.dicebear.com/7.x/avataaars/svg?seed=RahulMehta&backgroundColor=b6e3f4" class="w-12 h-12 rounded-xl border-2 border-teal-500">
+                    <div>
+                        <h2 class="text-base font-bold text-white leading-none">Rahul Mehta</h2>
+                        <p class="text-[10px] text-teal-400 font-bold mt-1 uppercase tracking-widest">Premium RM</p>
+                    </div>
+                </div>
+
+                <nav class="flex-1 space-y-1 overflow-y-auto pb-4 no-scrollbar">
+                    <a href="javascript:void(0)" onclick="goTo('rm-dashboard.html')" class="flex items-center gap-3 p-3 rounded-xl text-gray-400 hover:text-white hover:bg-white/5 transition-all">
+                        <iconify-icon icon="lucide:layout-dashboard" class="text-xl"></iconify-icon>
+                        <span class="text-sm font-bold">Dashboard</span>
+                    </a>
+                    <a href="javascript:void(0)" onclick="goTo('rm-customers.html')" class="flex items-center gap-3 p-3 rounded-xl text-teal-400 bg-white/5 transition-all">
+                        <iconify-icon icon="lucide:users" class="text-xl"></iconify-icon>
+                        <span class="text-sm font-bold">Assigned Customers</span>
+                    </a>
+                    <a href="javascript:void(0)" onclick="goTo('rm-priority-queue.html')" class="flex items-center gap-3 p-3 rounded-xl text-gray-400 hover:text-white hover:bg-white/5 transition-all">
+                        <iconify-icon icon="lucide:list-todo" class="text-xl"></iconify-icon>
+                        <span class="text-sm font-bold">Priority Queue</span>
+                    </a>
+                    <a href="javascript:void(0)" onclick="goTo('rm-loan-approvals.html')" class="flex items-center gap-3 p-3 rounded-xl text-gray-400 hover:text-white hover:bg-white/5 transition-all">
+                        <iconify-icon icon="lucide:file-check" class="text-xl"></iconify-icon>
+                        <span class="text-sm font-bold">Loan Approvals</span>
+                    </a>
+                    <a href="javascript:void(0)" onclick="goTo('rm-investments.html')" class="flex items-center gap-3 p-3 rounded-xl text-gray-400 hover:text-white hover:bg-white/5 transition-all">
+                        <iconify-icon icon="lucide:line-chart" class="text-xl"></iconify-icon>
+                        <span class="text-sm font-bold">Investment Suggestions</span>
+                    </a>
+                    <a href="javascript:void(0)" onclick="goTo('rm-meetings.html')" class="flex items-center gap-3 p-3 rounded-xl text-gray-400 hover:text-white hover:bg-white/5 transition-all">
+                        <iconify-icon icon="lucide:calendar" class="text-xl"></iconify-icon>
+                        <span class="text-sm font-bold">Meeting Schedule</span>
+                    </a>
+                    <a href="javascript:void(0)" onclick="goTo('rm-ai.html')" class="flex items-center gap-3 p-3 rounded-xl text-gray-400 hover:text-white hover:bg-white/5 transition-all">
+                        <iconify-icon icon="lucide:sparkles" class="text-xl"></iconify-icon>
+                        <span class="text-sm font-bold">AI Insights</span>
+                    </a>
+                    <a href="javascript:void(0)" onclick="goTo('rm-chat.html')" class="flex items-center gap-3 p-3 rounded-xl text-gray-400 hover:text-white hover:bg-white/5 transition-all">
+                        <iconify-icon icon="lucide:message-square" class="text-xl"></iconify-icon>
+                        <span class="text-sm font-bold">RM AI Chat</span>
+                    </a>
+                    <a href="javascript:void(0)" onclick="goTo('rm-notifications.html')" class="flex items-center gap-3 p-3 rounded-xl text-gray-400 hover:text-white hover:bg-white/5 transition-all">
+                        <iconify-icon icon="lucide:bell" class="text-xl"></iconify-icon>
+                        <span class="text-sm font-bold">Notifications</span>
+                    </a>
+                    <a href="javascript:void(0)" onclick="goTo('rm-profile.html')" class="flex items-center gap-3 p-3 rounded-xl text-gray-400 hover:text-white hover:bg-white/5 transition-all">
+                        <iconify-icon icon="lucide:user" class="text-xl"></iconify-icon>
+                        <span class="text-sm font-bold">Profile</span>
+                    </a>
+                </nav>
+
+                <div class="pt-6 border-t border-white/5 mt-auto">
+                    <button onclick="goTo('index.html')" class="w-full h-12 flex items-center justify-center gap-3 rounded-xl bg-red-500/10 border border-red-500/20 text-red-500 text-xs font-black uppercase tracking-widest active:scale-95 transition-all">
+                        <iconify-icon icon="lucide:log-out" class="text-lg"></iconify-icon>
+                        Logout
+                    </button>
+                </div>
+            </div>
+        </aside>
+    </div>
+
+    <script>
+        // Sidebar interactions
+        const menuBtn = document.getElementById('menu-toggle');
+        const sidebar = document.getElementById('sidebar');
+        const sidebarOverlay = document.getElementById('sidebar-overlay');
+        const sidebarContent = document.getElementById('sidebar-content');
+
+        const openSidebar = () => {
+            if(!sidebar) return;
+            sidebar.classList.remove('pointer-events-none', 'opacity-0');
+            sidebar.classList.add('opacity-100');
+            sidebarContent.classList.remove('-translate-x-full');
+            sidebarContent.classList.add('translate-x-0');
+        };
+
+        const closeSidebar = () => {
+            if(!sidebar) return;
+            sidebar.classList.add('opacity-0');
+            sidebarContent.classList.remove('translate-x-0');
+            sidebarContent.classList.add('-translate-x-full');
+            setTimeout(() => {
+                sidebar.classList.add('pointer-events-none');
+            }, 300);
+        };
+
+        if(menuBtn) menuBtn.addEventListener('click', openSidebar);
+        if(sidebarOverlay) sidebarOverlay.addEventListener('click', closeSidebar);
+        
+        // Close sidebar on link click
+        document.querySelectorAll('#sidebar-content a').forEach(link => {
+            link.addEventListener('click', closeSidebar);
+        });
+    </script>
+</body>
+</html>

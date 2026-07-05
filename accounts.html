@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SBI AI Companion - Placeholder</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://code.iconify.design/iconify-icon/1.0.7/iconify-icon.min.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <script src="navigation.js"></script>
+    <style>
+        @import url('https://fonts.cdnfonts.com/css/satoshi');
+        body { font-family: 'Plus Jakarta Sans', 'Satoshi', sans-serif; background-color: #080C10; color: #FFFFFF; }
+        .glass-card { background: rgba(255, 255, 255, 0.03); border: 1px solid rgba(255, 255, 255, 0.08); backdrop-filter: blur(10px); }
+        .teal-btn { background: linear-gradient(135deg, #14B8A6 0%, #0D9488 100%); }
+    </style>
+    <script src="theme.js"></script>
+</head>
+<body class="w-full h-screen flex flex-col bg-[#080C10]">
+    
+    <!-- Header -->
+    <header class="shrink-0 pt-14 px-6 pb-4 flex items-center justify-between z-10 relative">
+        <div class="flex items-center gap-4">
+            <button onclick="window.history.back()" class="w-10 h-10 flex items-center justify-center rounded-full glass-card active:scale-95 transition-all">
+                <iconify-icon icon="lucide:arrow-left" class="text-xl text-white"></iconify-icon>
+            </button>
+            <h1 class="text-xl font-bold text-white tracking-tight">Accounts</h1>
+        </div>
+        <button onclick="goTo('ai-companion.html?context=accounts')" class="w-10 h-10 flex items-center justify-center rounded-full glass-card active:scale-95 transition-all">
+            <iconify-icon icon="lucide:sparkles" class="text-xl text-teal-400"></iconify-icon>
+        </button>
+    </header>
+
+    <main class="flex-1 overflow-y-auto px-6 space-y-6 pt-2 pb-32 relative">
+        
+        <!-- Total Wealth -->
+        <section class="glass-card rounded-3xl p-6 relative overflow-hidden">
+            <div class="absolute top-0 right-0 w-32 h-32 bg-teal-500/10 blur-[60px] rounded-full"></div>
+            
+            <p class="text-[10px] font-bold text-gray-400 uppercase tracking-widest mb-1 relative z-10">Total Available Balance</p>
+            <h2 class="text-3xl font-black text-white relative z-10">₹8,45,290</h2>
+            
+            <div class="mt-4 pt-4 border-t border-white/10 flex gap-4 relative z-10">
+                <button onclick="goTo('bank-transfer.html')" class="flex-1 h-10 rounded-xl bg-white/5 border border-white/10 flex items-center justify-center gap-2 text-xs font-bold text-white hover:bg-white/10 transition-all">
+                    <iconify-icon icon="lucide:arrow-right-left"></iconify-icon>
+                    Transfer
+                </button>
+                <button onclick="goTo('dashboard.html')" class="flex-1 h-10 rounded-xl bg-white/5 border border-white/10 flex items-center justify-center gap-2 text-xs font-bold text-white hover:bg-white/10 transition-all">
+                    <iconify-icon icon="lucide:bar-chart-2"></iconify-icon>
+                    Statement
+                </button>
+            </div>
+        </section>
+
+        <div class="flex items-center justify-between">
+            <h2 class="text-sm font-bold text-white uppercase tracking-wider">Your Accounts</h2>
+            <button class="w-8 h-8 rounded-full bg-teal-500/20 text-teal-400 flex items-center justify-center">
+                <iconify-icon icon="lucide:plus"></iconify-icon>
+            </button>
+        </div>
+
+        <section class="space-y-4">
+            <!-- Savings Account -->
+            <div class="glass-card rounded-3xl p-5 border-l-4 border-l-teal-500 relative overflow-hidden">
+                <div class="flex justify-between items-start mb-4 relative z-10">
+                    <div class="flex items-center gap-3">
+                        <div class="w-10 h-10 rounded-full bg-teal-500/10 flex items-center justify-center border border-teal-500/20">
+                            <iconify-icon icon="lucide:wallet" class="text-teal-400"></iconify-icon>
+                        </div>
+                        <div>
+                            <h3 class="text-sm font-bold text-white">Savings Account</h3>
+                            <p class="text-[11px] text-gray-400 mt-0.5">•••• 4021</p>
+                        </div>
+                    </div>
+                    <iconify-icon icon="lucide:more-vertical" class="text-gray-500"></iconify-icon>
+                </div>
+                <div class="flex justify-between items-end relative z-10">
+                    <div>
+                        <p class="text-[10px] font-bold text-gray-400 uppercase tracking-widest mb-1">Available</p>
+                        <p class="text-xl font-black text-white">₹1,45,290</p>
+                    </div>
+                    <span class="text-[10px] text-green-400 font-bold bg-green-500/10 px-2 py-1 rounded-md">Primary</span>
+                </div>
+            </div>
+
+            <!-- Fixed Deposit -->
+            <div class="glass-card rounded-3xl p-5 relative overflow-hidden cursor-pointer active:scale-[0.98] transition-all">
+                <div class="flex justify-between items-start mb-4 relative z-10">
+                    <div class="flex items-center gap-3">
+                        <div class="w-10 h-10 rounded-full bg-purple-500/10 flex items-center justify-center border border-purple-500/20">
+                            <iconify-icon icon="lucide:piggy-bank" class="text-purple-400"></iconify-icon>
+                        </div>
+                        <div>
+                            <h3 class="text-sm font-bold text-white">Fixed Deposit (e-TDR)</h3>
+                            <p class="text-[11px] text-gray-400 mt-0.5">•••• 8192</p>
+                        </div>
+                    </div>
+                    <iconify-icon icon="lucide:chevron-right" class="text-gray-500"></iconify-icon>
+                </div>
+                <div class="flex justify-between items-end relative z-10">
+                    <div>
+                        <p class="text-[10px] font-bold text-gray-400 uppercase tracking-widest mb-1">Maturity Value</p>
+                        <p class="text-lg font-black text-white">₹5,00,000</p>
+                    </div>
+                    <p class="text-[10px] font-bold text-gray-400">7.1% p.a.</p>
+                </div>
+            </div>
+
+            <!-- PPF -->
+            <div class="glass-card rounded-3xl p-5 relative overflow-hidden cursor-pointer active:scale-[0.98] transition-all">
+                <div class="flex justify-between items-start mb-4 relative z-10">
+                    <div class="flex items-center gap-3">
+                        <div class="w-10 h-10 rounded-full bg-blue-500/10 flex items-center justify-center border border-blue-500/20">
+                            <iconify-icon icon="lucide:landmark" class="text-blue-400"></iconify-icon>
+                        </div>
+                        <div>
+                            <h3 class="text-sm font-bold text-white">Public Provident Fund</h3>
+                            <p class="text-[11px] text-gray-400 mt-0.5">•••• 3304</p>
+                        </div>
+                    </div>
+                    <iconify-icon icon="lucide:chevron-right" class="text-gray-500"></iconify-icon>
+                </div>
+                <div class="flex justify-between items-end relative z-10">
+                    <div>
+                        <p class="text-[10px] font-bold text-gray-400 uppercase tracking-widest mb-1">Balance</p>
+                        <p class="text-lg font-black text-white">₹2,00,000</p>
+                    </div>
+                    <p class="text-[10px] font-bold text-gray-400">Matures in 2038</p>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Bottom Navigation Reusable Component -->
+    <nav class="fixed bottom-0 left-0 right-0 h-[84px] bg-[#080C10]/95 backdrop-blur-[24px] border-t border-white/5 px-6 flex items-center justify-between pb-[24px] z-50">
+        <a href="dashboard.html" class="flex flex-col items-center gap-1 transition-colors duration-[250ms] text-gray-500 hover:text-white" data-nav="home">
+            <iconify-icon icon="lucide:layout-dashboard" class="text-xl"></iconify-icon>
+            <span class="text-[10px] font-bold">Home</span>
+        </a>
+        <a href="investments.html" class="flex flex-col items-center gap-1 transition-colors duration-[250ms] text-gray-500 hover:text-white" data-nav="invest">
+            <iconify-icon icon="lucide:line-chart" class="text-xl"></iconify-icon>
+            <span class="text-[10px] font-bold">Invest</span>
+        </a>
+        <div class="relative -top-6">
+            <button onclick="goTo('ai-companion.html')" class="w-[68px] h-[68px] rounded-full bg-gradient-to-br from-[#14B8A6] to-[#0D9488] shadow-[0_0_40px_rgba(20,184,166,0.45)] flex items-center justify-center border-[6px] border-[#080C10] transition-transform active:scale-95">
+                <iconify-icon icon="lucide:sparkles" class="text-2xl text-white"></iconify-icon>
+            </button>
+        </div>
+        <a href="payments.html" class="flex flex-col items-center gap-1 transition-colors duration-[250ms] text-gray-500 hover:text-white" data-nav="pay">
+            <iconify-icon icon="lucide:send" class="text-xl"></iconify-icon>
+            <span class="text-[10px] font-bold">Pay</span>
+        </a>
+        <a href="menu.html" class="flex flex-col items-center gap-1 transition-colors duration-[250ms] text-gray-500 hover:text-white" data-nav="menu">
+            <iconify-icon icon="lucide:settings-2" class="text-xl"></iconify-icon>
+            <span class="text-[10px] font-bold">Menu</span>
+        </a>
+    </nav>
+    <script>
+        // Set dynamic title
+        const filename = window.location.pathname.split('/').pop().replace('.html', '').replace(/-/g, ' ');
+        document.getElementById('page-title') && (document.getElementById('page-title').innerText = filename || 'Module');
+        
+        // Highlight active navigation tab
+        if (typeof setActiveNav === 'function') {
+            setActiveNav('home');
+        }
+    </script>
+</body>
+</html>

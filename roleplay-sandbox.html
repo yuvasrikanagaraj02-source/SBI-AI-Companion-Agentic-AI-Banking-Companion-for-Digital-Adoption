@@ -1,0 +1,481 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Roleplay Sandbox - SBI AI Companion</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://code.iconify.design/iconify-icon/1.0.7/iconify-icon.min.js"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        @import url('https://fonts.cdnfonts.com/css/satoshi');
+        
+        body {
+            font-family: 'Plus Jakarta Sans', 'Satoshi', sans-serif;
+            background-color: #080C10;
+            color: #FFFFFF;
+            margin: 0;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        .glass-card {
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            backdrop-filter: blur(12px);
+        }
+
+        .teal-gradient {
+            background: linear-gradient(135deg, #14B8A6 0%, #0D9488 100%);
+        }
+
+        .teal-glow {
+            box-shadow: 0 0 15px rgba(20, 184, 166, 0.2);
+        }
+
+        .score-red { color: #EF4444; }
+        .score-yellow { color: #F59E0B; }
+        .score-green { color: #10B981; }
+
+        .gauge-container {
+            position: relative;
+            width: 64px;
+            height: 64px;
+        }
+
+        .gauge-svg {
+            transform: rotate(-90deg);
+        }
+
+        ::-webkit-scrollbar {
+            display: none;
+        }
+
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+
+        .animate-recording {
+            animation: pulse-red 2s infinite;
+        }
+
+        @keyframes pulse-red {
+            0% { opacity: 1; }
+            50% { opacity: 0.4; }
+            100% { opacity: 1; }
+        }
+
+        /* Results view transition logic simulated with visibility */
+        #results-view {
+            display: none;
+        }
+    </style>
+    <script src="navigation.js"></script>
+    <script src="theme.js"></script>
+</head>
+<body>
+    <div class="w-full h-screen flex flex-col bg-[#080C10] overflow-hidden">
+        
+    <!-- Reusable RM Header -->
+    <header class="shrink-0 pt-14 px-6 pb-4 flex items-center justify-between z-40 bg-[#080C10]">
+        <div class="flex items-center gap-3">
+            <button id="menu-toggle" class="w-10 h-10 flex items-center justify-center rounded-full glass-card active:scale-90 transition-transform">
+                <iconify-icon icon="lucide:menu" class="text-xl"></iconify-icon>
+            </button>
+            <div class="flex items-center gap-2 cursor-pointer" onclick="goTo('rm-profile.html')">
+                <img src="https://api.dicebear.com/7.x/avataaars/svg?seed=RahulMehta&backgroundColor=b6e3f4" alt="Rahul" class="w-9 h-9 rounded-full border border-teal-500/30">
+                <div>
+                    <p class="text-[10px] font-bold text-gray-500 uppercase leading-none mb-1">RM Workspace</p>
+                    <h1 class="text-sm font-bold text-white leading-none" id="page-title-header">Roleplay Sandbox</h1>
+                </div>
+            </div>
+        </div>
+        <div class="flex items-center gap-2">
+            <button onclick="goTo('rm-search.html')" class="w-10 h-10 flex items-center justify-center rounded-full glass-card active:scale-90 transition-transform">
+                <iconify-icon icon="lucide:search" class="text-lg"></iconify-icon>
+            </button>
+            <div class="relative">
+                <button onclick="goTo('rm-notifications.html')" class="w-10 h-10 flex items-center justify-center rounded-full glass-card active:scale-90 transition-transform">
+                    <iconify-icon icon="lucide:bell" class="text-lg"></iconify-icon>
+                </button>
+                <span class="absolute top-2.5 right-2.5 w-2 h-2 bg-red-500 rounded-full border border-[#080C10]"></span>
+            </div>
+            <button onclick="goTo('rm-settings.html')" class="w-10 h-10 flex items-center justify-center rounded-full glass-card active:scale-90 transition-transform">
+                <iconify-icon icon="lucide:settings" class="text-lg"></iconify-icon>
+            </button>
+        </div>
+    </header>
+
+        <!-- Main Training Workspace -->
+        <main class="flex-1 overflow-y-auto pt-4 px-5 space-y-6 pb-24 no-scrollbar" id="main-content">
+            
+            <!-- Training Header & Controls -->
+            <section class="space-y-4">
+                <div class="flex items-center justify-between">
+                    <div class="flex items-center gap-3">
+                        <button onclick="safeBack('rm-dashboard.html')" id="back-btn" class="w-10 h-10 flex items-center justify-center rounded-xl glass-card active:scale-90 transition-transform">
+                            <iconify-icon icon="lucide:chevron-left" class="text-xl"></iconify-icon>
+                        </button>
+                        <h2 class="text-xl font-extrabold tracking-tight" id="page-title">Roleplay Sandbox</h2>
+                    </div>
+                    <div class="flex items-center gap-2 px-3 py-1.5 rounded-full bg-red-500/10 border border-red-500/20 animate-recording">
+                        <div class="w-2 h-2 rounded-full bg-red-500"></div>
+                        <span class="text-[10px] font-black text-red-500 uppercase tracking-widest">Live 02:45</span>
+                    </div>
+                </div>
+
+                <!-- Scenario Controls Grid -->
+                <div class="grid grid-cols-2 gap-3">
+                    <div class="relative">
+                        <label class="text-[9px] font-bold text-gray-500 uppercase tracking-widest ml-1 absolute -top-1.5 left-3 bg-[#080C10] px-1 z-10">Scenario</label>
+                        <select id="scenario-selector" class="w-full h-12 glass-card rounded-2xl px-4 text-xs font-bold text-white outline-none appearance-none border-white/5 bg-transparent">
+                            <option value="objection" selected>Objection Handling</option>
+                            <option value="pitch">Pitch Practice</option>
+                            <option value="negotiation">Negotiation Training</option>
+                            <option value="cross-sell">Cross-sell Opportunity</option>
+                            <option value="retention">Customer Retention</option>
+                        </select>
+                        <iconify-icon icon="lucide:chevron-down" class="absolute right-4 top-1/2 -translate-y-1/2 text-gray-500 pointer-events-none"></iconify-icon>
+                    </div>
+                    <div class="relative">
+                        <label class="text-[9px] font-bold text-gray-500 uppercase tracking-widest ml-1 absolute -top-1.5 left-3 bg-[#080C10] px-1 z-10">Difficulty</label>
+                        <div class="w-full h-12 glass-card rounded-2xl flex items-center justify-center gap-2">
+                            <span class="text-xs font-bold text-orange-400">Intermediate</span>
+                            <iconify-icon icon="lucide:flame" class="text-orange-400 text-xs"></iconify-icon>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Real-time Feedback Gauges -->
+            <section class="grid grid-cols-3 gap-3">
+                <div class="glass-card rounded-[2rem] p-3 flex flex-col items-center gap-2">
+                    <div class="gauge-container">
+                        <svg class="gauge-svg w-full h-full" viewBox="0 0 36 36">
+                            <path class="text-white/5" stroke="currentColor" stroke-width="3" fill="none" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" />
+                            <path class="text-green-500" stroke-dasharray="78, 100" stroke-linecap="round" stroke="currentColor" stroke-width="3" fill="none" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" />
+                        </svg>
+                        <span class="absolute inset-0 flex items-center justify-center text-[10px] font-black">78%</span>
+                    </div>
+                    <span class="text-[8px] font-black text-gray-500 uppercase tracking-widest text-center">Rapport</span>
+                </div>
+                <div class="glass-card rounded-[2rem] p-3 flex flex-col items-center gap-2">
+                    <div class="gauge-container">
+                        <svg class="gauge-svg w-full h-full" viewBox="0 0 36 36">
+                            <path class="text-white/5" stroke="currentColor" stroke-width="3" fill="none" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" />
+                            <path class="text-yellow-500" stroke-dasharray="62, 100" stroke-linecap="round" stroke="currentColor" stroke-width="3" fill="none" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" />
+                        </svg>
+                        <span class="absolute inset-0 flex items-center justify-center text-[10px] font-black">62%</span>
+                    </div>
+                    <span class="text-[8px] font-black text-gray-500 uppercase tracking-widest text-center">Persuasion</span>
+                </div>
+                <div class="glass-card rounded-[2rem] p-3 flex flex-col items-center gap-2">
+                    <div class="gauge-container">
+                        <svg class="gauge-svg w-full h-full" viewBox="0 0 36 36">
+                            <path class="text-white/5" stroke="currentColor" stroke-width="3" fill="none" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" />
+                            <path class="text-red-500" stroke-dasharray="45, 100" stroke-linecap="round" stroke="currentColor" stroke-width="3" fill="none" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" />
+                        </svg>
+                        <span class="absolute inset-0 flex items-center justify-center text-[10px] font-black">45%</span>
+                    </div>
+                    <span class="text-[8px] font-black text-gray-500 uppercase tracking-widest text-center">Product KM</span>
+                </div>
+            </section>
+
+            <!-- AI Customer Conversation -->
+            <section class="space-y-4">
+                <div class="flex gap-3">
+                    <div class="w-10 h-10 rounded-xl bg-white/5 flex items-center justify-center border border-white/10 shrink-0">
+                        <iconify-icon icon="lucide:user" class="text-xl text-gray-400"></iconify-icon>
+                    </div>
+                    <div class="glass-card rounded-2xl rounded-tl-none p-4 max-w-[85%] border-teal-500/20 bg-teal-500/5">
+                        <p class="text-xs font-bold text-teal-400 uppercase tracking-widest mb-1.5">Customer (AI)</p>
+                        <p class="text-sm font-medium leading-relaxed text-gray-200 italic">
+                            "I'm not sure about the interest rate on this new personal loan. It seems a bit higher than what I saw online from other banks. Why should I stay with SBI?"
+                        </p>
+                    </div>
+                </div>
+
+                <!-- AI Tips & Suggestions -->
+                <div class="pl-12 space-y-2">
+                    <div class="glass-card rounded-xl p-3 flex items-start gap-3 border-green-500/20 bg-green-500/5">
+                        <iconify-icon icon="lucide:check-circle-2" class="text-green-500 mt-0.5"></iconify-icon>
+                        <p class="text-[11px] font-medium text-green-200">Empathy shown effectively in previous response.</p>
+                    </div>
+                    <details class="group glass-card rounded-xl overflow-hidden" open>
+                        <summary class="flex items-center justify-between p-3 cursor-pointer list-none">
+                            <div class="flex items-center gap-3">
+                                <iconify-icon icon="lucide:lightbulb" class="text-yellow-400"></iconify-icon>
+                                <span class="text-[11px] font-bold text-white uppercase tracking-widest">AI Strategy Tip</span>
+                            </div>
+                            <iconify-icon icon="lucide:chevron-down" class="text-gray-500 transition-transform group-open:rotate-180"></iconify-icon>
+                        </summary>
+                        <div class="px-3 pb-3">
+                            <p class="text-[11px] text-gray-400 leading-relaxed">
+                                Highlight the <span class="text-white font-bold">Zero Processing Fees</span> and <span class="text-white font-bold">Instant Disbursement</span> feature unique to their digital success score.
+                            </p>
+                        </div>
+                    </details>
+                </div>
+            </section>
+
+            <!-- RM History (Empty for focus) -->
+            <div class="h-4"></div>
+        </main>
+
+        <!-- Response Input Area -->
+        <footer class="shrink-0 pb-[34px] px-5 pt-4 glass-card rounded-t-[2.5rem] border-b-0 space-y-4 shadow-2xl z-50">
+            <!-- Quick Suggestions -->
+            <div class="flex gap-2 overflow-x-auto no-scrollbar pb-1">
+                <button class="shrink-0 px-3 py-1.5 rounded-lg bg-white/5 border border-white/10 text-[10px] font-bold text-gray-400 hover:text-white hover:border-teal-500/50 transition-all">"I understand your concern..."</button>
+                <button class="shrink-0 px-3 py-1.5 rounded-lg bg-white/5 border border-white/10 text-[10px] font-bold text-gray-400 hover:text-white hover:border-teal-500/50 transition-all">"Regarding the rates..."</button>
+                <button class="shrink-0 px-3 py-1.5 rounded-lg bg-white/5 border border-white/10 text-[10px] font-bold text-gray-400 hover:text-white hover:border-teal-500/50 transition-all">"As a premium member..."</button>
+            </div>
+
+            <!-- Main Input Bar -->
+            <div class="space-y-3">
+                <div class="relative">
+                    <textarea id="rm-response" class="w-full h-24 glass-card rounded-2xl p-4 text-sm font-medium text-white placeholder:text-gray-600 outline-none resize-none bg-white/[0.02]" placeholder="Type your response to the customer..."></textarea>
+                    <span class="absolute bottom-3 right-4 text-[9px] font-bold text-gray-600 uppercase">0 / 500</span>
+                </div>
+                
+                <div class="flex items-center gap-3">
+                    <button id="record-voice" class="w-14 h-14 rounded-2xl glass-card flex items-center justify-center text-gray-400 active:text-teal-400 active:scale-90 transition-all">
+                        <iconify-icon icon="lucide:mic" class="text-2xl"></iconify-icon>
+                    </button>
+                    <button id="send-response" onclick="toggleResults()" class="flex-1 h-14 rounded-2xl teal-gradient teal-glow flex items-center justify-center gap-2 text-sm font-black text-white uppercase tracking-[2px] active:scale-[0.98] transition-all">
+                        <iconify-icon icon="lucide:send" class="text-xl"></iconify-icon>
+                        Send Reply
+                    </button>
+                </div>
+            </div>
+        </footer>
+
+        <!-- Post-Conversation Results Screen (Hidden initially) -->
+        <div id="results-view" class="fixed inset-0 z-[100] bg-[#080C10] flex flex-col p-8 overflow-y-auto no-scrollbar">
+            <div class="pt-10 flex flex-col items-center text-center space-y-8">
+                
+                <div class="relative">
+                    <div class="w-32 h-32 rounded-full teal-gradient teal-glow flex flex-col items-center justify-center border-[8px] border-[#0F1419]">
+                        <span class="text-4xl font-black text-white">82</span>
+                        <span class="text-[10px] font-bold text-white/70 uppercase">Score</span>
+                    </div>
+                    <div class="absolute -top-2 -right-2 w-12 h-12 rounded-full bg-yellow-500 flex items-center justify-center shadow-lg shadow-yellow-500/20 border-4 border-[#0F1419]">
+                        <iconify-icon icon="lucide:award" class="text-2xl text-white"></iconify-icon>
+                    </div>
+                </div>
+
+                <div class="space-y-2">
+                    <h2 class="text-3xl font-black text-white tracking-tight">Great Performance!</h2>
+                    <div class="flex justify-center gap-1">
+                        <iconify-icon icon="lucide:star" class="text-yellow-400 text-xl"></iconify-icon>
+                        <iconify-icon icon="lucide:star" class="text-yellow-400 text-xl"></iconify-icon>
+                        <iconify-icon icon="lucide:star" class="text-yellow-400 text-xl"></iconify-icon>
+                        <iconify-icon icon="lucide:star" class="text-yellow-400 text-xl"></iconify-icon>
+                        <iconify-icon icon="lucide:star" class="text-gray-700 text-xl"></iconify-icon>
+                    </div>
+                    <p class="text-sm font-medium text-gray-400">You handled the rate objection very well.</p>
+                </div>
+
+                <!-- Scores Breakdown -->
+                <div class="w-full grid grid-cols-1 gap-3">
+                    <div class="glass-card rounded-2xl p-4 flex items-center justify-between">
+                        <span class="text-xs font-bold text-gray-500 uppercase tracking-widest">Rapport</span>
+                        <span class="text-sm font-black text-green-400 uppercase">92%</span>
+                    </div>
+                    <div class="glass-card rounded-2xl p-4 flex items-center justify-between">
+                        <span class="text-xs font-bold text-gray-500 uppercase tracking-widest">Persuasion</span>
+                        <span class="text-sm font-black text-yellow-400 uppercase">78%</span>
+                    </div>
+                    <div class="glass-card rounded-2xl p-4 flex items-center justify-between">
+                        <span class="text-xs font-bold text-gray-500 uppercase tracking-widest">Product Knowledge</span>
+                        <span class="text-sm font-black text-red-400 uppercase">45%</span>
+                    </div>
+                </div>
+
+                <!-- Analysis Grid -->
+                <div class="w-full grid grid-cols-2 gap-4">
+                    <div class="glass-card rounded-2xl p-4 border-green-500/20 bg-green-500/5 space-y-2 text-left">
+                        <p class="text-[10px] font-black text-green-400 uppercase tracking-widest">Strengths</p>
+                        <ul class="text-[10px] text-gray-300 space-y-1">
+                            <li>• Active listening</li>
+                            <li>• Empathy statements</li>
+                        </ul>
+                    </div>
+                    <div class="glass-card rounded-2xl p-4 border-orange-500/20 bg-orange-500/5 space-y-2 text-left">
+                        <p class="text-[10px] font-black text-orange-400 uppercase tracking-widest">Improve</p>
+                        <ul class="text-[10px] text-gray-300 space-y-1">
+                            <li>• Feature bridging</li>
+                            <li>• Price anchoring</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Actions -->
+                <div class="w-full space-y-3 pt-4 pb-10">
+                    <button onclick="window.location.reload()" class="w-full h-14 rounded-2xl teal-gradient flex items-center justify-center gap-2 text-sm font-black text-white uppercase tracking-[2px]">
+                        <iconify-icon icon="lucide:rotate-cw" class="text-xl"></iconify-icon>
+                        Practice Again
+                    </button>
+                    <div class="flex gap-3">
+                        <button onclick="goTo('roleplay-transcript.html')" class="flex-1 h-12 rounded-xl glass-card text-[11px] font-bold uppercase tracking-widest">Transcript</button>
+                        <button onclick="goTo('roleplay-share.html')" class="flex-1 h-12 rounded-xl glass-card text-[11px] font-bold uppercase tracking-widest">Share Score</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Shared RM Bottom Nav -->
+        <nav class="fixed bottom-0 left-0 right-0 h-[84px] bg-[#080C10]/95 backdrop-blur-xl border-t border-white/5 px-6 flex items-center justify-between pb-[24px] z-50">
+            <button onclick="goTo('rm-dashboard.html')" class="flex flex-col items-center gap-1 transition-colors text-gray-500 hover:text-white">
+                <iconify-icon icon="lucide:layout-dashboard" class="text-xl"></iconify-icon>
+                <span class="text-[10px] font-bold">Dashboard</span>
+            </button>
+            <button onclick="goTo('rm-customers.html')" class="flex flex-col items-center gap-1 transition-colors text-gray-500 hover:text-white">
+                <iconify-icon icon="lucide:users" class="text-xl"></iconify-icon>
+                <span class="text-[10px] font-bold">Customers</span>
+            </button>
+            <div class="relative -top-6">
+                <button onclick="goTo('rm-ai.html')" class="w-16 h-16 rounded-full bg-gradient-to-br from-[#14B8A6] to-[#0D9488] shadow-2xl shadow-teal-500/40 flex items-center justify-center border-[6px] border-[#080C10] transition-transform active:scale-95">
+                    <iconify-icon icon="lucide:sparkles" class="text-2xl text-white"></iconify-icon>
+                </button>
+            </div>
+            <button onclick="goTo('rm-meetings.html')" class="flex flex-col items-center gap-1 transition-colors text-gray-500 hover:text-white">
+                <iconify-icon icon="lucide:calendar" class="text-xl"></iconify-icon>
+                <span class="text-[10px] font-bold">Meetings</span>
+            </button>
+            <button onclick="goTo('rm-profile.html')" class="flex flex-col items-center gap-1 transition-colors text-gray-500 hover:text-white">
+                <iconify-icon icon="lucide:user" class="text-xl"></iconify-icon>
+                <span class="text-[10px] font-bold">Profile</span>
+            </button>
+        </nav>
+    </div>
+    
+    <!-- Sidebar Navigation Drawer (Hidden by default) -->
+    <div id="sidebar" class="fixed inset-0 z-50 pointer-events-none opacity-0 transition-opacity duration-300">
+        <div class="sidebar-overlay absolute inset-0 bg-black/40" id="sidebar-overlay"></div>
+        <aside class="absolute top-0 left-0 w-72 h-full bg-[#0F1419] shadow-2xl transition-transform duration-300 -translate-x-full" id="sidebar-content">
+            <div class="p-6 flex flex-col h-full">
+                <div class="flex items-center gap-3 mb-10">
+                    <img src="https://api.dicebear.com/7.x/avataaars/svg?seed=RahulMehta&backgroundColor=b6e3f4" class="w-12 h-12 rounded-xl border-2 border-teal-500">
+                    <div>
+                        <h2 class="text-base font-bold text-white leading-none">Rahul Mehta</h2>
+                        <p class="text-[10px] text-teal-400 font-bold mt-1 uppercase tracking-widest">Premium RM</p>
+                    </div>
+                </div>
+
+                <nav class="flex-1 space-y-1 overflow-y-auto pb-4 no-scrollbar">
+                    <a href="javascript:void(0)" onclick="goTo('rm-dashboard.html')" class="flex items-center gap-3 p-3 rounded-xl text-gray-400 hover:text-white hover:bg-white/5 transition-all">
+                        <iconify-icon icon="lucide:layout-dashboard" class="text-xl"></iconify-icon>
+                        <span class="text-sm font-bold">Dashboard</span>
+                    </a>
+                    <a href="javascript:void(0)" onclick="goTo('rm-customers.html')" class="flex items-center gap-3 p-3 rounded-xl text-gray-400 hover:text-white hover:bg-white/5 transition-all">
+                        <iconify-icon icon="lucide:users" class="text-xl"></iconify-icon>
+                        <span class="text-sm font-bold">Assigned Customers</span>
+                    </a>
+                    <a href="javascript:void(0)" onclick="goTo('rm-customer-details.html')" class="flex items-center gap-3 p-3 rounded-xl text-gray-400 hover:text-white hover:bg-white/5 transition-all">
+                        <iconify-icon icon="lucide:contact" class="text-xl"></iconify-icon>
+                        <span class="text-sm font-bold">Customer Details</span>
+                    </a>
+                    <a href="javascript:void(0)" onclick="goTo('rm-loan-approvals.html')" class="flex items-center gap-3 p-3 rounded-xl text-gray-400 hover:text-white hover:bg-white/5 transition-all">
+                        <iconify-icon icon="lucide:file-check" class="text-xl"></iconify-icon>
+                        <span class="text-sm font-bold">Loan Approvals</span>
+                    </a>
+                    <a href="javascript:void(0)" onclick="goTo('rm-investments.html')" class="flex items-center gap-3 p-3 rounded-xl text-gray-400 hover:text-white hover:bg-white/5 transition-all">
+                        <iconify-icon icon="lucide:line-chart" class="text-xl"></iconify-icon>
+                        <span class="text-sm font-bold">Investment Suggestions</span>
+                    </a>
+                    <a href="javascript:void(0)" onclick="goTo('rm-meetings.html')" class="flex items-center gap-3 p-3 rounded-xl text-gray-400 hover:text-white hover:bg-white/5 transition-all">
+                        <iconify-icon icon="lucide:calendar" class="text-xl"></iconify-icon>
+                        <span class="text-sm font-bold">Meeting Schedule</span>
+                    </a>
+                    <a href="javascript:void(0)" onclick="goTo('rm-priority-queue.html')" class="flex items-center gap-3 p-3 rounded-xl text-gray-400 hover:text-white hover:bg-white/5 transition-all">
+                        <iconify-icon icon="lucide:list-ordered" class="text-xl"></iconify-icon>
+                        <span class="text-sm font-bold">Priority Queue</span>
+                    </a>
+                    <a href="javascript:void(0)" onclick="goTo('rm-scheduler.html')" class="flex items-center gap-3 p-3 rounded-xl text-gray-400 hover:text-white hover:bg-white/5 transition-all">
+                        <iconify-icon icon="lucide:calendar-clock" class="text-xl"></iconify-icon>
+                        <span class="text-sm font-bold">Scheduler</span>
+                    </a>
+                    <a href="javascript:void(0)" onclick="goTo('rm-ai.html')" class="flex items-center gap-3 p-3 rounded-xl text-gray-400 hover:text-white hover:bg-white/5 transition-all">
+                        <iconify-icon icon="lucide:sparkles" class="text-xl"></iconify-icon>
+                        <span class="text-sm font-bold">AI Insights</span>
+                    </a>
+                    <a href="javascript:void(0)" onclick="goTo('rm-chat.html')" class="flex items-center gap-3 p-3 rounded-xl text-gray-400 hover:text-white hover:bg-white/5 transition-all">
+                        <iconify-icon icon="lucide:message-square" class="text-xl"></iconify-icon>
+                        <span class="text-sm font-bold">RM AI Chat</span>
+                    </a>
+                    <a href="javascript:void(0)" onclick="goTo('rm-notifications.html')" class="flex items-center gap-3 p-3 rounded-xl text-gray-400 hover:text-white hover:bg-white/5 transition-all">
+                        <iconify-icon icon="lucide:bell" class="text-xl"></iconify-icon>
+                        <span class="text-sm font-bold">Notifications</span>
+                    </a>
+                    <a href="javascript:void(0)" onclick="goTo('rm-profile.html')" class="flex items-center gap-3 p-3 rounded-xl text-gray-400 hover:text-white hover:bg-white/5 transition-all">
+                        <iconify-icon icon="lucide:user" class="text-xl"></iconify-icon>
+                        <span class="text-sm font-bold">Profile</span>
+                    </a>
+                </nav>
+
+                <div class="pt-6 border-t border-white/5 mt-auto">
+                    <button onclick="goTo('login.html')" class="w-full h-12 flex items-center justify-center gap-3 rounded-xl bg-red-500/10 border border-red-500/20 text-red-500 text-xs font-black uppercase tracking-widest active:scale-95 transition-all">
+                        <iconify-icon icon="lucide:log-out" class="text-lg"></iconify-icon>
+                        Logout
+                    </button>
+                </div>
+            </div>
+        </aside>
+    </div>
+
+    <script>
+        document.title = "SBI AI Companion - RM Roleplay Sandbox";
+
+        // Sidebar interactions
+        const menuBtn = document.getElementById('menu-toggle');
+        const sidebar = document.getElementById('sidebar');
+        const sidebarOverlay = document.getElementById('sidebar-overlay');
+        const sidebarContent = document.getElementById('sidebar-content');
+
+        const openSidebar = () => {
+            if(!sidebar) return;
+            sidebar.classList.remove('pointer-events-none', 'opacity-0');
+            sidebar.classList.add('opacity-100');
+            sidebarContent.classList.remove('-translate-x-full');
+            sidebarContent.classList.add('translate-x-0');
+        };
+
+        const closeSidebar = () => {
+            if(!sidebar) return;
+            sidebar.classList.add('opacity-0');
+            sidebarContent.classList.remove('translate-x-0');
+            sidebarContent.classList.add('-translate-x-full');
+            setTimeout(() => {
+                sidebar.classList.add('pointer-events-none');
+            }, 300);
+        };
+
+        if(menuBtn) menuBtn.addEventListener('click', openSidebar);
+        if(sidebarOverlay) sidebarOverlay.addEventListener('click', closeSidebar);
+        
+        // Close sidebar on link click
+        document.querySelectorAll('#sidebar-content a').forEach(link => {
+            link.addEventListener('click', closeSidebar);
+        });
+        
+        function toggleResults() {
+            const results = document.getElementById('results-view');
+            const main = document.getElementById('main-content');
+            results.style.display = 'block';
+            main.style.opacity = '0';
+            setTimeout(() => {
+                results.style.opacity = '1';
+            }, 50);
+        }
+
+        // Handle scenario changes
+        document.getElementById('scenario-selector').addEventListener('change', function(e) {
+            // console.log('Switching to scenario:', e.target.value);
+            // In a real app, this would refresh the AI prompts/context
+        });
+    </script>
+</body>
+</html>

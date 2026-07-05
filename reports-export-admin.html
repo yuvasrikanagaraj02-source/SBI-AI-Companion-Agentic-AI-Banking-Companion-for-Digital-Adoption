@@ -1,0 +1,412 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Reports & Export - SBI AI Companion Admin</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://code.iconify.design/iconify-icon/1.0.7/iconify-icon.min.js"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        @import url('https://fonts.cdnfonts.com/css/satoshi');
+        
+        body {
+            font-family: 'Plus Jakarta Sans', 'Satoshi', sans-serif;
+            background-color: #080C10;
+            color: #FFFFFF;
+            margin: 0;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        .glass-card {
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            backdrop-filter: blur(12px);
+        }
+
+        .teal-accent { color: #14B8A6; }
+        .teal-bg { background: #14B8A6; }
+        .teal-gradient { background: linear-gradient(135deg, #14B8A6 0%, #0D9488 100%); }
+        .teal-glow { box-shadow: 0 0 15px rgba(20, 184, 166, 0.2); }
+
+        ::-webkit-scrollbar { display: none; }
+
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+
+        .input-dark {
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 1rem;
+            color: white;
+            padding: 0.75rem 1rem;
+            outline: none;
+            width: 100%;
+        }
+
+        .input-dark:focus {
+            border-color: #14B8A6;
+            background: rgba(20, 184, 166, 0.05);
+        }
+
+        .btn-toggle-active {
+            background: #14B8A6;
+            color: white;
+        }
+    </style>
+    <script src="theme.js"></script>
+</head>
+<body>
+    <div class="w-full h-screen flex flex-col bg-[#080C10] overflow-hidden">
+        
+        <!-- Shared Admin Header Pattern -->
+        <header class="shrink-0 pt-14 px-5 pb-4 flex items-center justify-between z-40 bg-[#080C10]">
+            <div class="flex items-center gap-3">
+                <a href="admin-dashboard.html" id="back-to-admin-dashboard" class="w-10 h-10 flex items-center justify-center rounded-xl glass-card active:scale-90 transition-transform">
+                    <iconify-icon icon="lucide:chevron-left" class="text-xl"></iconify-icon>
+                </a>
+                <div>
+                    <h1 class="text-sm font-bold text-white leading-none">Reports & Export</h1>
+                    <p class="text-[9px] font-bold text-gray-500 uppercase tracking-widest mt-1">Data Management</p>
+                </div>
+            </div>
+            <div class="flex items-center gap-2">
+                <button id="header-notif-btn" class="w-10 h-10 flex items-center justify-center rounded-full glass-card relative">
+                    <iconify-icon icon="lucide:bell" class="text-lg"></iconify-icon>
+                    <span class="absolute top-2.5 right-2.5 w-2 h-2 bg-orange-500 rounded-full border border-[#080C10]"></span>
+                </button>
+            </div>
+        </header>
+
+        <!-- Main Workspace -->
+        <main class="flex-1 overflow-y-auto px-5 space-y-8 pb-32 no-scrollbar">
+            
+            <!-- 1. Generate Report Section -->
+            <section class="space-y-4 pt-2">
+                <div class="flex items-center gap-2">
+                    <iconify-icon icon="lucide:file-plus" class="teal-accent text-lg"></iconify-icon>
+                    <h2 class="text-[10px] font-bold text-gray-500 uppercase tracking-[2px]">Generate Custom Report</h2>
+                </div>
+                
+                <div class="glass-card rounded-[2rem] p-6 space-y-5">
+                    <!-- Report Type -->
+                    <div class="space-y-2">
+                        <label class="text-[9px] font-bold text-gray-500 uppercase tracking-widest ml-1">Report Type</label>
+                        <select class="input-dark text-sm font-medium" id="report-type-select">
+                            <option value="user_activity">User Activity Report</option>
+                            <option value="system_performance">System Performance Analytics</option>
+                            <option value="billing_txn">Billing & Transactions</option>
+                            <option value="security_audit">Security Audit Trail</option>
+                        </select>
+                    </div>
+
+                    <!-- Date Range -->
+                    <div class="grid grid-cols-2 gap-4">
+                        <div class="space-y-2">
+                            <label class="text-[9px] font-bold text-gray-500 uppercase tracking-widest ml-1">From Date</label>
+                            <input type="date" class="input-dark text-xs" value="2026-05-01">
+                        </div>
+                        <div class="space-y-2">
+                            <label class="text-[9px] font-bold text-gray-500 uppercase tracking-widest ml-1">To Date</label>
+                            <input type="date" class="input-dark text-xs" value="2026-05-31">
+                        </div>
+                    </div>
+
+                    <!-- Format Selection -->
+                    <div class="space-y-2">
+                        <label class="text-[9px] font-bold text-gray-500 uppercase tracking-widest ml-1">Export Format</label>
+                        <div class="flex gap-2">
+                            <button id="format-pdf" class="flex-1 py-3 rounded-xl glass-card flex items-center justify-center gap-2 text-xs font-bold text-white btn-toggle-active">
+                                <iconify-icon icon="lucide:file-text" class="text-base"></iconify-icon>
+                                PDF
+                            </button>
+                            <button id="format-excel" class="flex-1 py-3 rounded-xl glass-card flex items-center justify-center gap-2 text-xs font-bold text-gray-400 hover:text-white transition-colors">
+                                <iconify-icon icon="lucide:file-spreadsheet" class="text-base"></iconify-icon>
+                                EXCEL
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Generate Button -->
+                    <button id="cta-generate-report" class="w-full h-14 rounded-2xl teal-gradient teal-glow flex items-center justify-center gap-3 text-sm font-black text-white uppercase tracking-[2px] mt-2 active:scale-[0.98] transition-all">
+                        <iconify-icon icon="lucide:refresh-cw" class="text-xl"></iconify-icon>
+                        Process Export
+                    </button>
+                </div>
+            </section>
+
+            <!-- 2. Download History Section -->
+            <section class="space-y-4">
+                <div class="flex items-center justify-between">
+                    <div class="flex items-center gap-2">
+                        <iconify-icon icon="lucide:history" class="text-indigo-400 text-lg"></iconify-icon>
+                        <h2 class="text-[10px] font-bold text-gray-500 uppercase tracking-[2px]">Export History</h2>
+                    </div>
+                    <span class="text-[9px] font-bold text-gray-500 uppercase tracking-widest">Recent 3</span>
+                </div>
+
+                <div class="glass-card rounded-[2rem] overflow-hidden divide-y divide-white/5" id="history-container">
+                    <!-- History Item 1 -->
+                    <div class="p-5 flex items-center justify-between group">
+                        <div class="flex items-center gap-4">
+                            <div class="w-10 h-10 rounded-xl bg-teal-500/10 flex items-center justify-center">
+                                <iconify-icon icon="lucide:file-text" class="teal-accent text-xl"></iconify-icon>
+                            </div>
+                            <div>
+                                <h4 class="text-xs font-bold text-white">May_System_Perf.pdf</h4>
+                                <p class="text-[10px] text-gray-500 mt-1">31 May 2026 • 2.4 MB</p>
+                            </div>
+                        </div>
+                        <div class="flex items-center gap-2">
+                            <button id="download-item-1" class="w-9 h-9 flex items-center justify-center rounded-lg glass-card text-teal-400">
+                                <iconify-icon icon="lucide:download"></iconify-icon>
+                            </button>
+                            <button id="delete-item-1" class="w-9 h-9 flex items-center justify-center rounded-lg glass-card text-gray-600 hover:text-red-400">
+                                <iconify-icon icon="lucide:trash-2"></iconify-icon>
+                            </button>
+                        </div>
+                    </div>
+                    <!-- History Item 2 -->
+                    <div class="p-5 flex items-center justify-between group">
+                        <div class="flex items-center gap-4">
+                            <div class="w-10 h-10 rounded-xl bg-indigo-500/10 flex items-center justify-center">
+                                <iconify-icon icon="lucide:file-spreadsheet" class="text-indigo-400 text-xl"></iconify-icon>
+                            </div>
+                            <div>
+                                <h4 class="text-xs font-bold text-white">User_Audit_Q2.xlsx</h4>
+                                <p class="text-[10px] text-gray-500 mt-1">28 May 2026 • 15.8 MB</p>
+                            </div>
+                        </div>
+                        <div class="flex items-center gap-2">
+                            <button id="download-item-2" class="w-9 h-9 flex items-center justify-center rounded-lg glass-card text-teal-400">
+                                <iconify-icon icon="lucide:download"></iconify-icon>
+                            </button>
+                            <button id="delete-item-2" class="w-9 h-9 flex items-center justify-center rounded-lg glass-card text-gray-600 hover:text-red-400">
+                                <iconify-icon icon="lucide:trash-2"></iconify-icon>
+                            </button>
+                        </div>
+                    </div>
+                    <!-- History Item 3 -->
+                    <div class="p-5 flex items-center justify-between group">
+                        <div class="flex items-center gap-4">
+                            <div class="w-10 h-10 rounded-xl bg-orange-500/10 flex items-center justify-center">
+                                <iconify-icon icon="lucide:file-text" class="text-orange-400 text-xl"></iconify-icon>
+                            </div>
+                            <div>
+                                <h4 class="text-xs font-bold text-white">Daily_Txn_24_05.pdf</h4>
+                                <p class="text-[10px] text-gray-500 mt-1">24 May 2026 • 1.1 MB</p>
+                            </div>
+                        </div>
+                        <div class="flex items-center gap-2">
+                            <button id="download-item-3" class="w-9 h-9 flex items-center justify-center rounded-lg glass-card text-teal-400">
+                                <iconify-icon icon="lucide:download"></iconify-icon>
+                            </button>
+                            <button id="delete-item-3" class="w-9 h-9 flex items-center justify-center rounded-lg glass-card text-gray-600 hover:text-red-400">
+                                <iconify-icon icon="lucide:trash-2"></iconify-icon>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 3. Report Templates Section -->
+            <section class="space-y-4">
+                <div class="flex items-center justify-between">
+                    <div class="flex items-center gap-2">
+                        <iconify-icon icon="lucide:layout-template" class="text-blue-400 text-lg"></iconify-icon>
+                        <h2 class="text-[10px] font-bold text-gray-500 uppercase tracking-[2px]">Standard Templates</h2>
+                    </div>
+                    <button id="view-all-templates" class="text-[9px] font-bold teal-accent uppercase tracking-widest">All Templates</button>
+                </div>
+
+                <div class="space-y-3">
+                    <!-- Template 1 -->
+                    <div class="glass-card rounded-[1.5rem] p-5 space-y-3 relative overflow-hidden group">
+                        <div class="flex items-start justify-between">
+                            <div>
+                                <h4 class="text-sm font-bold text-white">User Activity Master</h4>
+                                <p class="text-[11px] text-gray-400 mt-1 leading-snug">Comprehensive log of all RM and Customer actions across sessions.</p>
+                            </div>
+                            <span class="px-2 py-0.5 rounded-md bg-white/5 text-[9px] font-bold text-gray-500 uppercase tracking-tighter">~45k Rows</span>
+                        </div>
+                        <div class="flex items-center justify-between pt-2">
+                            <div class="flex gap-3">
+                                <div class="flex items-center gap-1 text-[10px] text-gray-500">
+                                    <iconify-icon icon="lucide:clock-3"></iconify-icon>
+                                    <span>2min avg</span>
+                                </div>
+                                <div class="flex items-center gap-1 text-[10px] text-gray-500">
+                                    <iconify-icon icon="lucide:hard-drive"></iconify-icon>
+                                    <span>Low impact</span>
+                                </div>
+                            </div>
+                            <button id="quick-gen-1" class="px-4 py-2 rounded-xl bg-teal-500/10 border border-teal-500/20 text-[10px] font-black text-teal-400 uppercase tracking-widest active:scale-95 transition-all">Quick Gen</button>
+                        </div>
+                    </div>
+
+                    <!-- Template 2 -->
+                    <div class="glass-card rounded-[1.5rem] p-5 space-y-3 relative overflow-hidden group">
+                        <div class="flex items-start justify-between">
+                            <div>
+                                <h4 class="text-sm font-bold text-white">System Health KPI</h4>
+                                <p class="text-[11px] text-gray-400 mt-1 leading-snug">Latency metrics, API performance, and infrastructure health summary.</p>
+                            </div>
+                            <span class="px-2 py-0.5 rounded-md bg-white/5 text-[9px] font-bold text-gray-500 uppercase tracking-tighter">~2k Rows</span>
+                        </div>
+                        <div class="flex items-center justify-between pt-2">
+                            <div class="flex gap-3">
+                                <div class="flex items-center gap-1 text-[10px] text-gray-500">
+                                    <iconify-icon icon="lucide:clock-3"></iconify-icon>
+                                    <span>30s avg</span>
+                                </div>
+                                <div class="flex items-center gap-1 text-[10px] text-gray-500">
+                                    <iconify-icon icon="lucide:hard-drive"></iconify-icon>
+                                    <span>Instant</span>
+                                </div>
+                            </div>
+                            <button id="quick-gen-2" class="px-4 py-2 rounded-xl bg-indigo-500/10 border border-indigo-500/20 text-[10px] font-black text-indigo-400 uppercase tracking-widest active:scale-95 transition-all">Quick Gen</button>
+                        </div>
+                    </div>
+
+                    <!-- Template 3 -->
+                    <div class="glass-card rounded-[1.5rem] p-5 space-y-3 relative overflow-hidden group border-orange-500/20">
+                        <div class="flex items-start justify-between">
+                            <div>
+                                <h4 class="text-sm font-bold text-white">Billing Reconciliation</h4>
+                                <p class="text-[11px] text-gray-400 mt-1 leading-snug">Financial summary for the billing cycle including transaction fees.</p>
+                            </div>
+                            <span class="px-2 py-0.5 rounded-md bg-orange-500/10 text-[9px] font-bold text-orange-400 uppercase tracking-tighter border border-orange-500/10">Large</span>
+                        </div>
+                        <div class="flex items-center justify-between pt-2">
+                            <div class="flex gap-3">
+                                <div class="flex items-center gap-1 text-[10px] text-gray-500">
+                                    <iconify-icon icon="lucide:clock-3"></iconify-icon>
+                                    <span>5min avg</span>
+                                </div>
+                            </div>
+                            <button id="quick-gen-3" class="px-4 py-2 rounded-xl bg-orange-500/10 border border-orange-500/20 text-[10px] font-black text-orange-400 uppercase tracking-widest active:scale-95 transition-all">Quick Gen</button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+        </main>
+
+        <!-- Fixed Footer Status Pattern -->
+        <footer class="shrink-0 pb-[34px] px-5 pt-3 bg-[#080C10]/95 backdrop-blur-xl border-t border-white/5 z-50">
+            <div class="flex items-center justify-between">
+                <div class="flex items-center gap-4">
+                    <div class="flex items-center gap-1.5">
+                        <div class="w-1.5 h-1.5 rounded-full bg-green-500 text-green-500" style="box-shadow: 0 0 8px currentColor;"></div>
+                        <span class="text-[9px] font-black text-gray-500 uppercase tracking-tighter">Worker-Node_1</span>
+                    </div>
+                    <div class="flex items-center gap-1.5">
+                        <div class="w-1.5 h-1.5 rounded-full bg-green-500 text-green-500" style="box-shadow: 0 0 8px currentColor;"></div>
+                        <span class="text-[9px] font-black text-gray-500 uppercase tracking-tighter">Queue_Ready</span>
+                    </div>
+                </div>
+                <div class="flex items-center gap-1.5">
+                    <iconify-icon icon="lucide:hard-drive" class="text-[10px] text-teal-400"></iconify-icon>
+                    <span class="text-[9px] font-black text-white uppercase tracking-tighter">Storage: 42% Free</span>
+                </div>
+            </div>
+        </footer>
+
+    </div>
+
+    <script>
+        // Ensure no duplicate IDs or listeners by defining clear boundaries.
+
+        // Navigation Actions
+        document.getElementById('header-notif-btn').addEventListener('click', () => {
+            window.location.href = 'notifications-admin.html';
+            // TODO: Ensure notifications-admin.html is created in the project.
+        });
+
+        document.getElementById('view-all-templates').addEventListener('click', () => {
+            window.location.href = 'report-templates.html';
+            // TODO: Ensure report-templates.html is created in the project.
+        });
+
+        // Format Toggle
+        const formatPdf = document.getElementById('format-pdf');
+        const formatExcel = document.getElementById('format-excel');
+
+        formatPdf.addEventListener('click', () => {
+            formatPdf.classList.add('btn-toggle-active');
+            formatPdf.classList.remove('text-gray-400');
+            formatExcel.classList.remove('btn-toggle-active');
+            formatExcel.classList.add('text-gray-400');
+        });
+
+        formatExcel.addEventListener('click', () => {
+            formatExcel.classList.add('btn-toggle-active');
+            formatExcel.classList.remove('text-gray-400');
+            formatPdf.classList.remove('btn-toggle-active');
+            formatPdf.classList.add('text-gray-400');
+        });
+
+        // Generate Report Flow
+        const generateBtn = document.getElementById('cta-generate-report');
+        generateBtn.addEventListener('click', () => {
+            generateBtn.innerHTML = '<iconify-icon icon="lucide:loader-2" class="text-xl animate-spin"></iconify-icon> Generating...';
+            
+            setTimeout(() => {
+                generateBtn.innerHTML = '<iconify-icon icon="lucide:check-circle" class="text-xl"></iconify-icon> Export Success';
+                
+                setTimeout(() => {
+                    // Reset button state just in case, but usually we navigate
+                    generateBtn.innerHTML = '<iconify-icon icon="lucide:refresh-cw" class="text-xl"></iconify-icon> Process Export';
+                    
+                    // Trigger download / navigate
+                    window.location.href = 'report-download-success.html'; 
+                    // TODO: Ensure report-download-success.html is created in the project.
+                }, 1000);
+            }, 1500);
+        });
+
+        // History Row Deletion and Download
+        for (let i = 1; i <= 3; i++) {
+            const downloadBtn = document.getElementById(`download-item-${i}`);
+            const deleteBtn = document.getElementById(`delete-item-${i}`);
+
+            if (downloadBtn) {
+                downloadBtn.addEventListener('click', () => {
+                    alert('Downloading report to your device...');
+                });
+            }
+
+            if (deleteBtn) {
+                deleteBtn.addEventListener('click', (e) => {
+                    const row = e.target.closest('.group');
+                    if (row && confirm('Delete this report?')) {
+                        row.remove();
+                    }
+                });
+            }
+        }
+
+        // Quick Gen Functionality
+        const reportTypeSelect = document.getElementById('report-type-select');
+        
+        document.getElementById('quick-gen-1').addEventListener('click', () => {
+            reportTypeSelect.value = 'user_activity';
+            generateBtn.click();
+        });
+
+        document.getElementById('quick-gen-2').addEventListener('click', () => {
+            reportTypeSelect.value = 'system_performance';
+            generateBtn.click();
+        });
+
+        document.getElementById('quick-gen-3').addEventListener('click', () => {
+            reportTypeSelect.value = 'billing_txn';
+            generateBtn.click();
+        });
+    </script>
+</body>
+</html>

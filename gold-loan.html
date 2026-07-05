@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SBI AI Companion - Placeholder</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://code.iconify.design/iconify-icon/1.0.7/iconify-icon.min.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <script src="navigation.js"></script>
+    <style>
+        @import url('https://fonts.cdnfonts.com/css/satoshi');
+        body { font-family: 'Plus Jakarta Sans', 'Satoshi', sans-serif; background-color: #080C10; color: #FFFFFF; }
+        .glass-card { background: rgba(255, 255, 255, 0.03); border: 1px solid rgba(255, 255, 255, 0.08); backdrop-filter: blur(10px); }
+        .teal-btn { background: linear-gradient(135deg, #14B8A6 0%, #0D9488 100%); }
+    </style>
+    <script src="theme.js"></script>
+</head>
+<body class="w-full h-screen flex flex-col bg-[#080C10]">
+    
+    <!-- Header -->
+    <header class="shrink-0 pt-14 px-6 pb-4 flex items-center justify-between z-10 relative">
+        <div class="flex items-center gap-4">
+            <button onclick="window.history.back()" class="w-10 h-10 flex items-center justify-center rounded-full glass-card active:scale-95 transition-all">
+                <iconify-icon icon="lucide:arrow-left" class="text-xl text-white"></iconify-icon>
+            </button>
+            <h1 class="text-xl font-bold text-white tracking-tight">Gold Loan</h1>
+        </div>
+        <button onclick="goTo('ai-companion.html?context=gold-loan')" class="w-10 h-10 flex items-center justify-center rounded-full glass-card active:scale-95 transition-all">
+            <iconify-icon icon="lucide:sparkles" class="text-xl text-yellow-400"></iconify-icon>
+        </button>
+    </header>
+
+    <main class="flex-1 overflow-y-auto px-6 space-y-6 pt-2 pb-32 relative">
+        
+        <!-- Hero Section -->
+        <section class="glass-card rounded-3xl p-6 relative overflow-hidden border-yellow-500/20">
+            <div class="absolute top-0 right-0 w-32 h-32 bg-yellow-500/10 blur-[60px] rounded-full"></div>
+            
+            <div class="flex justify-between items-center relative z-10">
+                <div>
+                    <h2 class="text-2xl font-black text-white">SBI Gold Loan</h2>
+                    <p class="text-xs text-yellow-400 font-bold uppercase tracking-widest mt-1">Unlock the power of your gold</p>
+                </div>
+                <div class="w-12 h-12 rounded-full bg-yellow-500/20 flex items-center justify-center border border-yellow-500/30">
+                    <iconify-icon icon="lucide:coins" class="text-2xl text-yellow-400"></iconify-icon>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-2 gap-4 mt-6 relative z-10">
+                <div class="bg-white/5 rounded-2xl p-3 border border-white/10">
+                    <p class="text-[10px] font-bold text-gray-400 uppercase tracking-widest mb-1">Interest Rate</p>
+                    <p class="text-sm font-black text-white">From 8.5% p.a.</p>
+                </div>
+                <div class="bg-white/5 rounded-2xl p-3 border border-white/10">
+                    <p class="text-[10px] font-bold text-gray-400 uppercase tracking-widest mb-1">Max Loan</p>
+                    <p class="text-sm font-black text-white">₹50 Lakhs</p>
+                </div>
+            </div>
+            
+            <button onclick="showToast('Starting application...')" class="w-full h-12 rounded-xl bg-gradient-to-r from-yellow-500 to-yellow-600 shadow-[0_0_20px_rgba(234,179,8,0.3)] flex items-center justify-center gap-2 text-xs font-black text-white uppercase tracking-widest mt-6 active:scale-[0.98] transition-all">
+                Apply Now
+                <iconify-icon icon="lucide:arrow-right" class="text-sm"></iconify-icon>
+            </button>
+        </section>
+
+        <!-- AI Insight -->
+        <div class="glass-card rounded-2xl p-4 border-l-4 border-l-yellow-500 shadow-[0_4px_20px_rgba(234,179,8,0.1)] flex gap-3">
+            <iconify-icon icon="lucide:trending-up" class="text-xl text-yellow-400 shrink-0"></iconify-icon>
+            <div>
+                <h3 class="text-xs font-bold text-yellow-400 uppercase tracking-widest mb-1">Market Insight</h3>
+                <p class="text-[11px] text-gray-300 leading-relaxed">Gold prices are currently at an all-time high of <span class="text-white font-bold">₹7,200/gram</span>. You can get maximum value for your gold today.</p>
+            </div>
+        </div>
+
+        <h2 class="text-sm font-bold text-white uppercase tracking-wider">Estimate Loan Value</h2>
+
+        <!-- Calculator -->
+        <section class="glass-card rounded-3xl p-6">
+            <div class="space-y-5">
+                <div>
+                    <div class="flex justify-between items-center mb-1.5 ml-2">
+                        <label class="text-[10px] font-bold text-gray-400 uppercase tracking-widest">Gold Weight (Grams)</label>
+                        <span class="text-xs font-bold text-yellow-400">50g</span>
+                    </div>
+                    <input type="range" min="10" max="500" value="50" class="w-full h-1.5 bg-white/10 rounded-lg appearance-none cursor-pointer accent-yellow-400">
+                </div>
+                
+                <div>
+                    <div class="flex justify-between items-center mb-1.5 ml-2">
+                        <label class="text-[10px] font-bold text-gray-400 uppercase tracking-widest">Gold Purity</label>
+                    </div>
+                    <div class="relative">
+                        <select class="w-full h-12 bg-white/5 border border-white/10 rounded-2xl px-4 text-white text-sm focus:outline-none focus:border-yellow-400 transition-all appearance-none cursor-pointer">
+                            <option value="22" class="bg-[#080C10]" selected>22 Karat (Standard)</option>
+                            <option value="24" class="bg-[#080C10]">24 Karat (Pure)</option>
+                            <option value="18" class="bg-[#080C10]">18 Karat</option>
+                        </select>
+                        <iconify-icon icon="lucide:chevron-down" class="absolute right-4 top-1/2 -translate-y-1/2 text-gray-400 pointer-events-none"></iconify-icon>
+                    </div>
+                </div>
+
+                <div class="p-4 rounded-2xl bg-yellow-500/10 border border-yellow-500/20 text-center">
+                    <p class="text-[10px] font-bold text-gray-400 uppercase tracking-widest mb-1">Estimated Loan Amount</p>
+                    <p class="text-2xl font-black text-white">₹2,70,000</p>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Bottom Navigation Reusable Component -->
+    <nav class="fixed bottom-0 left-0 right-0 h-[84px] bg-[#080C10]/95 backdrop-blur-[24px] border-t border-white/5 px-6 flex items-center justify-between pb-[24px] z-50">
+        <a href="dashboard.html" class="flex flex-col items-center gap-1 transition-colors duration-[250ms] text-gray-500 hover:text-white" data-nav="home">
+            <iconify-icon icon="lucide:layout-dashboard" class="text-xl"></iconify-icon>
+            <span class="text-[10px] font-bold">Home</span>
+        </a>
+        <a href="investments.html" class="flex flex-col items-center gap-1 transition-colors duration-[250ms] text-gray-500 hover:text-white" data-nav="invest">
+            <iconify-icon icon="lucide:line-chart" class="text-xl"></iconify-icon>
+            <span class="text-[10px] font-bold">Invest</span>
+        </a>
+        <div class="relative -top-6">
+            <button onclick="goTo('ai-companion.html')" class="w-[68px] h-[68px] rounded-full bg-gradient-to-br from-[#14B8A6] to-[#0D9488] shadow-[0_0_40px_rgba(20,184,166,0.45)] flex items-center justify-center border-[6px] border-[#080C10] transition-transform active:scale-95">
+                <iconify-icon icon="lucide:sparkles" class="text-2xl text-white"></iconify-icon>
+            </button>
+        </div>
+        <a href="payments.html" class="flex flex-col items-center gap-1 transition-colors duration-[250ms] text-gray-500 hover:text-white" data-nav="pay">
+            <iconify-icon icon="lucide:send" class="text-xl"></iconify-icon>
+            <span class="text-[10px] font-bold">Pay</span>
+        </a>
+        <a href="menu.html" class="flex flex-col items-center gap-1 transition-colors duration-[250ms] text-gray-500 hover:text-white" data-nav="menu">
+            <iconify-icon icon="lucide:settings-2" class="text-xl"></iconify-icon>
+            <span class="text-[10px] font-bold">Menu</span>
+        </a>
+    </nav>
+    <script>
+        // Set dynamic title
+        const filename = window.location.pathname.split('/').pop().replace('.html', '').replace(/-/g, ' ');
+        document.getElementById('page-title') && (document.getElementById('page-title').innerText = filename || 'Module');
+        
+        // Highlight active navigation tab
+        if (typeof setActiveNav === 'function') {
+            setActiveNav('invest'); // Usually under investments or dashboard
+        }
+    </script>
+</body>
+</html>

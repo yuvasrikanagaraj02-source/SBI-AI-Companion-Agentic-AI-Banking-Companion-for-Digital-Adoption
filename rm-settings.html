@@ -1,0 +1,422 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SBI AI Companion - RM Settings</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://code.iconify.design/iconify-icon/1.0.7/iconify-icon.min.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <script src="navigation.js"></script>
+    <style>
+        @import url('https://fonts.cdnfonts.com/css/satoshi');
+        body { font-family: 'Plus Jakarta Sans', 'Satoshi', sans-serif; background-color: #080C10; color: #FFFFFF; }
+        .glass-card { background: rgba(255, 255, 255, 0.03); border: 1px solid rgba(255, 255, 255, 0.08); backdrop-filter: blur(10px); }
+        .teal-btn { background: linear-gradient(135deg, #14B8A6 0%, #0D9488 100%); }
+        .sidebar-overlay { background: rgba(8, 12, 16, 0.8); backdrop-filter: blur(8px); }
+        ::-webkit-scrollbar { display: none; }
+        
+        /* Custom Toggle Switch */
+        .toggle-checkbox:checked {
+            right: 0;
+            border-color: #14B8A6;
+        }
+        .toggle-checkbox:checked + .toggle-label {
+            background-color: #14B8A6;
+        }
+    </style>
+    <script src="theme.js"></script>
+</head>
+<body class="w-full h-screen flex flex-col bg-[#080C10] overflow-hidden">
+    
+    <!-- Reusable RM Header -->
+    <header class="shrink-0 pt-14 px-6 pb-4 flex items-center justify-between z-40 bg-[#080C10]">
+        <div class="flex items-center gap-3">
+            <button id="menu-toggle" class="w-10 h-10 flex items-center justify-center rounded-full glass-card active:scale-90 transition-transform">
+                <iconify-icon icon="lucide:menu" class="text-xl"></iconify-icon>
+            </button>
+            <div class="flex items-center gap-2 cursor-pointer" onclick="goTo('rm-profile.html')">
+                <img src="https://api.dicebear.com/7.x/avataaars/svg?seed=RahulMehta&backgroundColor=b6e3f4" alt="Rahul" class="w-9 h-9 rounded-full border border-teal-500/30">
+                <div>
+                    <p class="text-[10px] font-bold text-gray-500 uppercase leading-none mb-1">RM Workspace</p>
+                    <h1 class="text-sm font-bold text-white leading-none">Settings</h1>
+                </div>
+            </div>
+        </div>
+        <div class="flex items-center gap-2">
+            <button onclick="goTo('rm-search.html')" class="w-10 h-10 flex items-center justify-center rounded-full glass-card active:scale-90 transition-transform">
+                <iconify-icon icon="lucide:search" class="text-lg"></iconify-icon>
+            </button>
+            <div class="relative">
+                <button onclick="goTo('rm-notifications.html')" class="w-10 h-10 flex items-center justify-center rounded-full glass-card active:scale-90 transition-transform">
+                    <iconify-icon icon="lucide:bell" class="text-lg"></iconify-icon>
+                </button>
+                <span class="absolute top-2.5 right-2.5 w-2 h-2 bg-red-500 rounded-full border border-[#080C10]"></span>
+            </div>
+            <button class="w-10 h-10 flex items-center justify-center rounded-full glass-card active:scale-90 transition-transform border border-teal-500/30 bg-teal-500/10 cursor-default">
+                <iconify-icon icon="lucide:settings" class="text-lg text-teal-400"></iconify-icon>
+            </button>
+        </div>
+    </header>
+
+    <main class="flex-1 overflow-y-auto px-6 space-y-8 pt-2 pb-12">
+        <!-- Back button & Page Title -->
+        <div class="flex items-center gap-3">
+            <button onclick="safeBack('rm-dashboard.html')" class="w-10 h-10 shrink-0 flex items-center justify-center rounded-full glass-card active:scale-95 transition-all">
+                <iconify-icon icon="lucide:arrow-left" class="text-xl text-white"></iconify-icon>
+            </button>
+            <h2 class="text-xl font-extrabold tracking-tight text-white">App Settings</h2>
+        </div>
+
+        <!-- Account Settings -->
+        <section class="space-y-3">
+            <h3 class="text-xs font-bold text-gray-400 uppercase tracking-widest pl-1">Account & Profile</h3>
+            <div class="glass-card rounded-3xl overflow-hidden divide-y divide-white/10">
+                <div class="p-4 flex items-center justify-between cursor-pointer active:bg-white/5 transition-colors" onclick="goTo('rm-profile.html')">
+                    <div class="flex items-center gap-3">
+                        <div class="w-10 h-10 rounded-full bg-teal-500/10 flex items-center justify-center">
+                            <iconify-icon icon="lucide:user" class="text-teal-400 text-lg"></iconify-icon>
+                        </div>
+                        <div>
+                            <h4 class="text-sm font-bold text-white">Profile Preferences</h4>
+                            <p class="text-xs text-gray-400">Manage your RM profile & details</p>
+                        </div>
+                    </div>
+                    <iconify-icon icon="lucide:chevron-right" class="text-gray-500 text-xl"></iconify-icon>
+                </div>
+                <div class="p-4 flex items-center justify-between cursor-pointer active:bg-white/5 transition-colors" onclick="goTo('rm-notifications.html')">
+                    <div class="flex items-center gap-3">
+                        <div class="w-10 h-10 rounded-full bg-blue-500/10 flex items-center justify-center">
+                            <iconify-icon icon="lucide:bell-ring" class="text-blue-400 text-lg"></iconify-icon>
+                        </div>
+                        <div>
+                            <h4 class="text-sm font-bold text-white">Notification Preferences</h4>
+                            <p class="text-xs text-gray-400">Push, email & SMS alerts</p>
+                        </div>
+                    </div>
+                    <iconify-icon icon="lucide:chevron-right" class="text-gray-500 text-xl"></iconify-icon>
+                </div>
+            </div>
+        </section>
+
+        <!-- Security Settings -->
+        <section class="space-y-3">
+            <h3 class="text-xs font-bold text-gray-400 uppercase tracking-widest pl-1">Security & Access</h3>
+            <div class="glass-card rounded-3xl overflow-hidden divide-y divide-white/10">
+                <div class="p-4 flex items-center justify-between cursor-pointer active:bg-white/5 transition-colors">
+                    <div class="flex items-center gap-3">
+                        <div class="w-10 h-10 rounded-full bg-purple-500/10 flex items-center justify-center">
+                            <iconify-icon icon="lucide:fingerprint" class="text-purple-400 text-lg"></iconify-icon>
+                        </div>
+                        <div>
+                            <h4 class="text-sm font-bold text-white">Biometric Login</h4>
+                            <p class="text-xs text-gray-400">Enable Touch ID</p>
+                        </div>
+                    </div>
+                    <div class="relative inline-block w-10 mr-2 align-middle select-none transition duration-200 ease-in">
+                        <input type="checkbox" name="toggle" id="toggle1" class="toggle-checkbox absolute block w-5 h-5 rounded-full bg-white border-4 border-gray-600 appearance-none cursor-pointer transition-all duration-300 z-10" checked/>
+                        <label for="toggle1" class="toggle-label block overflow-hidden h-5 rounded-full bg-gray-600 cursor-pointer transition-colors duration-300"></label>
+                    </div>
+                </div>
+                <div class="p-4 flex items-center justify-between cursor-pointer active:bg-white/5 transition-colors">
+                    <div class="flex items-center gap-3">
+                        <div class="w-10 h-10 rounded-full bg-indigo-500/10 flex items-center justify-center">
+                            <iconify-icon icon="lucide:scan-face" class="text-indigo-400 text-lg"></iconify-icon>
+                        </div>
+                        <div>
+                            <h4 class="text-sm font-bold text-white">Face ID Login</h4>
+                            <p class="text-xs text-gray-400">Faster secure access</p>
+                        </div>
+                    </div>
+                    <div class="relative inline-block w-10 mr-2 align-middle select-none transition duration-200 ease-in">
+                        <input type="checkbox" name="toggle" id="toggle2" class="toggle-checkbox absolute block w-5 h-5 rounded-full bg-white border-4 border-gray-600 appearance-none cursor-pointer transition-all duration-300 z-10"/>
+                        <label for="toggle2" class="toggle-label block overflow-hidden h-5 rounded-full bg-gray-600 cursor-pointer transition-colors duration-300"></label>
+                    </div>
+                </div>
+                <div class="p-4 flex items-center justify-between cursor-pointer active:bg-white/5 transition-colors">
+                    <div class="flex items-center gap-3">
+                        <div class="w-10 h-10 rounded-full bg-red-500/10 flex items-center justify-center">
+                            <iconify-icon icon="lucide:shield-check" class="text-red-400 text-lg"></iconify-icon>
+                        </div>
+                        <div>
+                            <h4 class="text-sm font-bold text-white">Security & Privacy</h4>
+                            <p class="text-xs text-gray-400">Passwords & 2FA</p>
+                        </div>
+                    </div>
+                    <iconify-icon icon="lucide:chevron-right" class="text-gray-500 text-xl"></iconify-icon>
+                </div>
+                <div class="p-4 flex items-center justify-between cursor-pointer active:bg-white/5 transition-colors">
+                    <div class="flex items-center gap-3">
+                        <div class="w-10 h-10 rounded-full bg-orange-500/10 flex items-center justify-center">
+                            <iconify-icon icon="lucide:smartphone" class="text-orange-400 text-lg"></iconify-icon>
+                        </div>
+                        <div>
+                            <h4 class="text-sm font-bold text-white">Device Management</h4>
+                            <p class="text-xs text-gray-400">Active sessions & devices</p>
+                        </div>
+                    </div>
+                    <iconify-icon icon="lucide:chevron-right" class="text-gray-500 text-xl"></iconify-icon>
+                </div>
+            </div>
+        </section>
+
+        <!-- App Preferences -->
+        <section class="space-y-3">
+            <h3 class="text-xs font-bold text-gray-400 uppercase tracking-widest pl-1">App Preferences</h3>
+            <div class="glass-card rounded-3xl overflow-hidden divide-y divide-white/10">
+                <div class="p-4 flex items-center justify-between cursor-pointer active:bg-white/5 transition-colors">
+                    <div class="flex items-center gap-3">
+                        <div class="w-10 h-10 rounded-full bg-gray-500/10 flex items-center justify-center">
+                            <iconify-icon icon="lucide:moon" class="text-gray-300 text-lg"></iconify-icon>
+                        </div>
+                        <div>
+                            <h4 class="text-sm font-bold text-white">Dark Mode</h4>
+                            <p class="text-xs text-gray-400">System default</p>
+                        </div>
+                    </div>
+                    <button class="w-11 h-6 bg-gray-800 rounded-full relative p-1 transition-colors toggle-active theme-toggle-btn mr-4" onclick="toggleTheme()">
+                        <div class="w-4 h-4 bg-white rounded-full toggle-thumb"></div>
+                    </button>
+                </div>
+                <div class="p-4 flex items-center justify-between cursor-pointer active:bg-white/5 transition-colors">
+                    <div class="flex items-center gap-3">
+                        <div class="w-10 h-10 rounded-full bg-pink-500/10 flex items-center justify-center">
+                            <iconify-icon icon="lucide:languages" class="text-pink-400 text-lg"></iconify-icon>
+                        </div>
+                        <div>
+                            <h4 class="text-sm font-bold text-white">Language</h4>
+                            <p class="text-xs text-gray-400">English (UK)</p>
+                        </div>
+                    </div>
+                    <iconify-icon icon="lucide:chevron-right" class="text-gray-500 text-xl"></iconify-icon>
+                </div>
+            </div>
+        </section>
+
+        <!-- Integrations -->
+        <section class="space-y-3">
+            <h3 class="text-xs font-bold text-gray-400 uppercase tracking-widest pl-1">Integrations & AI</h3>
+            <div class="glass-card rounded-3xl overflow-hidden divide-y divide-white/10">
+                <div class="p-4 flex items-center justify-between cursor-pointer active:bg-white/5 transition-colors" onclick="goTo('rm-ai.html')">
+                    <div class="flex items-center gap-3">
+                        <div class="w-10 h-10 rounded-full bg-teal-500/10 flex items-center justify-center">
+                            <iconify-icon icon="lucide:sparkles" class="text-teal-400 text-lg"></iconify-icon>
+                        </div>
+                        <div>
+                            <h4 class="text-sm font-bold text-white">AI Assistant Preferences</h4>
+                            <p class="text-xs text-gray-400">Tone, scope & insights</p>
+                        </div>
+                    </div>
+                    <iconify-icon icon="lucide:chevron-right" class="text-gray-500 text-xl"></iconify-icon>
+                </div>
+                <div class="p-4 flex items-center justify-between cursor-pointer active:bg-white/5 transition-colors">
+                    <div class="flex items-center gap-3">
+                        <div class="w-10 h-10 rounded-full bg-yellow-500/10 flex items-center justify-center">
+                            <iconify-icon icon="lucide:calendar-clock" class="text-yellow-400 text-lg"></iconify-icon>
+                        </div>
+                        <div>
+                            <h4 class="text-sm font-bold text-white">Calendar Sync</h4>
+                            <p class="text-xs text-gray-400">Outlook & Google Calendar</p>
+                        </div>
+                    </div>
+                    <div class="relative inline-block w-10 mr-2 align-middle select-none transition duration-200 ease-in">
+                        <input type="checkbox" name="toggle" id="toggle4" class="toggle-checkbox absolute block w-5 h-5 rounded-full bg-white border-4 border-gray-600 appearance-none cursor-pointer transition-all duration-300 z-10" checked/>
+                        <label for="toggle4" class="toggle-label block overflow-hidden h-5 rounded-full bg-gray-600 cursor-pointer transition-colors duration-300"></label>
+                    </div>
+                </div>
+                <div class="p-4 flex items-center justify-between cursor-pointer active:bg-white/5 transition-colors">
+                    <div class="flex items-center gap-3">
+                        <div class="w-10 h-10 rounded-full bg-green-500/10 flex items-center justify-center">
+                            <iconify-icon icon="lucide:network" class="text-green-400 text-lg"></iconify-icon>
+                        </div>
+                        <div>
+                            <h4 class="text-sm font-bold text-white">CRM Sync</h4>
+                            <p class="text-xs text-gray-400">Salesforce integration</p>
+                        </div>
+                    </div>
+                    <div class="relative inline-block w-10 mr-2 align-middle select-none transition duration-200 ease-in">
+                        <input type="checkbox" name="toggle" id="toggle5" class="toggle-checkbox absolute block w-5 h-5 rounded-full bg-white border-4 border-gray-600 appearance-none cursor-pointer transition-all duration-300 z-10" checked/>
+                        <label for="toggle5" class="toggle-label block overflow-hidden h-5 rounded-full bg-gray-600 cursor-pointer transition-colors duration-300"></label>
+                    </div>
+                </div>
+                <div class="p-4 flex items-center justify-between cursor-pointer active:bg-white/5 transition-colors">
+                    <div class="flex items-center gap-3">
+                        <div class="w-10 h-10 rounded-full bg-blue-500/10 flex items-center justify-center">
+                            <iconify-icon icon="lucide:link-2" class="text-blue-400 text-lg"></iconify-icon>
+                        </div>
+                        <div>
+                            <h4 class="text-sm font-bold text-white">Connected Accounts</h4>
+                            <p class="text-xs text-gray-400">Manage 3rd party tools</p>
+                        </div>
+                    </div>
+                    <iconify-icon icon="lucide:chevron-right" class="text-gray-500 text-xl"></iconify-icon>
+                </div>
+            </div>
+        </section>
+
+        <!-- Support & About -->
+        <section class="space-y-3 pb-4">
+            <h3 class="text-xs font-bold text-gray-400 uppercase tracking-widest pl-1">Support & Legal</h3>
+            <div class="glass-card rounded-3xl overflow-hidden divide-y divide-white/10">
+                <div class="p-4 flex items-center justify-between cursor-pointer active:bg-white/5 transition-colors">
+                    <div class="flex items-center gap-3">
+                        <div class="w-10 h-10 rounded-full bg-gray-500/10 flex items-center justify-center">
+                            <iconify-icon icon="lucide:info" class="text-gray-300 text-lg"></iconify-icon>
+                        </div>
+                        <h4 class="text-sm font-bold text-white">About SBI AI Companion</h4>
+                    </div>
+                    <iconify-icon icon="lucide:chevron-right" class="text-gray-500 text-xl"></iconify-icon>
+                </div>
+                <div class="p-4 flex items-center justify-between cursor-pointer active:bg-white/5 transition-colors">
+                    <div class="flex items-center gap-3">
+                        <div class="w-10 h-10 rounded-full bg-gray-500/10 flex items-center justify-center">
+                            <iconify-icon icon="lucide:help-circle" class="text-gray-300 text-lg"></iconify-icon>
+                        </div>
+                        <h4 class="text-sm font-bold text-white">Help & Support</h4>
+                    </div>
+                    <iconify-icon icon="lucide:chevron-right" class="text-gray-500 text-xl"></iconify-icon>
+                </div>
+                <div class="p-4 flex items-center justify-between cursor-pointer active:bg-white/5 transition-colors">
+                    <div class="flex items-center gap-3">
+                        <div class="w-10 h-10 rounded-full bg-gray-500/10 flex items-center justify-center">
+                            <iconify-icon icon="lucide:file-text" class="text-gray-300 text-lg"></iconify-icon>
+                        </div>
+                        <h4 class="text-sm font-bold text-white">Terms of Service</h4>
+                    </div>
+                    <iconify-icon icon="lucide:chevron-right" class="text-gray-500 text-xl"></iconify-icon>
+                </div>
+            </div>
+        </section>
+
+        <!-- Logout Button -->
+        <button onclick="goTo('login.html')" class="w-full h-14 rounded-2xl glass-card flex items-center justify-center gap-3 text-red-500 font-bold active:scale-95 transition-all mb-4 bg-red-500/5 border-red-500/20">
+            <iconify-icon icon="lucide:log-out" class="text-xl"></iconify-icon>
+            Sign Out of Workspace
+        </button>
+        
+        <div class="text-center pb-8">
+            <p class="text-xs text-gray-500">SBI AI Companion for RM • v2.4.1</p>
+        </div>
+
+    </main>
+
+    <!-- Sidebar Navigation Drawer (Hidden by default) -->
+    <div id="sidebar" class="fixed inset-0 z-50 pointer-events-none opacity-0 transition-opacity duration-300">
+        <div class="sidebar-overlay absolute inset-0 bg-black/40" id="sidebar-overlay"></div>
+        <aside class="absolute top-0 left-0 w-72 h-full bg-[#0F1419] shadow-2xl transition-transform duration-300 -translate-x-full" id="sidebar-content">
+            <div class="p-6 flex flex-col h-full">
+                <div class="flex items-center gap-3 mb-10">
+                    <img src="https://api.dicebear.com/7.x/avataaars/svg?seed=RahulMehta&backgroundColor=b6e3f4" class="w-12 h-12 rounded-xl border-2 border-teal-500">
+                    <div>
+                        <h2 class="text-base font-bold text-white leading-none">Rahul Mehta</h2>
+                        <p class="text-[10px] text-teal-400 font-bold mt-1 uppercase tracking-widest">Premium RM</p>
+                    </div>
+                </div>
+
+                <nav class="flex-1 space-y-1 overflow-y-auto pb-4 no-scrollbar">
+                    <a href="javascript:void(0)" onclick="goTo('rm-dashboard.html')" class="flex items-center gap-3 p-3 rounded-xl text-gray-400 hover:text-white hover:bg-white/5 transition-all">
+                        <iconify-icon icon="lucide:layout-dashboard" class="text-xl"></iconify-icon>
+                        <span class="text-sm font-bold">Dashboard</span>
+                    </a>
+                    <a href="javascript:void(0)" onclick="goTo('rm-customers.html')" class="flex items-center gap-3 p-3 rounded-xl text-gray-400 hover:text-white hover:bg-white/5 transition-all">
+                        <iconify-icon icon="lucide:users" class="text-xl"></iconify-icon>
+                        <span class="text-sm font-bold">Assigned Customers</span>
+                    </a>
+                    <a href="javascript:void(0)" onclick="goTo('rm-customer-details.html')" class="flex items-center gap-3 p-3 rounded-xl text-gray-400 hover:text-white hover:bg-white/5 transition-all">
+                        <iconify-icon icon="lucide:contact" class="text-xl"></iconify-icon>
+                        <span class="text-sm font-bold">Customer Details</span>
+                    </a>
+                    <a href="javascript:void(0)" onclick="goTo('rm-loan-approvals.html')" class="flex items-center gap-3 p-3 rounded-xl text-gray-400 hover:text-white hover:bg-white/5 transition-all">
+                        <iconify-icon icon="lucide:file-check" class="text-xl"></iconify-icon>
+                        <span class="text-sm font-bold">Loan Approvals</span>
+                    </a>
+                    <a href="javascript:void(0)" onclick="goTo('rm-investments.html')" class="flex items-center gap-3 p-3 rounded-xl text-gray-400 hover:text-white hover:bg-white/5 transition-all">
+                        <iconify-icon icon="lucide:line-chart" class="text-xl"></iconify-icon>
+                        <span class="text-sm font-bold">Investment Suggestions</span>
+                    </a>
+                    <a href="javascript:void(0)" onclick="goTo('rm-meetings.html')" class="flex items-center gap-3 p-3 rounded-xl text-gray-400 hover:text-white hover:bg-white/5 transition-all">
+                        <iconify-icon icon="lucide:calendar" class="text-xl"></iconify-icon>
+                        <span class="text-sm font-bold">Meeting Schedule</span>
+                    </a>
+                    <a href="javascript:void(0)" onclick="goTo('rm-priority-queue.html')" class="flex items-center gap-3 p-3 rounded-xl text-gray-400 hover:text-white hover:bg-white/5 transition-all">
+                        <iconify-icon icon="lucide:list-ordered" class="text-xl"></iconify-icon>
+                        <span class="text-sm font-bold">Priority Queue</span>
+                    </a>
+                    <a href="javascript:void(0)" onclick="goTo('rm-scheduler.html')" class="flex items-center gap-3 p-3 rounded-xl text-gray-400 hover:text-white hover:bg-white/5 transition-all">
+                        <iconify-icon icon="lucide:calendar-clock" class="text-xl"></iconify-icon>
+                        <span class="text-sm font-bold">Scheduler</span>
+                    </a>
+                    <a href="javascript:void(0)" onclick="goTo('rm-ai.html')" class="flex items-center gap-3 p-3 rounded-xl text-gray-400 hover:text-white hover:bg-white/5 transition-all">
+                        <iconify-icon icon="lucide:sparkles" class="text-xl"></iconify-icon>
+                        <span class="text-sm font-bold">AI Insights</span>
+                    </a>
+                    <a href="javascript:void(0)" onclick="goTo('rm-chat.html')" class="flex items-center gap-3 p-3 rounded-xl text-gray-400 hover:text-white hover:bg-white/5 transition-all">
+                        <iconify-icon icon="lucide:message-square" class="text-xl"></iconify-icon>
+                        <span class="text-sm font-bold">RM AI Chat</span>
+                    </a>
+                    <a href="javascript:void(0)" onclick="goTo('rm-notifications.html')" class="flex items-center gap-3 p-3 rounded-xl text-gray-400 hover:text-white hover:bg-white/5 transition-all">
+                        <iconify-icon icon="lucide:bell" class="text-xl"></iconify-icon>
+                        <span class="text-sm font-bold">Notifications</span>
+                    </a>
+                    <a href="javascript:void(0)" onclick="goTo('rm-search.html')" class="flex items-center gap-3 p-3 rounded-xl text-gray-400 hover:text-white hover:bg-white/5 transition-all">
+                        <iconify-icon icon="lucide:search" class="text-xl"></iconify-icon>
+                        <span class="text-sm font-bold">Search</span>
+                    </a>
+                    <a href="javascript:void(0)" onclick="goTo('rm-settings.html')" class="flex items-center gap-3 p-3 rounded-xl bg-teal-500/10 text-teal-400 border border-teal-500/20 transition-all">
+                        <iconify-icon icon="lucide:settings" class="text-xl"></iconify-icon>
+                        <span class="text-sm font-bold">Settings</span>
+                    </a>
+                    <a href="javascript:void(0)" onclick="goTo('rm-profile.html')" class="flex items-center gap-3 p-3 rounded-xl text-gray-400 hover:text-white hover:bg-white/5 transition-all">
+                        <iconify-icon icon="lucide:user" class="text-xl"></iconify-icon>
+                        <span class="text-sm font-bold">Profile</span>
+                    </a>
+                </nav>
+
+                <div class="pt-6 border-t border-white/5 mt-auto">
+                    <button onclick="goTo('login.html')" class="w-full h-12 flex items-center justify-center gap-3 rounded-xl bg-red-500/10 border border-red-500/20 text-red-500 text-xs font-black uppercase tracking-widest active:scale-95 transition-all">
+                        <iconify-icon icon="lucide:log-out" class="text-lg"></iconify-icon>
+                        Logout
+                    </button>
+                </div>
+            </div>
+        </aside>
+    </div>
+
+    <script>
+        // RM specific formatting for document title
+        document.title = `SBI AI Companion - RM Settings`;
+
+        // Sidebar interactions
+        const menuBtn = document.getElementById('menu-toggle');
+        const sidebar = document.getElementById('sidebar');
+        const sidebarOverlay = document.getElementById('sidebar-overlay');
+        const sidebarContent = document.getElementById('sidebar-content');
+
+        const openSidebar = () => {
+            if(!sidebar) return;
+            sidebar.classList.remove('pointer-events-none', 'opacity-0');
+            sidebar.classList.add('opacity-100');
+            sidebarContent.classList.remove('-translate-x-full');
+            sidebarContent.classList.add('translate-x-0');
+        };
+
+        const closeSidebar = () => {
+            if(!sidebar) return;
+            sidebar.classList.add('opacity-0');
+            sidebarContent.classList.remove('translate-x-0');
+            sidebarContent.classList.add('-translate-x-full');
+            setTimeout(() => {
+                sidebar.classList.add('pointer-events-none');
+            }, 300);
+        };
+
+        if(menuBtn) menuBtn.addEventListener('click', openSidebar);
+        if(sidebarOverlay) sidebarOverlay.addEventListener('click', closeSidebar);
+        
+        // Close sidebar on link click
+        document.querySelectorAll('#sidebar-content a').forEach(link => {
+            link.addEventListener('click', closeSidebar);
+        });
+    </script>
+</body>
+</html>

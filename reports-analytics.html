@@ -1,0 +1,462 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Reports & Analytics - SBI AI Companion</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://code.iconify.design/iconify-icon/1.0.7/iconify-icon.min.js"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <script src="navigation.js"></script>
+    <style>
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background-color: #080C10;
+            color: #FFFFFF;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        .glass-card {
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            backdrop-filter: blur(12px);
+        }
+
+        .teal-accent { color: #14B8A6; }
+        .teal-bg { background: #14B8A6; }
+        .teal-gradient { background: linear-gradient(135deg, #14B8A6 0%, #0D9488 100%); }
+        
+        ::-webkit-scrollbar { display: none; }
+
+        .chart-bar-glow {
+            box-shadow: 0 0 10px rgba(20, 184, 166, 0.3);
+        }
+
+        .sidebar-overlay {
+            background: rgba(8, 12, 16, 0.8);
+            backdrop-filter: blur(8px);
+        }
+    </style>
+    <script src="theme.js"></script>
+</head>
+<body>
+    <div class="w-full h-screen flex flex-col bg-[#080C10] overflow-hidden relative">
+        
+        <!-- RM Header Component -->
+        <header class="shrink-0 pt-14 px-5 pb-4 flex items-center justify-between z-40 bg-[#080C10]">
+            <div class="flex items-center gap-3">
+                <button id="menu-toggle" class="w-10 h-10 flex items-center justify-center rounded-full bg-white/[0.03] border border-white/[0.08] backdrop-blur-[12px] active:scale-90 transition-transform">
+                    <iconify-icon icon="lucide:menu" class="text-xl"></iconify-icon>
+                </button>
+                <div class="flex items-center gap-2 cursor-pointer" onclick="goTo('profile-rm.html')">
+                    <img src="https://api.dicebear.com/7.x/avataaars/svg?seed=RahulMehta&backgroundColor=b6e3f4" alt="Rahul" class="w-9 h-9 rounded-full border border-teal-500/30">
+                    <div>
+                        <p class="text-[10px] font-bold text-gray-500 uppercase leading-none mb-1">RM Workspace</p>
+                        <h1 class="text-sm font-bold text-white leading-none">Rahul Mehta</h1>
+                    </div>
+                </div>
+            </div>
+            <div class="flex items-center gap-2">
+                <button onclick="goTo('search-rm.html')" class="w-10 h-10 flex items-center justify-center rounded-full bg-white/[0.03] border border-white/[0.08] backdrop-blur-[12px] active:scale-90 transition-transform">
+                    <iconify-icon icon="lucide:search" class="text-lg"></iconify-icon>
+                </button>
+                <div class="relative">
+                    <button onclick="goTo('notifications-rm.html')" class="w-10 h-10 flex items-center justify-center rounded-full bg-white/[0.03] border border-white/[0.08] backdrop-blur-[12px] active:scale-90 transition-transform">
+                        <iconify-icon icon="lucide:bell" class="text-lg"></iconify-icon>
+                    </button>
+                    <span class="absolute top-2.5 right-2.5 w-2 h-2 bg-red-500 rounded-full border border-[#080C10]"></span>
+                </div>
+                <button onclick="goTo('settings-rm.html')" class="w-10 h-10 flex items-center justify-center rounded-full bg-white/[0.03] border border-white/[0.08] backdrop-blur-[12px] active:scale-90 transition-transform">
+                    <iconify-icon icon="lucide:settings" class="text-lg"></iconify-icon>
+                </button>
+            </div>
+        </header>
+
+        <!-- Main Analytics Workspace -->
+        <main class="flex-1 overflow-y-auto px-5 space-y-6 pb-[34px]">
+            
+            <!-- Page Header & Filter -->
+            <div class="pt-4 flex flex-col gap-4">
+                <div class="flex items-center justify-between">
+                    <div>
+                        <h2 class="text-xl font-extrabold tracking-tight">Analytics & Reports</h2>
+                        <p class="text-[10px] font-bold text-gray-500 uppercase tracking-widest mt-1">AI-Powered Insights</p>
+                    </div>
+                </div>
+                
+                <div class="flex gap-2 w-full overflow-x-auto no-scrollbar pb-2">
+                    <button id="download-pdf" class="flex items-center gap-2 h-10 px-4 rounded-xl glass-card border-teal-500/30 text-teal-400 text-xs font-bold active:scale-95 transition-all whitespace-nowrap">
+                        <iconify-icon icon="lucide:sparkles" class="text-sm"></iconify-icon>
+                        Export AI Report
+                    </button>
+                    <button id="download-excel" class="flex items-center gap-2 h-10 px-4 rounded-xl glass-card text-white text-xs font-bold active:scale-95 transition-all whitespace-nowrap">
+                        <iconify-icon icon="lucide:file-text" class="text-sm"></iconify-icon>
+                        Generate Executive Summary
+                    </button>
+                    <button id="share-report" class="flex items-center gap-2 h-10 px-4 rounded-xl glass-card text-white text-xs font-bold active:scale-95 transition-all whitespace-nowrap">
+                        <iconify-icon icon="lucide:share-2" class="text-sm"></iconify-icon>
+                        Share Report
+                    </button>
+                </div>
+            </div>
+
+            <!-- Executive Summary -->
+            <section>
+                <div class="glass-card rounded-3xl p-5 border-teal-500/20 relative overflow-hidden">
+                    <div class="absolute top-0 right-0 w-32 h-32 bg-teal-500/10 blur-[50px] rounded-full"></div>
+                    <div class="flex justify-between items-start mb-4">
+                        <h3 class="text-xs font-bold text-gray-400 uppercase tracking-widest">Monthly Summary</h3>
+                        <span class="px-2 py-1 bg-green-500/20 text-green-400 text-[10px] font-bold rounded-lg border border-green-500/30">Excellent</span>
+                    </div>
+                    
+                    <div class="grid grid-cols-2 gap-4 mb-4">
+                        <div>
+                            <p class="text-[10px] font-bold text-gray-500 uppercase">Sales</p>
+                            <p class="text-lg font-black text-white flex items-center gap-1"><iconify-icon icon="lucide:trending-up" class="text-green-400"></iconify-icon> 22%</p>
+                        </div>
+                        <div>
+                            <p class="text-[10px] font-bold text-gray-500 uppercase">Customer Satisfaction</p>
+                            <p class="text-lg font-black text-white">94%</p>
+                        </div>
+                        <div>
+                            <p class="text-[10px] font-bold text-gray-500 uppercase">AI Rating</p>
+                            <p class="text-lg font-black text-teal-400">9.4<span class="text-xs text-gray-500">/10</span></p>
+                        </div>
+                    </div>
+                    
+                    <div class="bg-[#080C10]/50 rounded-xl p-3 border border-white/5">
+                        <p class="text-[11px] text-gray-300 leading-relaxed"><span class="font-bold text-teal-400 uppercase tracking-wider text-[9px] block mb-1">Next Best Action</span> Focus on Home Loan renewals for the upcoming festive season.</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Performance KPIs -->
+            <section class="grid grid-cols-1 gap-3">
+                <div class="glass-card rounded-3xl p-5 flex items-center justify-between">
+                    <div class="space-y-1">
+                        <p class="text-[10px] font-bold text-gray-500 uppercase tracking-widest">Conversion Rate</p>
+                        <p class="text-2xl font-black text-white">34.2%</p>
+                        <div class="flex items-center gap-1 text-[10px] font-bold text-green-400">
+                            <iconify-icon icon="lucide:trending-up"></iconify-icon> +5.2% vs last month
+                        </div>
+                    </div>
+                    <div class="w-16 h-10 flex items-end gap-1">
+                        <div class="w-2 h-4 bg-teal-500/20 rounded-t-sm"></div>
+                        <div class="w-2 h-6 bg-teal-500/40 rounded-t-sm"></div>
+                        <div class="w-2 h-8 bg-teal-500/60 rounded-t-sm"></div>
+                        <div class="w-2 h-10 bg-teal-500 rounded-t-sm chart-bar-glow"></div>
+                    </div>
+                </div>
+                
+                <div class="grid grid-cols-2 gap-3">
+                    <div class="glass-card rounded-2xl p-4 space-y-2">
+                        <p class="text-[9px] font-bold text-gray-500 uppercase tracking-widest leading-none">Avg Deal Size</p>
+                        <p class="text-lg font-black text-white">₹2.45L</p>
+                        <span class="text-[9px] font-bold text-green-400">+12%</span>
+                    </div>
+                    <div class="glass-card rounded-2xl p-4 space-y-2 relative overflow-hidden border-teal-500/30">
+                        <div class="absolute top-0 right-0 w-16 h-16 bg-teal-500/20 blur-[20px] rounded-full"></div>
+                        <p class="text-[9px] font-bold text-teal-400 uppercase tracking-widest leading-none flex items-center gap-1"><iconify-icon icon="lucide:sparkles"></iconify-icon> AI Forecast</p>
+                        <p class="text-lg font-black text-white">₹92.7 Cr</p>
+                        <span class="text-[9px] font-bold text-teal-400 bg-teal-500/10 px-1.5 py-0.5 rounded">94% Confidence</span>
+                    </div>
+                </div>
+            </section>
+
+            <!-- AI Insights (Crucial) -->
+            <section class="space-y-4">
+                <h3 class="text-xs font-bold text-gray-500 uppercase tracking-[2px] ml-1 flex items-center gap-2">
+                    <iconify-icon icon="lucide:bot" class="text-teal-400 text-sm"></iconify-icon>
+                    AI Insights
+                </h3>
+                <div class="glass-card rounded-3xl p-5 border-teal-500/20">
+                    <p class="text-[10px] font-bold text-teal-400 uppercase tracking-widest mb-3">Today's Summary</p>
+                    <ul class="space-y-3 mb-5">
+                        <li class="flex items-start gap-2 text-xs text-gray-300">
+                            <iconify-icon icon="lucide:check-circle" class="text-green-500 mt-0.5 text-sm"></iconify-icon> 
+                            <span>Mutual Fund conversion increased <strong class="text-white">18%</strong></span>
+                        </li>
+                        <li class="flex items-start gap-2 text-xs text-gray-300">
+                            <iconify-icon icon="lucide:alert-triangle" class="text-orange-500 mt-0.5 text-sm"></iconify-icon> 
+                            <span>Home Loan approval dropped <strong class="text-white">6%</strong></span>
+                        </li>
+                        <li class="flex items-start gap-2 text-xs text-gray-300">
+                            <iconify-icon icon="lucide:check-circle" class="text-green-500 mt-0.5 text-sm"></iconify-icon> 
+                            <span><strong class="text-white">14 customers</strong> likely to invest this week</span>
+                        </li>
+                        <li class="flex items-start gap-2 text-xs text-gray-300">
+                            <iconify-icon icon="lucide:check-circle" class="text-green-500 mt-0.5 text-sm"></iconify-icon> 
+                            <span>Priority Queue expected revenue <strong class="text-white">₹1.42 Cr</strong></span>
+                        </li>
+                    </ul>
+                    <button onclick="showToast('Generating Action Plan...')" class="w-full h-12 rounded-xl teal-gradient text-xs font-bold text-white flex items-center justify-center gap-2 active:scale-95 transition-all">
+                        <iconify-icon icon="lucide:zap" class="text-sm"></iconify-icon> Generate Action Plan
+                    </button>
+                </div>
+            </section>
+
+            <!-- AI Opportunity Score -->
+            <section class="space-y-4">
+                <h3 class="text-xs font-bold text-gray-500 uppercase tracking-[2px] ml-1">Today's Opportunities</h3>
+                <div class="glass-card rounded-3xl p-5 space-y-4">
+                    <div class="flex justify-between items-center">
+                        <span class="text-xs font-bold text-white">Home Loan</span>
+                        <div class="flex gap-0.5 text-teal-400 text-sm">
+                            <iconify-icon icon="lucide:star" class="fill-current"></iconify-icon>
+                            <iconify-icon icon="lucide:star" class="fill-current"></iconify-icon>
+                            <iconify-icon icon="lucide:star" class="fill-current"></iconify-icon>
+                            <iconify-icon icon="lucide:star" class="fill-current"></iconify-icon>
+                            <iconify-icon icon="lucide:star" class="fill-current"></iconify-icon>
+                        </div>
+                    </div>
+                    <div class="flex justify-between items-center">
+                        <span class="text-xs font-bold text-white">Mutual Fund</span>
+                        <div class="flex gap-0.5 text-teal-400 text-sm">
+                            <iconify-icon icon="lucide:star" class="fill-current"></iconify-icon>
+                            <iconify-icon icon="lucide:star" class="fill-current"></iconify-icon>
+                            <iconify-icon icon="lucide:star" class="fill-current"></iconify-icon>
+                            <iconify-icon icon="lucide:star" class="fill-current"></iconify-icon>
+                            <iconify-icon icon="lucide:star" class="text-gray-600"></iconify-icon>
+                        </div>
+                    </div>
+                    <div class="flex justify-between items-center">
+                        <span class="text-xs font-bold text-white">Insurance</span>
+                        <div class="flex gap-0.5 text-teal-400 text-sm">
+                            <iconify-icon icon="lucide:star" class="fill-current"></iconify-icon>
+                            <iconify-icon icon="lucide:star" class="fill-current"></iconify-icon>
+                            <iconify-icon icon="lucide:star" class="fill-current"></iconify-icon>
+                            <iconify-icon icon="lucide:star" class="fill-current"></iconify-icon>
+                            <iconify-icon icon="lucide:star" class="fill-current"></iconify-icon>
+                        </div>
+                    </div>
+                    <div class="flex justify-between items-center">
+                        <span class="text-xs font-bold text-white">Credit Card</span>
+                        <div class="flex gap-0.5 text-teal-400 text-sm">
+                            <iconify-icon icon="lucide:star" class="fill-current"></iconify-icon>
+                            <iconify-icon icon="lucide:star" class="fill-current"></iconify-icon>
+                            <iconify-icon icon="lucide:star" class="fill-current"></iconify-icon>
+                            <iconify-icon icon="lucide:star" class="text-gray-600"></iconify-icon>
+                            <iconify-icon icon="lucide:star" class="text-gray-600"></iconify-icon>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Smart Recommendation (Replaces Product Performance) -->
+            <section class="space-y-4">
+                <h3 class="text-xs font-bold text-gray-500 uppercase tracking-[2px] ml-1">AI Recommendation</h3>
+                <div class="glass-card rounded-3xl p-5 space-y-4 border-indigo-500/20">
+                    <div class="flex items-center gap-3">
+                        <div class="w-10 h-10 rounded-xl bg-indigo-500/20 flex items-center justify-center">
+                            <iconify-icon icon="lucide:credit-card" class="text-indigo-400 text-xl"></iconify-icon>
+                        </div>
+                        <div>
+                            <p class="text-sm font-bold text-white">Promote SBI Platinum Card</p>
+                            <p class="text-[10px] text-gray-400">High Success Probability</p>
+                        </div>
+                    </div>
+                    <div class="bg-[#080C10]/50 rounded-xl p-3 border border-white/5 space-y-2">
+                        <p class="text-[10px] font-bold text-indigo-400 uppercase tracking-widest">Reason</p>
+                        <p class="text-xs text-gray-300">72 salary customers recently crossed <strong class="text-white">₹15 Lakhs</strong> annual income threshold.</p>
+                    </div>
+                    <div class="flex justify-between items-center pt-2 border-t border-white/5">
+                        <p class="text-[10px] font-bold text-gray-400 uppercase">Potential Revenue</p>
+                        <p class="text-sm font-black text-green-400">₹18 Lakhs</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- AI Heat Map & Customer Segments -->
+            <section class="space-y-4">
+                <h3 class="text-xs font-bold text-gray-500 uppercase tracking-[2px] ml-1">AI Heat Map</h3>
+                <div class="grid grid-cols-1 gap-3">
+                    <div class="glass-card rounded-2xl p-4 flex items-center justify-between border-l-4 border-red-500">
+                        <div>
+                            <p class="text-xs font-bold text-white">High Risk</p>
+                            <p class="text-[10px] text-gray-400">Needs immediate attention</p>
+                        </div>
+                        <div class="bg-red-500/20 text-red-400 px-3 py-1 rounded-lg text-sm font-black">12</div>
+                    </div>
+                    <div class="glass-card rounded-2xl p-4 flex items-center justify-between border-l-4 border-orange-500">
+                        <div>
+                            <p class="text-xs font-bold text-white">Medium Risk</p>
+                            <p class="text-[10px] text-gray-400">Monitor closely</p>
+                        </div>
+                        <div class="bg-orange-500/20 text-orange-400 px-3 py-1 rounded-lg text-sm font-black">28</div>
+                    </div>
+                    <div class="glass-card rounded-2xl p-4 flex items-center justify-between border-l-4 border-green-500">
+                        <div>
+                            <p class="text-xs font-bold text-white">Healthy</p>
+                            <p class="text-[10px] text-gray-400">On track for goals</p>
+                        </div>
+                        <div class="bg-green-500/20 text-green-400 px-3 py-1 rounded-lg text-sm font-black">146</div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Pipeline Status Visualization -->
+            <section class="space-y-4">
+                <h3 class="text-xs font-bold text-gray-500 uppercase tracking-[2px] ml-1">Pipeline Tracking</h3>
+                <div class="glass-card rounded-3xl p-6">
+                    <div class="flex items-center justify-between mb-4">
+                        <p class="text-[10px] font-bold text-gray-400 uppercase">Expected Closing</p>
+                        <p class="text-sm font-black text-teal-400">₹32 Cr</p>
+                    </div>
+                    <div class="flex h-3 w-full rounded-full bg-white/5 overflow-hidden mb-6">
+                        <div class="h-full bg-teal-500 w-[45%]" title="Qualified"></div>
+                        <div class="h-full bg-indigo-500 w-[30%]" title="Negotiation"></div>
+                        <div class="h-full bg-orange-500 w-[25%]" title="Closing"></div>
+                    </div>
+                    <div class="grid grid-cols-3 gap-2">
+                        <div class="space-y-1">
+                            <div class="flex items-center gap-1.5">
+                                <div class="w-2 h-2 rounded-full bg-teal-500"></div>
+                                <span class="text-[10px] font-bold text-white uppercase">Qualified</span>
+                            </div>
+                            <p class="text-sm font-black ml-3.5">45%</p>
+                        </div>
+                        <div class="space-y-1">
+                            <div class="flex items-center gap-1.5">
+                                <div class="w-2 h-2 rounded-full bg-indigo-500"></div>
+                                <span class="text-[10px] font-bold text-white uppercase">Negotiation</span>
+                            </div>
+                            <p class="text-sm font-black ml-3.5">30%</p>
+                        </div>
+                        <div class="space-y-1">
+                            <div class="flex items-center gap-1.5">
+                                <div class="w-2 h-2 rounded-full bg-orange-500"></div>
+                                <span class="text-[10px] font-bold text-white uppercase">Closing</span>
+                            </div>
+                            <p class="text-sm font-black ml-3.5 flex items-center gap-1">25% <span class="text-[8px] bg-teal-500/20 text-teal-400 px-1 rounded">96% Conf</span></p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Team Benchmarks -->
+            <section class="space-y-4">
+                <div class="flex items-center justify-between">
+                    <h3 class="text-xs font-bold text-gray-500 uppercase tracking-[2px] ml-1">Team Benchmarks</h3>
+                    <iconify-icon icon="lucide:award" class="text-teal-400"></iconify-icon>
+                </div>
+                <div class="glass-card rounded-3xl overflow-hidden divide-y divide-white/5">
+                    <div class="px-5 py-4 flex items-center justify-between bg-white/[0.02]">
+                        <div class="flex items-center gap-3">
+                            <span class="text-xs font-black text-gray-600 w-4">01</span>
+                            <img src="https://api.dicebear.com/7.x/avataaars/svg?seed=Ananya&backgroundColor=b6e3f4" class="w-8 h-8 rounded-full">
+                            <span class="text-xs font-bold text-white">Ananya Iyer</span>
+                        </div>
+                        <span class="text-xs font-black text-teal-400">₹12.4 Cr</span>
+                    </div>
+                    <div class="px-5 py-4">
+                        <div class="flex items-center justify-between mb-3">
+                            <div class="flex items-center gap-3">
+                                <span class="text-xs font-black text-teal-500 w-4">04</span>
+                                <img src="https://api.dicebear.com/7.x/avataaars/svg?seed=RahulMehta&backgroundColor=b6e3f4" class="w-8 h-8 rounded-full border border-teal-500">
+                                <span class="text-xs font-bold text-white">Rahul Mehta (You)</span>
+                            </div>
+                            <span class="text-xs font-black text-white">₹8.5 Cr</span>
+                        </div>
+                        <div class="bg-teal-500/10 border border-teal-500/20 rounded-xl p-3 flex items-start gap-2">
+                            <iconify-icon icon="lucide:lightbulb" class="text-teal-400 text-sm mt-0.5"></iconify-icon>
+                            <p class="text-[11px] text-gray-300 leading-relaxed"><span class="font-bold text-teal-400 block mb-0.5">AI Suggestion</span> Complete <strong class="text-white">6 Mutual Fund sales</strong> this week to reach Rank 3.</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+        </main>
+
+        <!-- Floating AI Button -->
+        <button onclick="goTo('ai-companion.html')" class="fixed bottom-6 right-6 w-[68px] h-[68px] rounded-full teal-gradient shadow-[0_0_30px_rgba(20,184,166,0.4)] flex flex-col items-center justify-center border-4 border-[#080C10] transition-transform active:scale-95 z-50">
+            <iconify-icon icon="lucide:sparkles" class="text-xl text-white mb-0.5"></iconify-icon>
+            <span class="text-[8px] font-bold text-white uppercase tracking-wider">Ask AI</span>
+        </button>
+
+        <!-- Sidebar (Hidden) -->
+        <div id="sidebar" class="fixed inset-0 z-50 pointer-events-none opacity-0 transition-opacity duration-300">
+            <div class="sidebar-overlay absolute inset-0 bg-black/40" id="sidebar-overlay"></div>
+            <aside class="absolute top-0 left-0 w-72 h-full bg-[#0F1419] shadow-2xl transition-transform duration-300 -translate-x-full" id="sidebar-content">
+                <div class="p-6 flex flex-col h-full">
+                    <div class="flex items-center gap-3 mb-10">
+                        <img src="https://api.dicebear.com/7.x/avataaars/svg?seed=RahulMehta&backgroundColor=b6e3f4" class="w-12 h-12 rounded-xl border-2 border-teal-500">
+                        <div>
+                            <h2 class="text-base font-bold text-white leading-none">Rahul Mehta</h2>
+                            <p class="text-[10px] text-teal-400 font-bold mt-1 uppercase tracking-widest">Premium RM</p>
+                        </div>
+                    </div>
+
+                    <nav class="flex-1 space-y-1">
+                        <a href="dashboard-rm.html" id="nav-dashboard" class="flex items-center gap-3 p-3 rounded-xl text-gray-400 hover:text-white hover:bg-white/5 transition-all">
+                            <iconify-icon icon="lucide:layout-dashboard" class="text-xl"></iconify-icon>
+                            <span class="text-sm font-bold">Dashboard</span>
+                        </a>
+                        <a href="priority-queue-rm.html" id="nav-priority" class="flex items-center justify-between p-3 rounded-xl text-gray-400 hover:text-white hover:bg-white/5 transition-all">
+                            <div class="flex items-center gap-3">
+                                <iconify-icon icon="lucide:list-ordered" class="text-xl"></iconify-icon>
+                                <span class="text-sm font-bold">Priority Queue</span>
+                            </div>
+                        </a>
+                        <a href="customer-360.html" id="nav-customer-360" class="flex items-center gap-3 p-3 rounded-xl text-gray-400 hover:text-white hover:bg-white/5 transition-all">
+                            <iconify-icon icon="lucide:contact" class="text-xl"></iconify-icon>
+                            <span class="text-sm font-bold">Customer 360</span>
+                        </a>
+                        <a href="ai-companion.html" id="nav-ai-copilot" class="flex items-center gap-3 p-3 rounded-xl text-gray-400 hover:text-white hover:bg-white/5 transition-all">
+                            <iconify-icon icon="lucide:sparkles" class="text-xl"></iconify-icon>
+                            <span class="text-sm font-bold">AI Copilot</span>
+                        </a>
+                        <a href="reports-analytics.html" id="nav-reports" class="flex items-center gap-3 p-3 rounded-xl bg-teal-500/10 text-teal-400 border border-teal-500/20">
+                            <iconify-icon icon="lucide:pie-chart" class="text-xl"></iconify-icon>
+                            <span class="text-sm font-bold">Reports</span>
+                        </a>
+                    </nav>
+
+                    <div class="pt-6 border-t border-white/5 mt-auto">
+                        <button onclick="goTo('login.html')" id="logout-btn" class="w-full h-12 flex items-center justify-center gap-3 rounded-xl bg-red-500/10 border border-red-500/20 text-red-500 text-xs font-black uppercase tracking-widest">
+                            <iconify-icon icon="lucide:log-out" class="text-lg"></iconify-icon>
+                            Logout
+                        </button>
+                    </div>
+                </div>
+            </aside>
+        </div>
+
+    </div>
+
+    <script>
+        const sidebar = document.getElementById('sidebar');
+        const sidebarOverlay = document.getElementById('sidebar-overlay');
+        const sidebarContent = document.getElementById('sidebar-content');
+
+        document.getElementById('menu-toggle').addEventListener('click', () => {
+            sidebar.classList.remove('pointer-events-none', 'opacity-0');
+            sidebar.classList.add('opacity-100');
+            sidebarContent.classList.remove('-translate-x-full');
+            sidebarContent.classList.add('translate-x-0');
+        });
+
+        sidebarOverlay.addEventListener('click', () => {
+            sidebar.classList.add('opacity-0');
+            sidebarContent.classList.remove('translate-x-0');
+            sidebarContent.classList.add('-translate-x-full');
+            setTimeout(() => {
+                sidebar.classList.add('pointer-events-none');
+            }, 300);
+        });
+
+        document.getElementById("download-pdf").addEventListener("click", () => {
+            showToast("Exporting AI Report (PDF)...");
+        });
+        
+        document.getElementById("download-excel").addEventListener("click", () => {
+            showToast("Generating Executive Summary...");
+        });
+
+        document.getElementById("share-report").addEventListener("click", () => {
+            showToast("Preparing Report Link to Share...");
+        });
+    </script>
+</body>
+</html>

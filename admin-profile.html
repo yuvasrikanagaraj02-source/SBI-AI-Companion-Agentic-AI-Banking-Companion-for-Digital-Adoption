@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin - Security Profile</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://code.iconify.design/iconify-icon/1.0.7/iconify-icon.min.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <script src="navigation.js"></script>
+    <style>
+        @import url('https://fonts.cdnfonts.com/css/satoshi');
+        body { font-family: 'Plus Jakarta Sans', 'Satoshi', sans-serif; background-color: #080C10; color: #FFFFFF; }
+        .glass-card { background: rgba(255, 255, 255, 0.03); border: 1px solid rgba(255, 255, 255, 0.08); backdrop-filter: blur(12px); }
+        .teal-accent { color: #14B8A6; }
+        .status-dot { box-shadow: 0 0 8px currentColor; }
+        ::-webkit-scrollbar { display: none; }
+    </style>
+    <script src="theme.js"></script>
+</head>
+<body class="w-full h-screen flex flex-col bg-[#080C10] overflow-hidden">
+    
+    <!-- Admin Header -->
+    <header class="shrink-0 pt-14 px-5 pb-4 flex items-center justify-between z-40 bg-[#080C10]">
+        <div class="flex items-center gap-4">
+            <button onclick="safeBack('admin-dashboard.html')" class="w-10 h-10 flex items-center justify-center rounded-full glass-card active:scale-95 transition-all">
+                <iconify-icon icon="lucide:arrow-left" class="text-xl text-white"></iconify-icon>
+            </button>
+            <h1 class="text-lg font-bold text-white tracking-tight">Security Profile</h1>
+        </div>
+        <div class="flex items-center gap-2">
+            <button onclick="goTo('login.html')" class="w-10 h-10 flex items-center justify-center rounded-full glass-card active:scale-90 transition-transform bg-red-500/10 border border-red-500/20 text-red-400">
+                <iconify-icon icon="lucide:log-out" class="text-lg"></iconify-icon>
+            </button>
+        </div>
+    </header>
+
+    <!-- Main Workspace -->
+    <main class="flex-1 overflow-y-auto px-5 space-y-6 pt-2 pb-8">
+        
+        <!-- Profile Identity -->
+        <div class="glass-card rounded-3xl p-6 flex flex-col items-center justify-center text-center relative overflow-hidden">
+            <div class="absolute top-0 right-0 w-32 h-32 bg-teal-500/10 blur-[40px] rounded-full pointer-events-none"></div>
+            
+            <div class="relative mb-4">
+                <img src="https://api.dicebear.com/7.x/avataaars/svg?seed=AdminSarah&backgroundColor=b6e3f4" alt="Admin" class="w-24 h-24 rounded-2xl border-2 border-teal-500/50">
+                <div class="absolute -bottom-2 -right-2 w-8 h-8 rounded-full bg-teal-500 flex items-center justify-center border-4 border-[#080C10]">
+                    <iconify-icon icon="lucide:shield-check" class="text-white text-sm"></iconify-icon>
+                </div>
+            </div>
+            
+            <h2 class="text-xl font-black text-white">Sarah Jenkins</h2>
+            <p class="text-xs text-teal-400 font-bold uppercase tracking-widest mt-1">System Controller</p>
+            <p class="text-[10px] text-gray-500 mt-2">ID: ADM-01-MASTER</p>
+        </div>
+
+        <!-- Security Access -->
+        <h2 class="text-[10px] font-bold text-gray-500 uppercase tracking-widest px-1 mt-6">Access Control</h2>
+        
+        <div class="glass-card rounded-3xl p-2">
+            <div class="p-4 flex items-center justify-between cursor-pointer hover:bg-white/5 transition-all rounded-2xl">
+                <div class="flex items-center gap-4">
+                    <div class="w-10 h-10 rounded-xl bg-orange-500/10 flex items-center justify-center border border-orange-500/20">
+                        <iconify-icon icon="lucide:fingerprint" class="text-xl text-orange-400"></iconify-icon>
+                    </div>
+                    <div>
+                        <h3 class="text-sm font-bold text-white">Biometric Auth</h3>
+                        <p class="text-[11px] text-gray-400 mt-0.5">Required for elevation</p>
+                    </div>
+                </div>
+                <!-- Toggle On -->
+                <div class="w-12 h-6 rounded-full bg-teal-500 relative cursor-pointer active:scale-95 transition-all">
+                    <div class="w-5 h-5 rounded-full bg-white absolute top-0.5 right-0.5 shadow-sm"></div>
+                </div>
+            </div>
+            
+            <div class="h-[1px] bg-white/10 mx-4"></div>
+            
+            <div class="p-4 flex items-center justify-between cursor-pointer hover:bg-white/5 transition-all rounded-2xl">
+                <div class="flex items-center gap-4">
+                    <div class="w-10 h-10 rounded-xl bg-blue-500/10 flex items-center justify-center border border-blue-500/20">
+                        <iconify-icon icon="lucide:smartphone" class="text-xl text-blue-400"></iconify-icon>
+                    </div>
+                    <div>
+                        <h3 class="text-sm font-bold text-white">Authorized Devices</h3>
+                        <p class="text-[11px] text-gray-400 mt-0.5">Manage logged in sessions</p>
+                    </div>
+                </div>
+                <div class="flex items-center gap-2 text-white">
+                    <span class="text-xs font-bold text-gray-400">2 Devices</span>
+                    <iconify-icon icon="lucide:chevron-right" class="text-gray-500"></iconify-icon>
+                </div>
+            </div>
+        </div>
+
+        <button onclick="goTo('login.html')" class="w-full h-14 rounded-2xl glass-card text-red-400 text-sm font-bold uppercase tracking-widest active:scale-95 transition-all border border-red-500/20 hover:bg-red-500/10 flex items-center justify-center gap-2">
+            <iconify-icon icon="lucide:log-out"></iconify-icon> End Admin Session
+        </button>
+
+    </main>
+
+    <!-- Real-time Status Bar (Admin Footer) -->
+    <footer class="shrink-0 pb-[34px] px-5 pt-3 bg-[#080C10]/95 backdrop-blur-xl border-t border-white/5 z-50">
+        <div class="flex items-center justify-between">
+            <div class="flex items-center gap-4">
+                <div class="flex items-center gap-1.5">
+                    <div class="w-1.5 h-1.5 rounded-full bg-green-500 status-dot text-green-500"></div>
+                    <span class="text-[9px] font-black text-gray-500 uppercase tracking-tighter">API</span>
+                </div>
+                <div class="flex items-center gap-1.5">
+                    <div class="w-1.5 h-1.5 rounded-full bg-green-500 status-dot text-green-500"></div>
+                    <span class="text-[9px] font-black text-gray-500 uppercase tracking-tighter">DB</span>
+                </div>
+                <div class="flex items-center gap-1.5">
+                    <div class="w-1.5 h-1.5 rounded-full bg-green-500 status-dot text-green-500"></div>
+                    <span class="text-[9px] font-black text-gray-500 uppercase tracking-tighter">Cache</span>
+                </div>
+            </div>
+            <div class="flex items-center gap-1.5">
+                <iconify-icon icon="lucide:globe" class="text-[10px] text-teal-400"></iconify-icon>
+                <span class="text-[9px] font-black text-white uppercase tracking-tighter">Global Active</span>
+            </div>
+        </div>
+    </footer>
+
+</body>
+</html>

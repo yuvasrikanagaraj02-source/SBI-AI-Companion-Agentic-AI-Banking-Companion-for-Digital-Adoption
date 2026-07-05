@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Notifications - SBI AI Companion</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://code.iconify.design/iconify-icon/1.0.7/iconify-icon.min.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <script src="navigation.js"></script>
+    <style>
+        @import url('https://fonts.cdnfonts.com/css/satoshi');
+        body { font-family: 'Plus Jakarta Sans', 'Satoshi', sans-serif; background-color: #080C10; color: #FFFFFF; }
+        .glass-card { background: rgba(255, 255, 255, 0.03); border: 1px solid rgba(255, 255, 255, 0.08); backdrop-filter: blur(10px); }
+        .teal-btn { background: linear-gradient(135deg, #14B8A6 0%, #0D9488 100%); }
+    </style>
+    <script src="theme.js"></script>
+</head>
+<body class="w-full h-screen flex flex-col bg-[#080C10]">
+    
+    <!-- Header -->
+    <header class="shrink-0 pt-14 px-6 pb-4 flex items-center justify-between z-10 relative">
+        <div class="flex items-center gap-4">
+            <button onclick="window.history.back()" class="w-10 h-10 flex items-center justify-center rounded-full glass-card active:scale-95 transition-all">
+                <iconify-icon icon="lucide:arrow-left" class="text-xl text-white"></iconify-icon>
+            </button>
+            <h1 class="text-xl font-bold text-white tracking-tight" id="page-title">Admin Notifications</h1>
+        </div>
+        <button onclick="showToast('All caught up!')" class="text-[10px] font-bold text-teal-400 uppercase tracking-widest active:scale-95 transition-all">
+            Mark all read
+        </button>
+    </header>
+
+    <main class="flex-1 overflow-y-auto px-6 space-y-4 pt-2 pb-32 relative">
+        
+        <!-- Filters -->
+        <div class="flex gap-2 mb-6 overflow-x-auto pb-2 scrollbar-hide">
+            <button class="px-4 py-2 rounded-xl bg-teal-500 text-white text-xs font-bold shrink-0">All (4)</button>
+            <button class="px-4 py-2 rounded-xl glass-card text-gray-400 text-xs font-bold shrink-0 hover:bg-white/5 transition-all">Security (2)</button>
+            <button class="px-4 py-2 rounded-xl glass-card text-gray-400 text-xs font-bold shrink-0 hover:bg-white/5 transition-all">System (1)</button>
+            <button class="px-4 py-2 rounded-xl glass-card text-gray-400 text-xs font-bold shrink-0 hover:bg-white/5 transition-all">Compliance (1)</button>
+        </div>
+
+        <!-- Notification List -->
+        
+        <!-- Unread Security Alert -->
+        <div class="glass-card rounded-3xl p-4 flex gap-4 relative overflow-hidden border-red-500/30 cursor-pointer active:scale-[0.98] transition-all" onclick="goTo('admin-users.html')">
+            <div class="absolute top-0 right-0 w-20 h-20 bg-red-500/10 blur-[40px] rounded-full"></div>
+            <div class="w-2 h-2 rounded-full bg-red-500 absolute top-4 right-4 animate-pulse"></div>
+            
+            <div class="w-12 h-12 rounded-full bg-red-500/10 flex items-center justify-center border border-red-500/20 shrink-0 relative z-10">
+                <iconify-icon icon="lucide:shield-alert" class="text-xl text-red-400"></iconify-icon>
+            </div>
+            <div class="flex-1 relative z-10">
+                <h3 class="text-sm font-bold text-white">Multiple Failed Logins</h3>
+                <p class="text-[11px] text-gray-300 leading-relaxed mt-1">High volume of failed authentication attempts detected from IP range 192.168.1.x</p>
+                <p class="text-[9px] font-bold text-gray-500 uppercase tracking-widest mt-2">5 mins ago</p>
+            </div>
+        </div>
+
+        <!-- Unread System Alert -->
+        <div class="glass-card rounded-3xl p-4 flex gap-4 relative overflow-hidden border-orange-500/20 cursor-pointer active:scale-[0.98] transition-all" onclick="goTo('system-logs-admin.html')">
+            <div class="absolute top-0 right-0 w-20 h-20 bg-orange-500/10 blur-[40px] rounded-full"></div>
+            <div class="w-2 h-2 rounded-full bg-orange-500 absolute top-4 right-4 animate-pulse"></div>
+            
+            <div class="w-12 h-12 rounded-full bg-orange-500/10 flex items-center justify-center border border-orange-500/20 shrink-0 relative z-10">
+                <iconify-icon icon="lucide:server-crash" class="text-xl text-orange-400"></iconify-icon>
+            </div>
+            <div class="flex-1 relative z-10">
+                <h3 class="text-sm font-bold text-white">High Server Load</h3>
+                <p class="text-[11px] text-gray-300 leading-relaxed mt-1">Database Cluster A is currently operating at 92% capacity.</p>
+                <p class="text-[9px] font-bold text-gray-500 uppercase tracking-widest mt-2">15 mins ago</p>
+            </div>
+        </div>
+
+        <!-- Unread Compliance -->
+        <div class="glass-card rounded-3xl p-4 flex gap-4 relative overflow-hidden border-teal-500/20 cursor-pointer active:scale-[0.98] transition-all" onclick="goTo('admin-audit.html')">
+            <div class="absolute top-0 right-0 w-20 h-20 bg-teal-500/10 blur-[40px] rounded-full"></div>
+            <div class="w-2 h-2 rounded-full bg-teal-500 absolute top-4 right-4"></div>
+            
+            <div class="w-12 h-12 rounded-full bg-teal-500/10 flex items-center justify-center border border-teal-500/20 shrink-0 relative z-10">
+                <iconify-icon icon="lucide:file-check" class="text-xl text-teal-400"></iconify-icon>
+            </div>
+            <div class="flex-1 relative z-10">
+                <h3 class="text-sm font-bold text-white">Daily Audit Report Ready</h3>
+                <p class="text-[11px] text-gray-300 leading-relaxed mt-1">The system-wide compliance audit report for yesterday has been generated.</p>
+                <p class="text-[9px] font-bold text-gray-500 uppercase tracking-widest mt-2">2 hours ago</p>
+            </div>
+        </div>
+
+        <!-- Read Notice -->
+        <div class="glass-card rounded-3xl p-4 flex gap-4 opacity-70 cursor-pointer active:scale-[0.98] transition-all" onclick="goTo('admin-settings.html')">
+            <div class="w-12 h-12 rounded-full bg-white/5 flex items-center justify-center border border-white/10 shrink-0">
+                <iconify-icon icon="lucide:info" class="text-xl text-blue-400"></iconify-icon>
+            </div>
+            <div class="flex-1">
+                <h3 class="text-sm font-bold text-white">Scheduled Maintenance</h3>
+                <p class="text-[11px] text-gray-400 leading-relaxed mt-1">UPI services will be temporarily suspended from 2 AM to 4 AM for core banking updates.</p>
+                <p class="text-[9px] font-bold text-gray-500 uppercase tracking-widest mt-2">May 10</p>
+            </div>
+        </div>
+
+    </main>
+</body>
+</html>

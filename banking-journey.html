@@ -1,0 +1,586 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SBI AI Companion - Banking Journey</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://code.iconify.design/iconify-icon/1.0.7/iconify-icon.min.js"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        @import url('https://fonts.cdnfonts.com/css/satoshi');
+        
+        body {
+            font-family: 'Plus Jakarta Sans', 'Satoshi', sans-serif;
+            background-color: #080C10;
+            color: #FFFFFF;
+            margin: 0;
+            padding: 0;
+        }
+
+        .glass-card {
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            backdrop-filter: blur(10px);
+        }
+
+        .teal-gradient-text {
+            background: linear-gradient(135deg, #2DD4BF 0%, #0D9488 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .teal-btn {
+            background: linear-gradient(135deg, #14B8A6 0%, #0D9488 100%);
+        }
+
+        .streak-active {
+            color: #F59E0B;
+            filter: drop-shadow(0 0 8px rgba(245, 158, 11, 0.4));
+        }
+
+        .progress-bar-glow {
+            box-shadow: 0 0 12px rgba(20, 184, 166, 0.4);
+        }
+
+        .level-node {
+            position: relative;
+            transition: all 0.3s ease;
+        }
+
+        .level-node::after {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 120%;
+            height: 120%;
+            border: 2px dashed rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+            pointer-events: none;
+        }
+
+        ::-webkit-scrollbar {
+            display: none;
+        }
+
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+    </style>
+    <script src="theme.js"></script>
+</head>
+<body>
+    <div class="w-full h-screen flex flex-col bg-[#080C10]">
+        
+        <!-- Header: Back & Stats -->
+        <header class="shrink-0 pt-14 px-6 pb-4 flex items-center justify-between bg-[#080C10]/80 backdrop-blur-md sticky top-0 z-50">
+            <div class="flex items-center gap-4">
+                <a href="customer-dashboard.html" id="header-back-link" class="w-10 h-10 flex items-center justify-center rounded-full glass-card">
+                    <iconify-icon icon="lucide:chevron-left" class="text-xl"></iconify-icon>
+                </a>
+                <div>
+                    <h1 class="text-base font-bold text-white leading-none">Your Journey</h1>
+                    <span class="text-[11px] font-bold text-teal-400 uppercase tracking-widest">Digital Explorer</span>
+                </div>
+            </div>
+            <div class="flex items-center gap-3">
+                <div class="flex items-center gap-1.5 glass-card px-3 py-1.5 rounded-full">
+                    <iconify-icon icon="lucide:flame" class="streak-active text-lg"></iconify-icon>
+                    <span class="text-sm font-bold">7</span>
+                </div>
+                <div class="flex items-center gap-1.5 glass-card px-3 py-1.5 rounded-full">
+                    <iconify-icon icon="lucide:coins" class="text-yellow-400 text-lg"></iconify-icon>
+                    <span class="text-sm font-bold">420</span>
+                </div>
+            </div>
+        </header>
+
+        <!-- Main Content -->
+        <main class="flex-1 overflow-y-auto px-6 space-y-8 pb-32 pt-2">
+            
+            <!-- Current Level Status Card -->
+            <section>
+                <div id="status-card" class="glass-card rounded-[32px] p-6 relative overflow-hidden cursor-pointer">
+                    <div class="absolute -top-10 -right-10 w-40 h-40 bg-teal-500/10 blur-[50px] rounded-full"></div>
+                    <div class="flex items-center justify-between mb-6">
+                        <div class="flex flex-col">
+                            <span class="text-[10px] font-extrabold text-teal-400 uppercase tracking-widest mb-1">Current Status</span>
+                            <h2 class="text-2xl font-black text-white">Level 4</h2>
+                        </div>
+                        <div class="flex flex-col items-end">
+                            <span class="text-[10px] font-extrabold text-gray-500 uppercase tracking-widest mb-1">Total Experience</span>
+                            <div class="flex items-center gap-1">
+                                <iconify-icon icon="lucide:sparkles" class="text-teal-400"></iconify-icon>
+                                <span class="text-xl font-black text-white">1,250 <span class="text-xs font-bold text-gray-500">XP</span></span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="space-y-2">
+                        <div class="flex justify-between items-end text-[11px] font-bold">
+                            <span class="text-gray-400">Next: Advanced Saver</span>
+                            <span class="text-white">750 / 2,000 XP</span>
+                        </div>
+                        <div class="w-full h-3 bg-white/5 rounded-full overflow-hidden border border-white/5">
+                            <div class="h-full w-[38%] teal-btn rounded-full progress-bar-glow"></div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Daily Goals -->
+            <section class="space-y-4">
+                <div class="flex items-center justify-between">
+                    <h3 class="text-xs font-black text-white uppercase tracking-widest">Daily Goals</h3>
+                    <span class="text-[11px] font-bold text-gray-500">Reset in 4h 20m</span>
+                </div>
+                <div class="space-y-3">
+                    <div id="goal-upi" class="glass-card rounded-2xl p-4 flex items-center justify-between border-l-4 border-l-teal-500 cursor-pointer">
+                        <div class="flex items-center gap-4">
+                            <div class="w-10 h-10 rounded-xl bg-teal-500/10 flex items-center justify-center">
+                                <iconify-icon icon="lucide:qr-code" class="text-xl text-teal-400"></iconify-icon>
+                            </div>
+                            <div>
+                                <p class="text-[13px] font-bold text-white">Make 1 UPI payment</p>
+                                <p class="text-[11px] text-gray-500">Reward: 50 XP</p>
+                            </div>
+                        </div>
+                        <iconify-icon icon="lucide:check-circle-2" class="text-2xl text-teal-500"></iconify-icon>
+                    </div>
+
+                    <div id="goal-invest" class="glass-card rounded-2xl p-4 flex items-center justify-between cursor-pointer">
+                        <div class="flex items-center gap-4">
+                            <div class="w-10 h-10 rounded-xl bg-white/5 flex items-center justify-center">
+                                <iconify-icon icon="lucide:landmark" class="text-xl text-indigo-400"></iconify-icon>
+                            </div>
+                            <div class="flex-1">
+                                <p class="text-[13px] font-bold text-white">Read 1 Investment Tip</p>
+                                <div class="w-24 h-1.5 bg-white/5 rounded-full mt-2 overflow-hidden">
+                                    <div class="h-full w-0 bg-indigo-500 rounded-full"></div>
+                                </div>
+                            </div>
+                        </div>
+                        <span class="text-[11px] font-black text-gray-600">0/1</span>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Level Path (Duolingo Style) -->
+            <section class="space-y-6 pt-4">
+                <h3 class="text-xs font-black text-white uppercase tracking-widest text-center">Path to Digital Mastery</h3>
+                <div class="flex flex-col items-center gap-8 relative">
+                    <!-- Path Connector Lines (Visual only) -->
+                    <div class="absolute top-0 bottom-0 w-1 bg-white/5 left-1/2 -translate-x-1/2 -z-10"></div>
+                    
+                    <!-- Completed Level -->
+                    <div id="level-completed" class="level-node w-16 h-16 rounded-full bg-teal-500 flex items-center justify-center shadow-lg shadow-teal-500/20 border-4 border-[#080C10] cursor-pointer">
+                        <iconify-icon icon="lucide:check" class="text-2xl text-white"></iconify-icon>
+                    </div>
+
+                    <!-- Current Level Node -->
+                    <div id="level-current" class="level-node w-20 h-20 rounded-full teal-btn flex items-center justify-center shadow-2xl shadow-teal-500/40 border-8 border-[#080C10] -ml-12 cursor-pointer">
+                        <span class="text-xl font-black text-white">4</span>
+                    </div>
+
+                    <!-- Next Level Node -->
+                    <div id="level-next" class="level-node w-16 h-16 rounded-full glass-card flex items-center justify-center border-2 border-white/20 ml-12 cursor-pointer">
+                        <iconify-icon icon="lucide:lock" class="text-xl text-gray-600"></iconify-icon>
+                    </div>
+
+                    <!-- Future Level Node -->
+                    <div id="level-future" class="level-node w-16 h-16 rounded-full glass-card flex items-center justify-center border-2 border-white/20 cursor-pointer">
+                        <iconify-icon icon="lucide:lock" class="text-xl text-gray-600"></iconify-icon>
+                    </div>
+                </div>
+            </section>
+            <!-- Badges & Achievements -->
+            <section class="space-y-4">
+                <div class="flex items-center justify-between">
+                    <h3 class="text-xs font-black text-white uppercase tracking-widest">Achievements</h3>
+                    <a href="rewards.html" id="achievements-link" class="text-[11px] font-bold text-teal-400">View Store</a>
+                </div>
+                <div class="grid grid-cols-4 gap-4">
+                    <div id="badge-safe" class="flex flex-col items-center gap-2 cursor-pointer">
+                        <div class="w-14 h-14 rounded-full bg-gradient-to-tr from-yellow-400/20 to-orange-500/20 flex items-center justify-center border border-yellow-500/30">
+                            <iconify-icon icon="lucide:shield-check" class="text-2xl text-yellow-400"></iconify-icon>
+                        </div>
+                        <span class="text-[9px] font-bold text-gray-400 text-center uppercase tracking-tighter">Safe Player</span>
+                    </div>
+                    <div id="badge-fast" class="flex flex-col items-center gap-2 cursor-pointer">
+                        <div class="w-14 h-14 rounded-full bg-gradient-to-tr from-blue-400/20 to-indigo-500/20 flex items-center justify-center border border-blue-500/30">
+                            <iconify-icon icon="lucide:zap" class="text-2xl text-blue-400"></iconify-icon>
+                        </div>
+                        <span class="text-[9px] font-bold text-gray-400 text-center uppercase tracking-tighter">Fast Payer</span>
+                    </div>
+                    <div id="badge-gold" class="flex flex-col items-center gap-2 opacity-30 grayscale cursor-pointer">
+                        <div class="w-14 h-14 rounded-full glass-card flex items-center justify-center">
+                            <iconify-icon icon="lucide:gem" class="text-2xl text-gray-400"></iconify-icon>
+                        </div>
+                        <span class="text-[9px] font-bold text-gray-400 text-center uppercase tracking-tighter">Gold Saver</span>
+                    </div>
+                    <div id="badge-grandmaster" class="flex flex-col items-center gap-2 opacity-30 grayscale cursor-pointer">
+                        <div class="w-14 h-14 rounded-full glass-card flex items-center justify-center">
+                            <iconify-icon icon="lucide:trophy" class="text-2xl text-gray-400"></iconify-icon>
+                        </div>
+                        <span class="text-[9px] font-bold text-gray-400 text-center uppercase tracking-tighter">Grandmaster</span>
+                    </div>
+                </div>
+            </section>
+            <!-- Current Missions -->
+            <section class="space-y-4">
+                <h3 class="text-xs font-black text-white uppercase tracking-widest">Active Missions</h3>
+                <div class="space-y-4">
+                    <div class="glass-card rounded-2xl p-5 border border-white/5 relative overflow-hidden">
+                        <div class="flex items-start justify-between relative z-10">
+                            <div>
+                                <h4 class="text-sm font-black text-white mb-1">SIP Architect</h4>
+                                <p class="text-[11px] text-gray-500 max-w-[200px]">Start your first recurring SIP to build wealth habits.</p>
+                                <div class="mt-4 flex items-center gap-3">
+                                    <div class="px-2 py-1 bg-teal-500/10 rounded-md">
+                                        <span class="text-[10px] font-bold text-teal-400">+250 XP</span>
+                                    </div>
+                                    <div class="px-2 py-1 bg-yellow-500/10 rounded-md">
+                                        <span class="text-[10px] font-bold text-yellow-500">+100 Coins</span>
+                                    </div>
+                                </div>
+                            </div>
+                            <button id="mission-sip-btn" class="w-12 h-12 rounded-xl teal-btn flex items-center justify-center shadow-lg shadow-teal-500/20 active:scale-90 transition-transform">
+                                <iconify-icon icon="lucide:play" class="text-white text-lg"></iconify-icon>
+                            </button>
+                        </div>
+                    </div>                    <div id="mission-loan-card" class="glass-card rounded-2xl p-5 border border-white/5 opacity-60 cursor-pointer">
+                        <div class="flex items-start justify-between">
+                            <div>
+                                <div class="flex items-center gap-2 mb-1">
+                                    <iconify-icon icon="lucide:lock" class="text-[10px] text-gray-500"></iconify-icon>
+                                    <h4 class="text-sm font-black text-gray-400">Loan Counselor</h4>
+                                </div>
+                                <p class="text-[11px] text-gray-600">Complete Level 5 to unlock this mission.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <!-- Fixed Bottom Navigation (Shared Component) -->
+        <nav class="fixed bottom-0 left-0 right-0 h-[84px] bg-[#080C10] border-t border-white/5 px-6 flex items-center justify-between pb-[34px] z-50">
+            <a href="customer-dashboard.html" id="nav-home-link" class="flex flex-col items-center gap-1 text-gray-500 hover:text-white transition-colors">
+                <iconify-icon icon="lucide:layout-dashboard" class="text-xl"></iconify-icon>
+                <span class="text-[10px] font-bold">Home</span>
+            </a>
+            <a href="investments.html" id="nav-invest-link" class="flex flex-col items-center gap-1 text-gray-500 hover:text-white transition-colors">
+                <iconify-icon icon="lucide:line-chart" class="text-xl"></iconify-icon>
+                <span class="text-[10px] font-bold">Invest</span>
+            </a>
+            <div class="relative -top-6">
+                <button id="ai-companion-fab" class="w-16 h-16 rounded-full bg-gradient-to-br from-[#14B8A6] to-[#0D9488] shadow-2xl shadow-teal-500/40 flex items-center justify-center border-[6px] border-[#080C10] transition-transform active:scale-95">
+                    <iconify-icon icon="lucide:sparkles" class="text-2xl text-white"></iconify-icon>
+                </button>
+            </div>
+            <a href="banking-journey.html" id="nav-journey-link" class="flex flex-col items-center gap-1 text-teal-400">
+                <iconify-icon icon="lucide:map" class="text-xl"></iconify-icon>
+                <span class="text-[10px] font-bold">Journey</span>
+            </a>
+            <a href="rewards.html" id="nav-rewards-link" class="flex flex-col items-center gap-1 text-gray-500 hover:text-white transition-colors">
+                <iconify-icon icon="lucide:trophy" class="text-xl"></iconify-icon>
+                <span class="text-[10px] font-bold">Rewards</span>
+            </a>
+        </nav>
+
+    </div>
+
+    <!-- Dynamic Dialog Info Overlay -->
+    <div id="info-modal-overlay" class="fixed inset-0 bg-black/60 z-[60] backdrop-blur-sm opacity-0 pointer-events-none transition-opacity duration-300"></div>
+
+    <!-- Dynamic Dialog Info Panel -->
+    <div id="info-modal-panel" class="fixed inset-x-0 bottom-0 bg-[#0c141c] border-t border-white/10 rounded-t-[2.5rem] p-6 pb-12 z-[70] transform translate-y-full transition-transform duration-300 ease-out max-h-[80vh] overflow-y-auto">
+        <div class="w-12 h-1.5 bg-white/20 rounded-full mx-auto mb-6"></div>
+        <div id="info-modal-content" class="space-y-4">
+            <!-- Dynamic Content Loaded via JS -->
+        </div>
+        <button id="info-modal-close" class="w-full h-12 rounded-2xl bg-white/5 text-sm font-bold text-white hover:bg-white/10 active:scale-[0.98] transition-all mt-6">
+            Close
+        </button>
+    </div>
+
+    <script>
+        // Modal helpers
+        const infoModalOverlay = document.getElementById('info-modal-overlay');
+        const infoModalPanel = document.getElementById('info-modal-panel');
+        const infoModalContent = document.getElementById('info-modal-content');
+        const infoModalClose = document.getElementById('info-modal-close');
+
+        function openInfoModal(htmlContent) {
+            infoModalContent.innerHTML = htmlContent;
+            infoModalOverlay.classList.remove('opacity-0', 'pointer-events-none');
+            infoModalOverlay.classList.add('opacity-100', 'pointer-events-auto');
+            infoModalPanel.classList.remove('translate-y-full');
+        }
+
+        function closeInfoModal() {
+            infoModalOverlay.classList.add('opacity-0', 'pointer-events-none');
+            infoModalOverlay.classList.remove('opacity-100', 'pointer-events-auto');
+            infoModalPanel.classList.add('translate-y-full');
+        }
+
+        infoModalOverlay.addEventListener('click', closeInfoModal);
+        infoModalClose.addEventListener('click', closeInfoModal);
+
+        // AI Companion FAB -> AI Companion Chat
+        document.getElementById('ai-companion-fab').addEventListener('click', () => {
+            window.location.href = 'ai-copilot.html';
+        });
+
+        // SIP Architect Mission -> Start SIP Setup
+        document.getElementById('mission-sip-btn').addEventListener('click', (e) => {
+            e.stopPropagation();
+            window.location.href = 'investment-setup.html';
+        });
+
+        // Daily Goals Interactive Click Actions
+        document.getElementById('goal-upi').addEventListener('click', () => {
+            window.location.href = 'payments.html';
+        });
+        document.getElementById('goal-invest').addEventListener('click', () => {
+            window.location.href = 'investments.html';
+        });
+
+        // Current Status Card -> Progress Analytics
+        document.getElementById('status-card').addEventListener('click', () => {
+            openInfoModal(`
+                <div class="flex items-center gap-3 mb-4">
+                    <div class="w-12 h-12 rounded-2xl bg-teal-500/10 flex items-center justify-center">
+                        <iconify-icon icon="lucide:bar-chart-3" class="text-2xl text-teal-400"></iconify-icon>
+                    </div>
+                    <div>
+                        <h4 class="text-base font-extrabold text-white">Overall Progress Analytics</h4>
+                        <p class="text-xs text-gray-500">Your SBI AI Companion statistics</p>
+                    </div>
+                </div>
+                <div class="space-y-4 pt-2">
+                    <div class="grid grid-cols-2 gap-4">
+                        <div class="glass-card rounded-2xl p-4">
+                            <p class="text-[10px] text-gray-500 font-bold uppercase tracking-wider">Streak Stats</p>
+                            <p class="text-lg font-black text-yellow-400 mt-1 flex items-center gap-1.5">
+                                <iconify-icon icon="lucide:flame"></iconify-icon> 7 Days Active
+                            </p>
+                        </div>
+                        <div class="glass-card rounded-2xl p-4">
+                            <p class="text-[10px] text-gray-500 font-bold uppercase tracking-wider">Missions Done</p>
+                            <p class="text-lg font-black text-teal-400 mt-1">4 Completed</p>
+                        </div>
+                    </div>
+                    <div class="glass-card rounded-2xl p-4 space-y-3">
+                        <p class="text-xs font-black text-white uppercase tracking-wider">Recent XP History</p>
+                        <div class="space-y-2 divide-y divide-white/5 text-xs text-gray-400">
+                            <div class="flex justify-between py-1.5">
+                                <span>UPI Setup Complete</span>
+                                <span class="text-teal-400 font-bold">+250 XP</span>
+                            </div>
+                            <div class="flex justify-between py-1.5">
+                                <span>KYC Verification Done</span>
+                                <span class="text-teal-400 font-bold">+300 XP</span>
+                            </div>
+                            <div class="flex justify-between py-1.5">
+                                <span>Daily Login Bonus</span>
+                                <span class="text-teal-400 font-bold">+100 XP</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="glass-card rounded-2xl p-4 flex items-center justify-between">
+                        <div>
+                            <p class="text-xs font-extrabold text-white">Next Level Reward</p>
+                            <p class="text-[11px] text-gray-500 mt-0.5">Unlock Gold Saver badge & 150 Coins</p>
+                        </div>
+                        <iconify-icon icon="lucide:gift" class="text-2xl text-orange-400"></iconify-icon>
+                    </div>
+                </div>
+            `);
+        });
+
+        // Level Nodes Popup Details
+        document.getElementById('level-completed').addEventListener('click', () => {
+            openInfoModal(`
+                <div class="text-center space-y-3">
+                    <div class="w-16 h-16 rounded-full bg-teal-500/20 flex items-center justify-center mx-auto border-2 border-teal-500">
+                        <iconify-icon icon="lucide:check-circle" class="text-3xl text-teal-400"></iconify-icon>
+                    </div>
+                    <h4 class="text-lg font-extrabold text-white">Previous Levels Completed!</h4>
+                    <p class="text-sm text-gray-400 leading-relaxed px-4">
+                        You successfully mastered Level 1 (Basics of Savings), Level 2 (UPI Intro), and Level 3 (Budgeting Basics) nodes. 
+                        Total XP earned: <span class="text-teal-400 font-bold">750 XP</span>.
+                    </p>
+                </div>
+            `);
+        });
+
+        document.getElementById('level-current').addEventListener('click', () => {
+            openInfoModal(`
+                <div class="text-center space-y-3">
+                    <div class="w-16 h-16 rounded-full bg-teal-500 flex items-center justify-center mx-auto shadow-lg shadow-teal-500/30">
+                        <span class="text-2xl font-black text-white">4</span>
+                    </div>
+                    <h4 class="text-lg font-extrabold text-white">Current Status: Level 4</h4>
+                    <p class="text-sm text-gray-400 leading-relaxed px-4">
+                        You are currently a <span class="text-teal-400 font-bold">Digital Explorer</span> at 1,250 / 2,000 XP. 
+                        Complete your active mission "SIP Architect" to fast-track your progress to Level 5.
+                    </p>
+                </div>
+            `);
+        });
+
+        document.getElementById('level-next').addEventListener('click', () => {
+            openInfoModal(`
+                <div class="text-center space-y-3">
+                    <div class="w-16 h-16 rounded-full bg-white/5 flex items-center justify-center mx-auto border border-white/10">
+                        <iconify-icon icon="lucide:lock" class="text-2xl text-gray-500"></iconify-icon>
+                    </div>
+                    <h4 class="text-lg font-extrabold text-white">Level 5: Advanced Saver</h4>
+                    <p class="text-sm text-gray-400 leading-relaxed px-4">
+                        Status: <span class="text-orange-400 font-bold">Locked</span>.<br>
+                        Unlock Requirements: Reach 2,000 XP (Currently at 1,250 XP). Complete the SIP Architect mission.
+                    </p>
+                </div>
+            `);
+        });
+
+        document.getElementById('level-future').addEventListener('click', () => {
+            openInfoModal(`
+                <div class="text-center space-y-3">
+                    <div class="w-16 h-16 rounded-full bg-white/5 flex items-center justify-center mx-auto border border-white/10">
+                        <iconify-icon icon="lucide:lock" class="text-2xl text-gray-500"></iconify-icon>
+                    </div>
+                    <h4 class="text-lg font-extrabold text-white">Level 6: Wealth Architect</h4>
+                    <p class="text-sm text-gray-400 leading-relaxed px-4">
+                        Status: <span class="text-orange-400 font-bold">Locked</span>.<br>
+                        Unlock Requirements: Complete Level 5 status and finish the Advanced Investments Simulator module.
+                    </p>
+                </div>
+            `);
+        });
+
+        // Badges Interactive Popups
+        document.getElementById('badge-safe').addEventListener('click', () => {
+            openInfoModal(`
+                <div class="text-center space-y-3">
+                    <div class="w-16 h-16 rounded-full bg-gradient-to-tr from-yellow-400/20 to-orange-500/20 flex items-center justify-center border border-yellow-500/30 mx-auto">
+                        <iconify-icon icon="lucide:shield-check" class="text-3xl text-yellow-400"></iconify-icon>
+                    </div>
+                    <h4 class="text-lg font-extrabold text-white">Safe Player Badge</h4>
+                    <p class="text-xs text-green-400 font-bold bg-green-500/10 px-3 py-1 rounded-full inline-block">Earned on 2026-06-25</p>
+                    <p class="text-sm text-gray-400 leading-relaxed pt-2 px-4">
+                        Awarded for executing safe digital payments and maintaining dynamic transaction security for 30 consecutive days.
+                    </p>
+                    <div class="bg-white/5 rounded-xl p-3 text-xs text-left max-w-xs mx-auto space-y-1 mt-4">
+                        <p class="text-gray-500">Unlock Criteria: Zero security flags for 30 days</p>
+                        <p class="text-gray-500">Rewards: +100 XP, 50 Coins</p>
+                    </div>
+                </div>
+            `);
+        });
+
+        document.getElementById('badge-fast').addEventListener('click', () => {
+            openInfoModal(`
+                <div class="text-center space-y-3">
+                    <div class="w-16 h-16 rounded-full bg-gradient-to-tr from-blue-400/20 to-indigo-500/20 flex items-center justify-center border border-blue-500/30 mx-auto">
+                        <iconify-icon icon="lucide:zap" class="text-3xl text-blue-400"></iconify-icon>
+                    </div>
+                    <h4 class="text-lg font-extrabold text-white">Fast Payer Badge</h4>
+                    <p class="text-xs text-green-400 font-bold bg-green-500/10 px-3 py-1 rounded-full inline-block">Earned on 2026-06-28</p>
+                    <p class="text-sm text-gray-400 leading-relaxed pt-2 px-4">
+                        Awarded for making quick QR-code and contact payments within 5 seconds of scanning.
+                    </p>
+                    <div class="bg-white/5 rounded-xl p-3 text-xs text-left max-w-xs mx-auto space-y-1 mt-4">
+                        <p class="text-gray-500">Unlock Criteria: Instant transaction authorization</p>
+                        <p class="text-gray-500">Rewards: +50 XP, 20 Coins</p>
+                    </div>
+                </div>
+            `);
+        });
+
+        document.getElementById('badge-gold').addEventListener('click', () => {
+            openInfoModal(`
+                <div class="text-center space-y-3">
+                    <div class="w-16 h-16 rounded-full bg-white/5 flex items-center justify-center border border-white/10 mx-auto opacity-40">
+                        <iconify-icon icon="lucide:gem" class="text-3xl text-gray-400"></iconify-icon>
+                    </div>
+                    <h4 class="text-lg font-extrabold text-white">Gold Saver Badge</h4>
+                    <p class="text-xs text-orange-400 font-bold bg-orange-500/10 px-3 py-1 rounded-full inline-block">Locked (Progress: 80%)</p>
+                    <p class="text-sm text-gray-400 leading-relaxed pt-2 px-4">
+                        Save more than ₹50,000 in a single calendar month to secure this prestigious achievement.
+                    </p>
+                    <div class="bg-white/5 rounded-xl p-3 text-xs text-left max-w-xs mx-auto space-y-1 mt-4">
+                        <p class="text-gray-500">Unlock Criteria: Save ₹50,000 milestone</p>
+                        <p class="text-gray-500">Rewards: +300 XP, 150 Coins</p>
+                    </div>
+                </div>
+            `);
+        });
+
+        document.getElementById('badge-grandmaster').addEventListener('click', () => {
+            openInfoModal(`
+                <div class="text-center space-y-3">
+                    <div class="w-16 h-16 rounded-full bg-white/5 flex items-center justify-center border border-white/10 mx-auto opacity-40">
+                        <iconify-icon icon="lucide:trophy" class="text-3xl text-gray-400"></iconify-icon>
+                    </div>
+                    <h4 class="text-lg font-extrabold text-white">Grandmaster Badge</h4>
+                    <p class="text-xs text-orange-400 font-bold bg-orange-500/10 px-3 py-1 rounded-full inline-block">Locked</p>
+                    <p class="text-sm text-gray-400 leading-relaxed pt-2 px-4">
+                        Earn all Level 5 financial mastery tasks and clear the final companion assessment exam.
+                    </p>
+                    <div class="bg-white/5 rounded-xl p-3 text-xs text-left max-w-xs mx-auto space-y-1 mt-4">
+                        <p class="text-gray-500">Unlock Criteria: Level 5 completion & final exam pass</p>
+                        <p class="text-gray-500">Rewards: +1,000 XP, 500 Coins</p>
+                    </div>
+                </div>
+            `);
+        });
+
+        // Locked achievements and locked missions Preview
+        document.getElementById('mission-loan-card').addEventListener('click', () => {
+            openInfoModal(`
+                <div class="flex items-center gap-3 mb-4">
+                    <div class="w-12 h-12 rounded-2xl bg-white/5 flex items-center justify-center border border-white/10">
+                        <iconify-icon icon="lucide:lock" class="text-2xl text-gray-500"></iconify-icon>
+                    </div>
+                    <div>
+                        <h4 class="text-base font-extrabold text-white">Loan Counselor</h4>
+                        <p class="text-xs text-orange-400 font-bold">Locked Mission Preview</p>
+                    </div>
+                </div>
+                <div class="space-y-4 pt-2">
+                    <p class="text-sm text-gray-400 leading-relaxed">
+                        Master the science of loans, debt optimization, and interest rates. This mission will walk you through calculating EMIs, choosing optimal loan terms, and improving your credit score.
+                    </p>
+                    <div class="bg-white/5 rounded-2xl p-4 space-y-2 text-xs">
+                        <p class="text-white font-extrabold">How to Unlock:</p>
+                        <p class="text-gray-400">Requires your profile to reach Level 5 (Advanced Saver).</p>
+                    </div>
+                    <div class="flex items-center gap-3 justify-start pt-2">
+                        <div class="px-2 py-1 bg-teal-500/10 rounded-md">
+                            <span class="text-[10px] font-bold text-teal-400">+350 XP Reward</span>
+                        </div>
+                        <div class="px-2 py-1 bg-yellow-500/10 rounded-md">
+                            <span class="text-[10px] font-bold text-yellow-500">+200 Coins Reward</span>
+                        </div>
+                    </div>
+                </div>
+            `);
+        });
+
+        const goalCards = document.querySelectorAll('.glass-card:not([id])');
+        goalCards.forEach(card => {
+            card.addEventListener('click', () => {
+                card.classList.add('scale-[0.98]');
+                setTimeout(() => card.classList.remove('scale-[0.98]'), 150);
+            });
+        });
+    </script>
+</body>
+</html>

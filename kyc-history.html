@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SBI AI Companion - Placeholder</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://code.iconify.design/iconify-icon/1.0.7/iconify-icon.min.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <script src="navigation.js"></script>
+    <style>
+        @import url('https://fonts.cdnfonts.com/css/satoshi');
+        body { font-family: 'Plus Jakarta Sans', 'Satoshi', sans-serif; background-color: #080C10; color: #FFFFFF; }
+        .glass-card { background: rgba(255, 255, 255, 0.03); border: 1px solid rgba(255, 255, 255, 0.08); backdrop-filter: blur(10px); }
+        .teal-btn { background: linear-gradient(135deg, #14B8A6 0%, #0D9488 100%); }
+    </style>
+    <script src="theme.js"></script>
+</head>
+<body class="w-full h-screen flex flex-col bg-[#080C10]">
+    
+    <!-- Header -->
+    <header class="shrink-0 pt-14 px-6 pb-4 flex items-center justify-between">
+        <div class="flex items-center gap-4">
+            <button onclick="safeBack('kyc-center.html')" class="w-10 h-10 flex items-center justify-center rounded-full glass-card active:scale-95 transition-all">
+                <iconify-icon icon="lucide:arrow-left" class="text-xl text-white"></iconify-icon>
+            </button>
+            <h1 class="text-xl font-bold text-white tracking-tight">KYC Center</h1>
+        </div>
+        <button onclick="goTo('ai-companion.html?context=kyc')" id="help-btn" class="w-10 h-10 flex items-center justify-center rounded-full glass-card active:scale-95 transition-all">
+            <iconify-icon icon="lucide:help-circle" class="text-xl text-white"></iconify-icon>
+        </button>
+    </header>
+
+    <!-- Navigation Tabs -->
+    <nav class="shrink-0 px-6 border-b border-white/5 overflow-x-auto flex whitespace-nowrap" style="scrollbar-width: none; -ms-overflow-style: none;">
+        <a href="kyc-center.html" class="px-4 py-3 text-sm font-medium text-gray-500 block no-underline transition-colors hover:text-white">Current Status</a>
+        <a href="document-upload.html" class="px-4 py-3 text-sm font-medium text-gray-500 block no-underline transition-colors hover:text-white">Document Upload</a>
+        <a href="verification.html" class="px-4 py-3 text-sm font-medium text-gray-500 block no-underline transition-colors hover:text-white">Verification</a>
+        <a href="kyc-history.html" class="px-4 py-3 text-sm font-bold text-teal-400 border-b-2 border-teal-400 block no-underline">History</a>
+    </nav>
+
+    <main class="flex-1 overflow-y-auto px-6 space-y-6 pt-6 pb-32">
+        
+        <!-- Timeline Container -->
+        <section class="glass-card rounded-3xl p-6 relative">
+            <h2 class="text-sm font-bold text-white uppercase tracking-wider mb-6">Verification History</h2>
+            
+            <div class="relative border-l border-white/10 ml-3 space-y-6">
+                
+                <!-- Event 1 -->
+                <div class="relative pl-6">
+                    <div class="absolute -left-[5px] top-1 w-2.5 h-2.5 rounded-full bg-teal-400 shadow-[0_0_10px_rgba(20,184,166,0.8)]"></div>
+                    <div class="flex items-start justify-between">
+                        <div>
+                            <h3 class="text-sm font-bold text-white">Video KYC Completed</h3>
+                            <p class="text-[11px] text-gray-400 mt-1">Verification Agent: Rahul Verma</p>
+                        </div>
+                        <span class="text-[10px] font-bold text-gray-500">Today, 10:30 AM</span>
+                    </div>
+                </div>
+
+                <!-- Event 2 -->
+                <div class="relative pl-6">
+                    <div class="absolute -left-[5px] top-1 w-2.5 h-2.5 rounded-full bg-white/20 border border-white/30"></div>
+                    <div class="flex items-start justify-between">
+                        <div>
+                            <h3 class="text-sm font-bold text-white">Documents Uploaded</h3>
+                            <p class="text-[11px] text-gray-400 mt-1">PAN and Aadhaar submitted</p>
+                        </div>
+                        <span class="text-[10px] font-bold text-gray-500">Today, 09:15 AM</span>
+                    </div>
+                </div>
+
+                <!-- Event 3 -->
+                <div class="relative pl-6">
+                    <div class="absolute -left-[5px] top-1 w-2.5 h-2.5 rounded-full bg-white/20 border border-white/30"></div>
+                    <div class="flex items-start justify-between">
+                        <div>
+                            <h3 class="text-sm font-bold text-white">KYC Initiated</h3>
+                            <p class="text-[11px] text-gray-400 mt-1">Process started from mobile app</p>
+                        </div>
+                        <span class="text-[10px] font-bold text-gray-500">Yesterday, 14:20 PM</span>
+                    </div>
+                </div>
+
+                <!-- Event 4 (Rejected example) -->
+                <div class="relative pl-6 opacity-75">
+                    <div class="absolute -left-[5px] top-1 w-2.5 h-2.5 rounded-full bg-red-400/50 border border-red-500/50"></div>
+                    <div class="flex items-start justify-between">
+                        <div>
+                            <h3 class="text-sm font-bold text-white">Document Rejected</h3>
+                            <p class="text-[11px] text-red-400 mt-1">Image blur. Retake requested.</p>
+                        </div>
+                        <span class="text-[10px] font-bold text-gray-500">Yesterday, 10:05 AM</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Bottom Navigation Reusable Component -->
+    <nav class="fixed bottom-0 left-0 right-0 h-[84px] bg-[#080C10]/95 backdrop-blur-[24px] border-t border-white/5 px-6 flex items-center justify-between pb-[24px] z-50">
+        <a href="dashboard.html" class="flex flex-col items-center gap-1 transition-colors duration-[250ms] text-gray-500 hover:text-white" data-nav="home">
+            <iconify-icon icon="lucide:layout-dashboard" class="text-xl"></iconify-icon>
+            <span class="text-[10px] font-bold">Home</span>
+        </a>
+        <a href="investments.html" class="flex flex-col items-center gap-1 transition-colors duration-[250ms] text-gray-500 hover:text-white" data-nav="invest">
+            <iconify-icon icon="lucide:line-chart" class="text-xl"></iconify-icon>
+            <span class="text-[10px] font-bold">Invest</span>
+        </a>
+        <div class="relative -top-6">
+            <button onclick="goTo('ai-companion.html')" class="w-[68px] h-[68px] rounded-full bg-gradient-to-br from-[#14B8A6] to-[#0D9488] shadow-[0_0_40px_rgba(20,184,166,0.45)] flex items-center justify-center border-[6px] border-[#080C10] transition-transform active:scale-95">
+                <iconify-icon icon="lucide:sparkles" class="text-2xl text-white"></iconify-icon>
+            </button>
+        </div>
+        <a href="payments.html" class="flex flex-col items-center gap-1 transition-colors duration-[250ms] text-gray-500 hover:text-white" data-nav="pay">
+            <iconify-icon icon="lucide:send" class="text-xl"></iconify-icon>
+            <span class="text-[10px] font-bold">Pay</span>
+        </a>
+        <a href="menu.html" class="flex flex-col items-center gap-1 transition-colors duration-[250ms] text-gray-500 hover:text-white" data-nav="menu">
+            <iconify-icon icon="lucide:settings-2" class="text-xl"></iconify-icon>
+            <span class="text-[10px] font-bold">Menu</span>
+        </a>
+    </nav>
+    <script>
+        // Set dynamic title
+        const filename = window.location.pathname.split('/').pop().replace('.html', '').replace(/-/g, ' ');
+        document.getElementById('page-title') && (document.getElementById('page-title').innerText = filename || 'Module');
+        
+        // Highlight active navigation tab
+        if (typeof setActiveNav === 'function') {
+            setActiveNav('home');
+        }
+    </script>
+</body>
+</html>

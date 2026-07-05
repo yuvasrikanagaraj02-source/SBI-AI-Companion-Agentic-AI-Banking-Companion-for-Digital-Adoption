@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SBI AI Companion - SIP Setup Step 3</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://code.iconify.design/iconify-icon/1.0.7/iconify-icon.min.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <script src="navigation.js"></script>
+    <style>
+        @import url('https://fonts.cdnfonts.com/css/satoshi');
+        body { font-family: 'Plus Jakarta Sans', 'Satoshi', sans-serif; background-color: #080C10; color: #FFFFFF; }
+        .glass-card { background: rgba(255, 255, 255, 0.03); border: 1px solid rgba(255, 255, 255, 0.08); backdrop-filter: blur(12px); }
+        .teal-gradient { background: linear-gradient(135deg, #14B8A6 0%, #0D9488 100%); }
+    </style>
+    <script src="theme.js"></script>
+</head>
+<body class="w-full h-screen flex flex-col bg-[#080C10] overflow-hidden">
+    
+    <!-- Header -->
+    <header class="shrink-0 pt-14 px-6 pb-4 flex items-center justify-between border-b border-white/5 bg-[#080C10]/90 backdrop-blur-xl z-20">
+        <div class="flex items-center gap-4">
+            <button onclick="safeBack('sip-step2-risk.html')" class="w-10 h-10 flex items-center justify-center rounded-full glass-card active:scale-95 transition-all">
+                <iconify-icon icon="lucide:arrow-left" class="text-xl text-white"></iconify-icon>
+            </button>
+            <div>
+                <h1 class="text-lg font-bold text-white tracking-tight leading-none">SIP Setup</h1>
+                <p class="text-[10px] text-teal-400 font-bold uppercase tracking-widest mt-1">Goal Setting</p>
+            </div>
+        </div>
+        <button onclick="localStorage.removeItem('sip_risk'); localStorage.removeItem('sip_goal'); localStorage.removeItem('sip_active'); goTo('investments.html');" class="px-4 py-2 rounded-xl glass-card text-xs font-bold text-red-400 border-red-500/20 hover:bg-red-500/10 transition-all">Cancel</button>
+    </header>
+
+    <!-- Step Progress Indicator -->
+    <div class="px-6 py-4 shrink-0">
+        <div class="flex items-center justify-between mb-2">
+            <span class="text-[11px] font-bold text-teal-400 uppercase tracking-widest">Step 3 of 7</span>
+            <span class="text-[11px] font-bold text-gray-500 uppercase tracking-widest">Goal Setting</span>
+        </div>
+        <div class="flex gap-1.5 h-1.5">
+            <div class="flex-1 bg-teal-500 rounded-full"></div>
+            <div class="flex-1 bg-teal-500 rounded-full"></div>
+            <div class="flex-1 bg-teal-500 rounded-full shadow-[0_0_8px_rgba(20,184,166,0.5)]"></div>
+            <div class="flex-1 bg-white/5 rounded-full"></div>
+            <div class="flex-1 bg-white/5 rounded-full"></div>
+            <div class="flex-1 bg-white/5 rounded-full"></div>
+            <div class="flex-1 bg-white/5 rounded-full"></div>
+        </div>
+    </div>
+
+    <main class="flex-1 overflow-y-auto px-6 space-y-6 pb-32 pt-2">
+        
+        <div class="space-y-4">
+            <h2 class="text-xs font-bold text-gray-500 uppercase tracking-widest pl-2">What is this SIP for?</h2>
+            
+            <label class="block glass-card rounded-[2rem] p-5 cursor-pointer border-teal-500/30 bg-teal-500/10 ring-2 ring-teal-500/50 transition-all">
+                <div class="flex items-center justify-between">
+                    <div class="flex items-center gap-4">
+                        <div class="w-10 h-10 rounded-xl bg-teal-500/20 flex items-center justify-center">
+                            <iconify-icon icon="lucide:gem" class="text-xl text-teal-400"></iconify-icon>
+                        </div>
+                        <div>
+                            <h4 class="text-sm font-bold text-white">Wealth Creation</h4>
+                            <p class="text-[10px] text-gray-400">Long-term capital growth</p>
+                        </div>
+                    </div>
+                    <input type="radio" name="goal" value="wealth" checked class="w-5 h-5 accent-teal-500 border-none">
+                </div>
+            </label>
+
+            <label class="block glass-card rounded-[2rem] p-5 cursor-pointer hover:bg-white/5 transition-all">
+                <div class="flex items-center justify-between">
+                    <div class="flex items-center gap-4">
+                        <div class="w-10 h-10 rounded-xl bg-orange-500/20 flex items-center justify-center">
+                            <iconify-icon icon="lucide:home" class="text-xl text-orange-400"></iconify-icon>
+                        </div>
+                        <div>
+                            <h4 class="text-sm font-bold text-white">Dream Home</h4>
+                            <p class="text-[10px] text-gray-400">Save for down payment</p>
+                        </div>
+                    </div>
+                    <input type="radio" name="goal" value="home" class="w-5 h-5 accent-teal-500 border-none">
+                </div>
+            </label>
+
+            <label class="block glass-card rounded-[2rem] p-5 cursor-pointer hover:bg-white/5 transition-all">
+                <div class="flex items-center justify-between">
+                    <div class="flex items-center gap-4">
+                        <div class="w-10 h-10 rounded-xl bg-indigo-500/20 flex items-center justify-center">
+                            <iconify-icon icon="lucide:graduation-cap" class="text-xl text-indigo-400"></iconify-icon>
+                        </div>
+                        <div>
+                            <h4 class="text-sm font-bold text-white">Education</h4>
+                            <p class="text-[10px] text-gray-400">Children's future fund</p>
+                        </div>
+                    </div>
+                    <input type="radio" name="goal" value="education" class="w-5 h-5 accent-teal-500 border-none">
+                </div>
+            </label>
+        </div>
+
+        <div class="pt-8 pb-4">
+            <a href="investment-setup.html" class="w-full h-14 rounded-2xl teal-gradient shadow-xl shadow-teal-500/30 flex items-center justify-center gap-3 active:scale-[0.98] transition-all no-underline">
+                <span class="text-white font-black text-base uppercase tracking-widest">Next: Fund Selection</span>
+                <iconify-icon icon="lucide:arrow-right" class="text-xl text-white"></iconify-icon>
+            </a>
+        </div>
+    </main>
+
+    <script>
+        document.querySelectorAll('input[name="goal"]').forEach(input => {
+            input.addEventListener('change', (e) => {
+                document.querySelectorAll('label.glass-card').forEach(label => {
+                    label.classList.remove('border-teal-500/30', 'bg-teal-500/10', 'ring-2', 'ring-teal-500/50');
+                    label.classList.add('hover:bg-white/5');
+                });
+                const card = e.target.closest('label');
+                card.classList.add('border-teal-500/30', 'bg-teal-500/10', 'ring-2', 'ring-teal-500/50');
+                card.classList.remove('hover:bg-white/5');
+                localStorage.setItem('sip_goal', e.target.value);
+            });
+        });
+        
+        // Initialize default
+        localStorage.setItem('sip_goal', 'wealth');
+    </script>
+</body>
+</html>

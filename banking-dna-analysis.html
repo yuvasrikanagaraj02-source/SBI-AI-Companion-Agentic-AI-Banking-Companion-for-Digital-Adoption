@@ -1,0 +1,430 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Banking DNA Analysis - SBI AI Companion</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://code.iconify.design/iconify-icon/1.0.7/iconify-icon.min.js"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        @import url('https://fonts.cdnfonts.com/css/satoshi');
+        
+        body {
+            font-family: 'Plus Jakarta Sans', 'Satoshi', sans-serif;
+            background-color: #080C10;
+            color: #FFFFFF;
+            margin: 0;
+        }
+
+        .glass-card {
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            backdrop-filter: blur(10px);
+        }
+
+        .dna-gradient {
+            background: linear-gradient(180deg, rgba(20, 184, 166, 0.1) 0%, rgba(99, 102, 241, 0.1) 100%);
+        }
+
+        .teal-gradient-bg {
+            background: linear-gradient(135deg, #14B8A6 0%, #0D9488 100%);
+        }
+
+        .dna-helix-bg {
+            background-image: radial-gradient(circle at 50% 50%, rgba(20, 184, 166, 0.05) 0%, transparent 70%);
+        }
+
+        ::-webkit-scrollbar {
+            display: none;
+        }
+
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+
+        .animate-pulse-slow {
+            animation: pulse 4s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.5; }
+        }
+    </style>
+  <style>sd-component { display: block; }</style>
+  <script src="https://cdn.jsdelivr.net/npm/petite-vue@0.4.1/dist/petite-vue.iife.js" defer init></script>
+    <script src="theme.js"></script>
+</head>
+<body>
+    <div class="w-full h-screen flex flex-col bg-[#080C10] overflow-hidden">
+        
+        <!-- Navigation Header -->
+        <header class="shrink-0 pt-14 px-6 pb-4 flex items-center justify-between bg-[#080C10] z-20">
+            <div class="flex items-center gap-4">
+                <a href="customer-dashboard.html" id="header-back-link" class="w-10 h-10 flex items-center justify-center rounded-full glass-card active:scale-90 transition-transform">
+                    <iconify-icon icon="lucide:chevron-left" class="text-xl text-white"></iconify-icon>
+                </a>
+                <div>
+                    <h1 class="text-lg font-bold text-white tracking-tight leading-none">Banking DNA</h1>
+                    <p class="text-[10px] font-bold text-teal-400 uppercase tracking-widest mt-1">Deep Analysis</p>
+                </div>
+            </div>
+            <button id="header-share-btn" class="w-10 h-10 flex items-center justify-center rounded-full glass-card">
+                <iconify-icon icon="lucide:share-2" class="text-lg text-white"></iconify-icon>
+            </button>
+        </header>
+
+        <!-- Main Content -->
+        <main class="flex-1 overflow-y-auto px-6 space-y-6 pb-32 dna-helix-bg">
+            
+            <!-- Summary Profile Card -->
+            <section class="glass-card rounded-[2.5rem] p-6 relative overflow-hidden dna-gradient">
+                <div class="absolute -top-10 -right-10 w-40 h-40 bg-teal-500/10 blur-[60px] rounded-full animate-pulse-slow"></div>
+                
+                <div class="flex items-center gap-4 mb-6">
+                    <div class="w-16 h-16 rounded-full border-4 border-teal-500/20 relative">
+                        <img src="https://api.dicebear.com/7.x/avataaars/svg?seed=Priya&backgroundColor=b6e3f4" alt="Priya" class="w-full h-full rounded-full">
+                        <div class="absolute -bottom-1 -right-1 w-6 h-6 bg-teal-500 rounded-full border-4 border-[#080C10] flex items-center justify-center">
+                            <iconify-icon icon="lucide:sparkles" class="text-[10px] text-white"></iconify-icon>
+                        </div>
+                    </div>
+                    <div>
+                        <h2 class="text-xl font-extrabold text-white">Priya's Profile</h2>
+                        <div class="flex items-center gap-2 mt-1">
+                            <span class="text-[10px] font-bold text-teal-400 bg-teal-400/10 px-2 py-0.5 rounded-full border border-teal-400/20">Young Professional</span>
+                            <span class="text-[10px] font-bold text-indigo-400 bg-indigo-400/10 px-2 py-0.5 rounded-full border border-indigo-400/20">Wealth Builder</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-2 gap-4">
+                    <div class="space-y-1">
+                        <p class="text-[10px] font-bold text-gray-500 uppercase tracking-widest">Financial Health</p>
+                        <p class="text-base font-extrabold text-white">Excellent</p>
+                        <div class="w-full h-1 bg-white/5 rounded-full overflow-hidden">
+                            <div class="w-[92%] h-full bg-teal-500 rounded-full"></div>
+                        </div>
+                    </div>
+                    <div class="space-y-1">
+                        <p class="text-[10px] font-bold text-gray-500 uppercase tracking-widest">Risk Appetite</p>
+                        <p class="text-base font-extrabold text-white">Moderate</p>
+                        <div class="w-full h-1 bg-white/5 rounded-full overflow-hidden">
+                            <div class="w-[60%] h-full bg-indigo-500 rounded-full"></div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Metric Cards: Expandable List -->
+            <section class="space-y-4">
+                <h3 class="text-xs font-black text-gray-500 uppercase tracking-widest ml-1">Core DNA Metrics</h3>
+                
+                <!-- Metric 1: Digital Confidence -->
+                <div class="glass-card rounded-3xl p-5 space-y-4">
+                    <div class="flex items-center justify-between cursor-pointer" id="metric-digital">
+                        <div class="flex items-center gap-4">
+                            <div class="w-11 h-11 rounded-2xl bg-teal-500/10 flex items-center justify-center">
+                                <iconify-icon icon="lucide:smartphone" class="text-2xl text-teal-400"></iconify-icon>
+                            </div>
+                            <div>
+                                <h4 class="text-sm font-bold text-white">Digital Confidence</h4>
+                                <p class="text-[10px] text-gray-500">How you interact with tech</p>
+                            </div>
+                        </div>
+                        <div class="text-right flex items-center gap-3">
+                            <span class="text-base font-black text-white">78%</span>
+                            <iconify-icon icon="lucide:chevron-down" class="text-gray-600 transition-transform duration-300"></iconify-icon>
+                        </div>
+                    </div>
+                    <div class="pt-2 border-t border-white/5 space-y-3">
+                        <div class="flex justify-between items-center text-[11px]">
+                            <span class="text-gray-400">SBI App Usage</span>
+                            <span class="text-white font-bold">Very High</span>
+                        </div>
+                        <div class="flex justify-between items-center text-[11px]">
+                            <span class="text-gray-400">Fraud Resilience</span>
+                            <span class="text-teal-400 font-bold">Proactive</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Metric 2: Investment Confidence -->
+                <div class="glass-card rounded-3xl p-5 space-y-4">
+                    <div class="flex items-center justify-between cursor-pointer" id="metric-invest">
+                        <div class="flex items-center gap-4">
+                            <div class="w-11 h-11 rounded-2xl bg-indigo-500/10 flex items-center justify-center">
+                                <iconify-icon icon="lucide:trending-up" class="text-2xl text-indigo-400"></iconify-icon>
+                            </div>
+                            <div>
+                                <h4 class="text-sm font-bold text-white">Investment Confidence</h4>
+                                <p class="text-[10px] text-gray-500">Market understanding & comfort</p>
+                            </div>
+                        </div>
+                        <div class="text-right flex items-center gap-3">
+                            <span class="text-base font-black text-white">65%</span>
+                            <iconify-icon icon="lucide:chevron-down" class="text-gray-600"></iconify-icon>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Metric 3: Insurance Awareness -->
+                <div class="glass-card rounded-3xl p-5 space-y-4">
+                    <div class="flex items-center justify-between cursor-pointer" id="metric-insure">
+                        <div class="flex items-center gap-4">
+                            <div class="w-11 h-11 rounded-2xl bg-orange-500/10 flex items-center justify-center">
+                                <iconify-icon icon="lucide:umbrella" class="text-2xl text-orange-400"></iconify-icon>
+                            </div>
+                            <div>
+                                <h4 class="text-sm font-bold text-white">Insurance Awareness</h4>
+                                <p class="text-[10px] text-gray-500">Protection gaps & needs</p>
+                            </div>
+                        </div>
+                        <div class="text-right flex items-center gap-3">
+                            <span class="text-base font-black text-orange-400">Moderate</span>
+                            <iconify-icon icon="lucide:chevron-down" class="text-gray-600"></iconify-icon>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Trend Visualization Section -->
+            <section class="space-y-4">
+                <div class="flex items-center justify-between px-1">
+                    <h3 class="text-xs font-black text-gray-500 uppercase tracking-widest">Financial Pulse</h3>
+                    <div class="flex gap-2">
+                        <div class="flex items-center gap-1.5">
+                            <div class="w-2 h-2 rounded-full bg-teal-500"></div>
+                            <span class="text-[9px] font-bold text-gray-400">Savings</span>
+                        </div>
+                        <div class="flex items-center gap-1.5">
+                            <div class="w-2 h-2 rounded-full bg-red-500"></div>
+                            <span class="text-[9px] font-bold text-gray-400">Expenses</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="glass-card rounded-[2rem] p-6 space-y-6">
+                    <div class="h-32 w-full flex items-end justify-between gap-3 pt-4">
+                        <!-- Bar Chart Simulation -->
+                        <div class="flex flex-col items-center gap-2 flex-1 h-full justify-end">
+                            <div class="flex w-full gap-1 h-full items-end justify-center">
+                                <div class="w-3 bg-teal-500/40 rounded-t-sm h-[40%]"></div>
+                                <div class="w-3 bg-red-500/40 rounded-t-sm h-[60%]"></div>
+                            </div>
+                            <span class="text-[8px] font-black text-gray-600">FEB</span>
+                        </div>
+                        <div class="flex flex-col items-center gap-2 flex-1 h-full justify-end">
+                            <div class="flex w-full gap-1 h-full items-end justify-center">
+                                <div class="w-3 bg-teal-500/60 rounded-t-sm h-[55%]"></div>
+                                <div class="w-3 bg-red-500/60 rounded-t-sm h-[50%]"></div>
+                            </div>
+                            <span class="text-[8px] font-black text-gray-600">MAR</span>
+                        </div>
+                        <div class="flex flex-col items-center gap-2 flex-1 h-full justify-end">
+                            <div class="flex w-full gap-1 h-full items-end justify-center">
+                                <div class="w-3 bg-teal-500 rounded-t-sm h-[85%]"></div>
+                                <div class="w-3 bg-red-500 rounded-t-sm h-[40%]"></div>
+                            </div>
+                            <span class="text-[8px] font-black text-teal-400">APR</span>
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-2 gap-4 pt-4 border-t border-white/5">
+                        <div>
+                            <p class="text-[10px] font-bold text-gray-500 uppercase">Monthly Savings</p>
+                            <p class="text-lg font-black text-white">₹50,000</p>
+                            <p class="text-[10px] font-bold text-green-400 flex items-center gap-1 mt-1">
+                                <iconify-icon icon="lucide:arrow-up"></iconify-icon> 24% Growth
+                            </p>
+                        </div>
+                        <div>
+                            <p class="text-[10px] font-bold text-gray-500 uppercase">Monthly Expenses</p>
+                            <p class="text-lg font-black text-white">₹28,000</p>
+                            <p class="text-[10px] font-bold text-gray-500 flex items-center gap-1 mt-1">
+                                <iconify-icon icon="lucide:minus"></iconify-icon> Stable
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- AI Growth Recommendations -->
+            <section class="space-y-4 pb-4">
+                <h3 class="text-xs font-black text-gray-500 uppercase tracking-widest ml-1">Growth Blueprint</h3>
+                
+                <div class="space-y-3">
+                    <div class="glass-card rounded-2xl p-4 flex gap-4 border-teal-500/20 bg-teal-500/5">
+                        <div class="w-12 h-12 rounded-2xl bg-teal-500/10 flex items-center justify-center shrink-0">
+                            <iconify-icon icon="lucide:rocket" class="text-2xl text-teal-400"></iconify-icon>
+                        </div>
+                        <div class="space-y-1">
+                            <h4 class="text-[13px] font-extrabold text-white">Automate Wealth Growth</h4>
+                            <p class="text-[11px] text-gray-400 leading-relaxed">Increase your SIP by <span class="text-teal-400 font-bold">₹5,000</span> to hit your "House in 2030" goal 2 years early.</p>
+                            <button id="blueprint-cta-1" class="text-[11px] font-bold text-teal-400 mt-2 flex items-center gap-1">Set Up Now <iconify-icon icon="lucide:arrow-right"></iconify-icon></button>
+                        </div>
+                    </div>
+
+                    <div class="glass-card rounded-2xl p-4 flex gap-4 border-indigo-500/20 bg-indigo-500/5">
+                        <div class="w-12 h-12 rounded-2xl bg-indigo-500/10 flex items-center justify-center shrink-0">
+                            <iconify-icon icon="lucide:shield-check" class="text-2xl text-indigo-400"></iconify-icon>
+                        </div>
+                        <div class="space-y-1">
+                            <h4 class="text-[13px] font-extrabold text-white">Strengthen Digital Shield</h4>
+                            <p class="text-[11px] text-gray-400 leading-relaxed">Activate <span class="text-indigo-400 font-bold">Safe-Link Bio</span> to boost your Digital Confidence score to 90+.</p>
+                            <button id="blueprint-cta-2" class="text-[11px] font-bold text-indigo-400 mt-2 flex items-center gap-1">Secure Account <iconify-icon icon="lucide:arrow-right"></iconify-icon></button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <!-- Fixed Shared Bottom Navigation -->
+        <!-- component: BottomNavigation (48010275-ed6b-4d74-b54f-3b4490ba3dc3) -->
+<div v-scope="{ ...{&quot;activeItem&quot;:&quot;&quot;,&quot;homeHref&quot;:&quot;customer-dashboard.html&quot;,&quot;investHref&quot;:&quot;investments.html&quot;,&quot;payHref&quot;:&quot;payments.html&quot;,&quot;menuHref&quot;:&quot;settings.html&quot;}, $emit() {} }">
+<nav class="fixed bottom-0 left-0 right-0 h-[84px] bg-[#080C10]/95 backdrop-blur-xl border-t border-white/5 px-6 flex items-center justify-between pb-[24px] z-50">
+  <a :href="homeHref" class="flex flex-col items-center gap-1 transition-colors" :class="{ 'text-teal-400': activeItem === 'home', 'text-gray-500 hover:text-white': activeItem !== 'home' }">
+    <iconify-icon icon="lucide:layout-dashboard" class="text-xl"></iconify-icon>
+    <span class="text-[10px] font-bold">Home</span>
+  </a>
+  <a :href="investHref" class="flex flex-col items-center gap-1 transition-colors" :class="{ 'text-teal-400': activeItem === 'invest', 'text-gray-500 hover:text-white': activeItem !== 'invest' }">
+    <iconify-icon icon="lucide:line-chart" class="text-xl"></iconify-icon>
+    <span class="text-[10px] font-bold">Invest</span>
+  </a>
+  <div class="relative -top-6">
+    <button onclick="window.location.href='ai-copilot.html'" class="w-16 h-16 rounded-full bg-gradient-to-br from-[#14B8A6] to-[#0D9488] shadow-2xl shadow-teal-500/40 flex items-center justify-center border-[6px] border-[#080C10] transition-transform active:scale-95">
+      <iconify-icon icon="lucide:sparkles" class="text-2xl text-white"></iconify-icon>
+    </button>
+  </div>
+  <a :href="payHref" class="flex flex-col items-center gap-1 transition-colors" :class="{ 'text-teal-400': activeItem === 'pay', 'text-gray-500 hover:text-white': activeItem !== 'pay' }">
+    <iconify-icon icon="lucide:send" class="text-xl"></iconify-icon>
+    <span class="text-[10px] font-bold">Pay</span>
+  </a>
+  <a :href="menuHref" class="flex flex-col items-center gap-1 transition-colors" :class="{ 'text-teal-400': activeItem === 'menu', 'text-gray-500 hover:text-white': activeItem !== 'menu' }">
+    <iconify-icon icon="lucide:settings-2" class="text-xl"></iconify-icon>
+    <span class="text-[10px] font-bold">Menu</span>
+  </a>
+</nav>
+</div>
+<!-- /component: BottomNavigation (48010275-ed6b-4d74-b54f-3b4490ba3dc3) -->
+
+    </div>
+
+    <!-- Share Bottom Sheet Overlay -->
+    <div id="share-overlay" class="fixed inset-0 bg-black/60 z-[60] backdrop-blur-sm opacity-0 pointer-events-none transition-opacity duration-300"></div>
+
+    <!-- Share Bottom Sheet Panel -->
+    <div id="share-sheet" class="fixed inset-x-0 bottom-0 bg-[#0c141c] border-t border-white/10 rounded-t-[2.5rem] p-6 pb-12 z-[70] transform translate-y-full transition-transform duration-300 ease-out">
+        <div class="w-12 h-1.5 bg-white/20 rounded-full mx-auto mb-6"></div>
+        <div class="space-y-4">
+            <h3 class="text-base font-extrabold text-white text-center">Share Report</h3>
+            <p class="text-xs text-gray-400 text-center mb-6">Choose how you want to export or share your Banking DNA Analysis</p>
+            
+            <div class="space-y-3">
+                <button id="btn-download-pdf" class="w-full h-12 rounded-2xl glass-card flex items-center justify-between px-5 hover:bg-white/5 active:scale-[0.98] transition-all">
+                    <div class="flex items-center gap-3">
+                        <iconify-icon icon="lucide:file-down" class="text-xl text-teal-400"></iconify-icon>
+                        <span class="text-sm font-bold text-white">Download PDF</span>
+                    </div>
+                    <iconify-icon icon="lucide:chevron-right" class="text-gray-500"></iconify-icon>
+                </button>
+                
+                <button id="btn-share-report" class="w-full h-12 rounded-2xl glass-card flex items-center justify-between px-5 hover:bg-white/5 active:scale-[0.98] transition-all">
+                    <div class="flex items-center gap-3">
+                        <iconify-icon icon="lucide:share" class="text-xl text-indigo-400"></iconify-icon>
+                        <span class="text-sm font-bold text-white">Share Report</span>
+                    </div>
+                    <iconify-icon icon="lucide:chevron-right" class="text-gray-500"></iconify-icon>
+                </button>
+                
+                <button id="btn-copy-link" class="w-full h-12 rounded-2xl glass-card flex items-center justify-between px-5 hover:bg-white/5 active:scale-[0.98] transition-all">
+                    <div class="flex items-center gap-3">
+                        <iconify-icon icon="lucide:link" class="text-xl text-orange-400"></iconify-icon>
+                        <span class="text-sm font-bold text-white">Copy Link</span>
+                    </div>
+                    <iconify-icon icon="lucide:chevron-right" class="text-gray-500"></iconify-icon>
+                </button>
+            </div>
+            
+            <button id="share-close-btn" class="w-full h-12 rounded-2xl bg-white/5 text-sm font-bold text-white hover:bg-white/10 active:scale-[0.98] transition-all mt-4">
+                Cancel
+            </button>
+        </div>
+    </div>
+
+    <script>
+        // Back Button logic with referrer awareness
+        const backBtn = document.getElementById('header-back-link');
+        if (backBtn) {
+            backBtn.addEventListener('click', (e) => {
+                const referrer = document.referrer;
+                if (referrer && (referrer.includes('insights.html') || referrer.includes('ai-copilot.html'))) {
+                    e.preventDefault();
+                    window.location.href = referrer;
+                } else {
+                    e.preventDefault();
+                    window.location.href = 'customer-dashboard.html';
+                }
+            });
+        }
+
+        // Share Bottom Sheet Interactions
+        const shareBtn = document.getElementById('header-share-btn');
+        const shareOverlay = document.getElementById('share-overlay');
+        const shareSheet = document.getElementById('share-sheet');
+        const shareCloseBtn = document.getElementById('share-close-btn');
+
+        function openShareSheet() {
+            shareOverlay.classList.remove('opacity-0', 'pointer-events-none');
+            shareOverlay.classList.add('opacity-100', 'pointer-events-auto');
+            shareSheet.classList.remove('translate-y-full');
+        }
+
+        function closeShareSheet() {
+            shareOverlay.classList.add('opacity-0', 'pointer-events-none');
+            shareOverlay.classList.remove('opacity-100', 'pointer-events-auto');
+            shareSheet.classList.add('translate-y-full');
+        }
+
+        if (shareBtn) shareBtn.addEventListener('click', openShareSheet);
+        if (shareOverlay) shareOverlay.addEventListener('click', closeShareSheet);
+        if (shareCloseBtn) shareCloseBtn.addEventListener('click', closeShareSheet);
+
+        document.getElementById('btn-download-pdf').addEventListener('click', () => {
+            // alert('Downloading PDF report...');
+            closeShareSheet();
+        });
+        document.getElementById('btn-share-report').addEventListener('click', () => {
+            // alert('Opening native share dialog...');
+            closeShareSheet();
+        });
+        document.getElementById('btn-copy-link').addEventListener('click', () => {
+            navigator.clipboard.writeText(window.location.href);
+            // alert('Link copied to clipboard!');
+            closeShareSheet();
+        });
+
+        // Metric Card Navigations
+        document.getElementById('metric-digital').addEventListener('click', () => {
+            window.location.href = 'banking-journey.html';
+        });
+        document.getElementById('metric-invest').addEventListener('click', () => {
+            window.location.href = 'investments.html';
+        });
+        document.getElementById('metric-insure').addEventListener('click', () => {
+            window.location.href = 'insurance.html';
+        });
+
+        // CTA Interactions
+        document.getElementById('blueprint-cta-1').addEventListener('click', () => {
+            window.location.href = 'investment-setup.html';
+        });
+        document.getElementById('blueprint-cta-2').addEventListener('click', () => {
+            window.location.href = 'settings.html';
+        });
+    </script>
+</body>
+</html>

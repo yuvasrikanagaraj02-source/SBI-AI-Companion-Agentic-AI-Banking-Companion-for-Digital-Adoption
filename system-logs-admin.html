@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>System Logs - SBI AI Companion Admin</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://code.iconify.design/iconify-icon/1.0.7/iconify-icon.min.js"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <script src="navigation.js"></script>
+    <style>
+        @import url('https://fonts.cdnfonts.com/css/satoshi');
+        
+        body {
+            font-family: 'Plus Jakarta Sans', 'Satoshi', sans-serif;
+            background-color: #080C10;
+            color: #FFFFFF;
+            margin: 0;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        .glass-card {
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            backdrop-filter: blur(12px);
+        }
+
+        .teal-accent { color: #14B8A6; }
+        .teal-bg { background: #14B8A6; }
+        .teal-gradient { background: linear-gradient(135deg, #14B8A6 0%, #0D9488 100%); }
+        .teal-glow { box-shadow: 0 0 15px rgba(20, 184, 166, 0.2); }
+
+        ::-webkit-scrollbar { display: none; }
+
+        .log-entry-expanded {
+            max-height: 500px;
+            opacity: 1;
+            padding: 1rem;
+            margin-top: 0.5rem;
+        }
+
+        .action-login { color: #14B8A6; border-color: rgba(20, 184, 166, 0.3); background: rgba(20, 184, 166, 0.05); }
+        .action-create { color: #6366F1; border-color: rgba(99, 102, 241, 0.3); background: rgba(99, 102, 241, 0.05); }
+        .action-update { color: #F59E0B; border-color: rgba(245, 158, 11, 0.3); background: rgba(245, 158, 11, 0.05); }
+        .action-delete { color: #EF4444; border-color: rgba(239, 68, 68, 0.3); background: rgba(239, 68, 68, 0.05); }
+        
+        .status-success { color: #10B981; }
+        .status-failed { color: #EF4444; }
+
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+    </style>
+    <script src="theme.js"></script>
+</head>
+<body>
+    <div class="w-full h-screen flex flex-col bg-[#080C10] overflow-hidden">
+        
+        <!-- Shared Admin Header Pattern -->
+        <header class="shrink-0 pt-14 px-5 pb-4 flex items-center justify-between z-40 bg-[#080C10]">
+            <div class="flex items-center gap-3">
+                <button onclick="goTo('admin-dashboard.html')" class="w-10 h-10 flex items-center justify-center rounded-xl glass-card active:scale-90 transition-transform">
+                    <iconify-icon icon="lucide:chevron-left" class="text-xl"></iconify-icon>
+                </button>
+                <div>
+                    <h1 class="text-sm font-bold text-white leading-none">System Logs</h1>
+                    <p class="text-[9px] font-bold text-gray-500 uppercase tracking-widest mt-1">Audit Trail & Security</p>
+                </div>
+            </div>
+            <div class="flex items-center gap-2">
+                <button id="export-logs-btn" class="w-10 h-10 flex items-center justify-center rounded-full glass-card active:scale-90 transition-transform text-teal-400">
+                    <iconify-icon icon="lucide:download" class="text-lg"></iconify-icon>
+                </button>
+                <button id="refresh-logs-btn" class="w-10 h-10 flex items-center justify-center rounded-full glass-card active:scale-90 transition-transform">
+                    <iconify-icon icon="lucide:refresh-cw" class="text-lg"></iconify-icon>
+                </button>
+            </div>
+        </header>
+
+        <!-- Main Content -->
+        <main class="flex-1 overflow-y-auto px-5 space-y-6 pb-[34px]">
+            
+            <!-- Controls: Search & Live Toggle -->
+            <section class="space-y-4 pt-2">
+                <div class="flex items-center gap-3">
+                    <div class="flex-1 h-12 glass-card rounded-2xl flex items-center px-4">
+                        <iconify-icon icon="lucide:search" class="text-gray-500 mr-2"></iconify-icon>
+                        <input type="text" placeholder="Search logs (user, IP, resource)..." class="bg-transparent border-none outline-none w-full text-xs font-medium placeholder:text-gray-600 text-white">
+                    </div>
+                    <button id="filter-panel-toggle" class="w-12 h-12 rounded-2xl glass-card flex items-center justify-center active:scale-95 transition-all text-teal-400">
+                        <iconify-icon icon="lucide:sliders-horizontal" class="text-lg"></iconify-icon>
+                    </button>
+                </div>
+
+                <div class="flex items-center justify-between glass-card rounded-2xl p-3 px-4">
+                    <div class="flex items-center gap-2">
+                        <div class="w-2 h-2 rounded-full bg-green-500 shadow-[0_0_8px_#22c55e]"></div>
+                        <span class="text-[10px] font-bold text-white uppercase tracking-widest">Real-time Feed</span>
+                    </div>
+                    <button class="w-10 h-5 bg-teal-500 rounded-full relative p-1 flex items-center justify-end">
+                        <div class="w-3 h-3 bg-white rounded-full"></div>
+                    </button>
+                </div>
+            </section>
+
+            <!-- Active Filters Chips -->
+            <section class="flex gap-2 overflow-x-auto no-scrollbar pb-1">
+                <button class="shrink-0 px-3 py-1.5 rounded-lg bg-teal-500/10 border border-teal-500/20 text-[10px] font-bold text-teal-400 uppercase tracking-widest">Today</button>
+                <button class="shrink-0 px-3 py-1.5 rounded-lg bg-white/5 border border-white/10 text-[10px] font-bold text-gray-500 uppercase tracking-widest">All Users</button>
+                <button class="shrink-0 px-3 py-1.5 rounded-lg bg-white/5 border border-white/10 text-[10px] font-bold text-gray-500 uppercase tracking-widest">Critical Only</button>
+            </section>
+
+            <!-- Logs Feed -->
+            <section class="space-y-3">
+                
+                <!-- Log Entry 1: Create -->
+                <div class="glass-card rounded-3xl p-4 space-y-3" id="log-1">
+                    <div class="flex items-start justify-between">
+                        <div class="flex items-start gap-3">
+                            <div class="w-9 h-9 rounded-xl action-create border flex items-center justify-center shrink-0 mt-0.5">
+                                <iconify-icon icon="lucide:plus" class="text-lg"></iconify-icon>
+                            </div>
+                            <div>
+                                <div class="flex items-center gap-2">
+                                    <h3 class="text-xs font-bold text-white uppercase tracking-tight">Create User</h3>
+                                    <span class="status-success text-[8px] font-black uppercase">Success</span>
+                                </div>
+                                <p class="text-[10px] text-gray-400 mt-0.5">Admin <span class="text-white font-bold">Sarah J.</span> created RM profile <span class="text-white font-bold">#RM-452</span></p>
+                            </div>
+                        </div>
+                        <span class="text-[8px] font-bold text-gray-600 tabular-nums">10:42:01 AM</span>
+                    </div>
+                </div>
+
+                <!-- Log Entry 2: Login -->
+                <div class="glass-card rounded-3xl p-4 space-y-3 border-l-4 border-teal-500/30" id="log-2">
+                    <div class="flex items-start justify-between">
+                        <div class="flex items-start gap-3">
+                            <div class="w-9 h-9 rounded-xl action-login border flex items-center justify-center shrink-0 mt-0.5">
+                                <iconify-icon icon="lucide:log-in" class="text-lg"></iconify-icon>
+                            </div>
+                            <div>
+                                <div class="flex items-center gap-2">
+                                    <h3 class="text-xs font-bold text-white uppercase tracking-tight">System Login</h3>
+                                    <span class="status-success text-[8px] font-black uppercase">Success</span>
+                                </div>
+                                <p class="text-[10px] text-gray-400 mt-0.5">User <span class="text-white font-bold">Rahul Mehta</span> authenticated via <span class="text-white font-bold">Mobile Application</span></p>
+                            </div>
+                        </div>
+                        <span class="text-[8px] font-bold text-gray-600 tabular-nums">10:38:45 AM</span>
+                    </div>
+                </div>
+
+                <!-- Log Entry 3: Update -->
+                <div class="glass-card rounded-3xl p-4 space-y-3" id="log-3">
+                    <div class="flex items-start justify-between">
+                        <div class="flex items-start gap-3">
+                            <div class="w-9 h-9 rounded-xl action-update border flex items-center justify-center shrink-0 mt-0.5">
+                                <iconify-icon icon="lucide:edit-3" class="text-lg"></iconify-icon>
+                            </div>
+                            <div>
+                                <div class="flex items-center gap-2">
+                                    <h3 class="text-xs font-bold text-white uppercase tracking-tight">Update Config</h3>
+                                    <span class="status-success text-[8px] font-black uppercase">Success</span>
+                                </div>
+                                <p class="text-[10px] text-gray-400 mt-0.5">System updated <span class="text-white font-bold">Risk Appetite Parameters</span> for Wealth Segment</p>
+                            </div>
+                        </div>
+                        <span class="text-[8px] font-bold text-gray-600 tabular-nums">10:25:12 AM</span>
+                    </div>
+                </div>
+
+                <!-- Log Entry 4: Failed Delete -->
+                <div class="glass-card rounded-3xl p-4 space-y-3 border-red-500/20" id="log-4">
+                    <div class="flex items-start justify-between">
+                        <div class="flex items-start gap-3">
+                            <div class="w-9 h-9 rounded-xl action-delete border flex items-center justify-center shrink-0 mt-0.5">
+                                <iconify-icon icon="lucide:trash-2" class="text-lg"></iconify-icon>
+                            </div>
+                            <div>
+                                <div class="flex items-center gap-2">
+                                    <h3 class="text-xs font-bold text-white uppercase tracking-tight">Delete Account</h3>
+                                    <span class="status-failed text-[8px] font-black uppercase">Failed</span>
+                                </div>
+                                <p class="text-[10px] text-gray-400 mt-0.5">Attempt to delete customer <span class="text-white font-bold">#PRY-2847</span> blocked by <span class="text-white font-bold">Active Assets</span> policy</p>
+                            </div>
+                        </div>
+                        <span class="text-[8px] font-bold text-gray-600 tabular-nums">10:12:05 AM</span>
+                    </div>
+                    <!-- Expanded Detail Simulation -->
+                    <div class="bg-white/5 rounded-2xl p-3 text-[9px] font-medium space-y-2 border border-white/5">
+                        <div class="flex justify-between">
+                            <span class="text-gray-500">Resource:</span>
+                            <span class="text-white">Customer_Portfolio_Core</span>
+                        </div>
+                        <div class="flex justify-between">
+                            <span class="text-gray-500">IP Address:</span>
+                            <span class="text-white">192.168.1.104</span>
+                        </div>
+                        <div class="flex justify-between">
+                            <span class="text-gray-500">Error Code:</span>
+                            <span class="text-red-400 font-bold tracking-tighter uppercase">POLICY_VIOLATION_ERR_04</span>
+                        </div>
+                        <div class="pt-1 text-gray-500 leading-relaxed italic">
+                            Trace: User "Sarah J." initiated soft-delete at 10:12:05. Validation failed at AssetSync check. Linked Mutual Funds detected.
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Log Entry 5: Update -->
+                <div class="glass-card rounded-3xl p-4 space-y-3" id="log-5">
+                    <div class="flex items-start justify-between">
+                        <div class="flex items-start gap-3">
+                            <div class="w-9 h-9 rounded-xl action-update border flex items-center justify-center shrink-0 mt-0.5">
+                                <iconify-icon icon="lucide:refresh-cw" class="text-lg"></iconify-icon>
+                            </div>
+                            <div>
+                                <div class="flex items-center gap-2">
+                                    <h3 class="text-xs font-bold text-white uppercase tracking-tight">DNA Sync</h3>
+                                    <span class="status-success text-[8px] font-black uppercase">Success</span>
+                                </div>
+                                <p class="text-[10px] text-gray-400 mt-0.5">Automated <span class="text-white font-bold">Banking DNA</span> batch sync completed for 452 accounts</p>
+                            </div>
+                        </div>
+                        <span class="text-[8px] font-bold text-gray-600 tabular-nums">09:45:30 AM</span>
+                    </div>
+                </div>
+
+            </section>
+
+            <!-- Pagination Controls -->
+            <section class="flex items-center justify-between pt-4">
+                <button id="prev-page" class="w-10 h-10 rounded-xl glass-card flex items-center justify-center text-gray-500 active:scale-90 transition-transform">
+                    <iconify-icon icon="lucide:chevron-left"></iconify-icon>
+                </button>
+                <div class="flex items-center gap-2">
+                    <button class="w-8 h-8 rounded-lg teal-bg text-[10px] font-black text-white shadow-lg shadow-teal-500/20">1</button>
+                    <button class="w-8 h-8 rounded-lg glass-card text-[10px] font-bold text-gray-500">2</button>
+                    <button class="w-8 h-8 rounded-lg glass-card text-[10px] font-bold text-gray-500">3</button>
+                    <span class="text-gray-700 mx-1">...</span>
+                    <button class="w-8 h-8 rounded-lg glass-card text-[10px] font-bold text-gray-500">24</button>
+                </div>
+                <button id="next-page" class="w-10 h-10 rounded-xl glass-card flex items-center justify-center text-gray-500 active:scale-90 transition-transform">
+                    <iconify-icon icon="lucide:chevron-right"></iconify-icon>
+                </button>
+            </section>
+
+        </main>
+
+        <!-- Real-time Summary Footer -->
+        <footer class="shrink-0 pb-[34px] px-5 pt-3 bg-[#080C10]/95 backdrop-blur-xl border-t border-white/5 z-50">
+            <div class="flex items-center justify-between">
+                <div class="flex items-center gap-4">
+                    <div class="flex items-center gap-1.5">
+                        <div class="w-1.5 h-1.5 rounded-full bg-teal-500 status-dot"></div>
+                        <span class="text-[9px] font-black text-gray-500 uppercase tracking-widest">Logging Active</span>
+                    </div>
+                    <span class="text-[9px] font-bold text-gray-600 uppercase">Buffer: 4.2 MB</span>
+                </div>
+                <button id="clear-filters-btn" class="text-[9px] font-black text-teal-400 uppercase tracking-widest">Clear All</button>
+            </div>
+        </footer>
+
+    </div>
+
+    <!-- Interactions Script -->
+    <script>
+        document.querySelectorAll('.glass-card').forEach(card => {
+            if(card.id.startsWith('log-')) {
+                card.addEventListener('click', () => {
+                    // console.log(`Inspecting log entry: ${card.id}`);
+                });
+            }
+        });
+
+        document.getElementById('export-logs-btn').addEventListener('click', () => {
+            // console.log('Triggering CSV/PDF export flow');
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SBI AI Companion - Placeholder</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://code.iconify.design/iconify-icon/1.0.7/iconify-icon.min.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <script src="navigation.js"></script>
+    <style>
+        @import url('https://fonts.cdnfonts.com/css/satoshi');
+        body { font-family: 'Plus Jakarta Sans', 'Satoshi', sans-serif; background-color: #080C10; color: #FFFFFF; }
+        .glass-card { background: rgba(255, 255, 255, 0.03); border: 1px solid rgba(255, 255, 255, 0.08); backdrop-filter: blur(10px); }
+        .teal-btn { background: linear-gradient(135deg, #14B8A6 0%, #0D9488 100%); }
+    </style>
+    <script src="theme.js"></script>
+</head>
+<body class="w-full h-screen flex flex-col bg-[#080C10]">
+    
+    <!-- Header -->
+    <header class="shrink-0 pt-14 px-6 pb-4 flex items-center justify-between z-10 relative">
+        <h1 class="text-2xl font-black text-white tracking-tight">Menu</h1>
+        <button onclick="goTo('ai-companion.html?context=menu')" class="w-10 h-10 flex items-center justify-center rounded-full glass-card active:scale-95 transition-all">
+            <iconify-icon icon="lucide:sparkles" class="text-xl text-teal-400"></iconify-icon>
+        </button>
+    </header>
+
+    <main class="flex-1 overflow-y-auto px-6 space-y-6 pt-2 pb-32 relative">
+        
+        <!-- Profile Card -->
+        <section onclick="goTo('profile.html')" class="glass-card rounded-3xl p-4 flex items-center gap-4 cursor-pointer active:scale-[0.98] transition-all relative overflow-hidden">
+            <div class="absolute top-0 right-0 w-32 h-32 bg-teal-500/10 blur-[60px] rounded-full pointer-events-none"></div>
+            
+            <img src="https://i.pravatar.cc/150?img=11" alt="Profile" class="w-16 h-16 rounded-full border-2 border-white/10 relative z-10">
+            <div class="flex-1 relative z-10">
+                <h2 class="text-lg font-bold text-white leading-tight">Sarah Jenkins</h2>
+                <p class="text-[11px] text-teal-400 font-bold uppercase tracking-widest mt-1">Premium Customer</p>
+            </div>
+            <iconify-icon icon="lucide:chevron-right" class="text-gray-500 relative z-10"></iconify-icon>
+        </section>
+
+        <!-- Menu Grid -->
+        <div class="grid grid-cols-2 gap-4">
+            
+            <button onclick="goTo('accounts.html')" class="glass-card rounded-3xl p-5 flex flex-col items-center justify-center text-center gap-3 active:scale-[0.98] transition-all hover:bg-white/5">
+                <div class="w-12 h-12 rounded-full bg-blue-500/10 flex items-center justify-center border border-blue-500/20">
+                    <iconify-icon icon="lucide:wallet" class="text-xl text-blue-400"></iconify-icon>
+                </div>
+                <span class="text-xs font-bold text-white uppercase tracking-widest">Accounts</span>
+            </button>
+
+            <button onclick="goTo('locker.html')" class="glass-card rounded-3xl p-5 flex flex-col items-center justify-center text-center gap-3 active:scale-[0.98] transition-all hover:bg-white/5">
+                <div class="w-12 h-12 rounded-full bg-yellow-500/10 flex items-center justify-center border border-yellow-500/20">
+                    <iconify-icon icon="lucide:lock" class="text-xl text-yellow-400"></iconify-icon>
+                </div>
+                <span class="text-xs font-bold text-white uppercase tracking-widest">Lockers</span>
+            </button>
+            
+            <button onclick="goTo('loan-application.html')" class="glass-card rounded-3xl p-5 flex flex-col items-center justify-center text-center gap-3 active:scale-[0.98] transition-all hover:bg-white/5">
+                <div class="w-12 h-12 rounded-full bg-purple-500/10 flex items-center justify-center border border-purple-500/20">
+                    <iconify-icon icon="lucide:landmark" class="text-xl text-purple-400"></iconify-icon>
+                </div>
+                <span class="text-xs font-bold text-white uppercase tracking-widest">Loans</span>
+            </button>
+
+            <button onclick="goTo('rewards.html')" class="glass-card rounded-3xl p-5 flex flex-col items-center justify-center text-center gap-3 active:scale-[0.98] transition-all hover:bg-white/5">
+                <div class="w-12 h-12 rounded-full bg-teal-500/10 flex items-center justify-center border border-teal-500/20">
+                    <iconify-icon icon="lucide:gift" class="text-xl text-teal-400"></iconify-icon>
+                </div>
+                <span class="text-xs font-bold text-white uppercase tracking-widest">Rewards</span>
+            </button>
+            
+            <button onclick="goTo('settings.html')" class="glass-card rounded-3xl p-5 flex flex-col items-center justify-center text-center gap-3 active:scale-[0.98] transition-all hover:bg-white/5">
+                <div class="w-12 h-12 rounded-full bg-gray-500/10 flex items-center justify-center border border-gray-500/20">
+                    <iconify-icon icon="lucide:settings" class="text-xl text-gray-400"></iconify-icon>
+                </div>
+                <span class="text-xs font-bold text-white uppercase tracking-widest">Settings</span>
+            </button>
+
+            <button onclick="goTo('customer-details.html')" class="glass-card rounded-3xl p-5 flex flex-col items-center justify-center text-center gap-3 active:scale-[0.98] transition-all hover:bg-white/5">
+                <div class="w-12 h-12 rounded-full bg-red-500/10 flex items-center justify-center border border-red-500/20">
+                    <iconify-icon icon="lucide:shield-check" class="text-xl text-red-400"></iconify-icon>
+                </div>
+                <span class="text-xs font-bold text-white uppercase tracking-widest">Security</span>
+            </button>
+
+        </div>
+
+        <!-- Logout -->
+        <button onclick="showToast('Logging out...'); setTimeout(() => goTo('index.html'), 1500);" class="w-full h-14 rounded-2xl bg-red-500/10 border border-red-500/20 flex items-center justify-center gap-2 text-sm font-bold text-red-400 uppercase tracking-widest mt-8 active:scale-[0.98] transition-all hover:bg-red-500/20">
+            <iconify-icon icon="lucide:log-out"></iconify-icon>
+            Log Out
+        </button>
+
+    </main>
+
+    <!-- Bottom Navigation Reusable Component -->
+    <nav class="fixed bottom-0 left-0 right-0 h-[84px] bg-[#080C10]/95 backdrop-blur-[24px] border-t border-white/5 px-6 flex items-center justify-between pb-[24px] z-50">
+        <a href="dashboard.html" class="flex flex-col items-center gap-1 transition-colors duration-[250ms] text-gray-500 hover:text-white" data-nav="home">
+            <iconify-icon icon="lucide:layout-dashboard" class="text-xl"></iconify-icon>
+            <span class="text-[10px] font-bold">Home</span>
+        </a>
+        <a href="investments.html" class="flex flex-col items-center gap-1 transition-colors duration-[250ms] text-gray-500 hover:text-white" data-nav="invest">
+            <iconify-icon icon="lucide:line-chart" class="text-xl"></iconify-icon>
+            <span class="text-[10px] font-bold">Invest</span>
+        </a>
+        <div class="relative -top-6">
+            <button onclick="goTo('ai-companion.html')" class="w-[68px] h-[68px] rounded-full bg-gradient-to-br from-[#14B8A6] to-[#0D9488] shadow-[0_0_40px_rgba(20,184,166,0.45)] flex items-center justify-center border-[6px] border-[#080C10] transition-transform active:scale-95">
+                <iconify-icon icon="lucide:sparkles" class="text-2xl text-white"></iconify-icon>
+            </button>
+        </div>
+        <a href="payments.html" class="flex flex-col items-center gap-1 transition-colors duration-[250ms] text-gray-500 hover:text-white" data-nav="pay">
+            <iconify-icon icon="lucide:send" class="text-xl"></iconify-icon>
+            <span class="text-[10px] font-bold">Pay</span>
+        </a>
+        <a href="menu.html" class="flex flex-col items-center gap-1 transition-colors duration-[250ms] text-gray-500 hover:text-white" data-nav="menu">
+            <iconify-icon icon="lucide:settings-2" class="text-xl"></iconify-icon>
+            <span class="text-[10px] font-bold">Menu</span>
+        </a>
+    </nav>
+    <script>
+        // Set dynamic title
+        // document.getElementById('page-title') && (document.getElementById('page-title').innerText = 'Menu');
+        
+        // Highlight active navigation tab
+        if (typeof setActiveNav === 'function') {
+            setActiveNav('menu');
+        }
+    </script>
+</body>
+</html>

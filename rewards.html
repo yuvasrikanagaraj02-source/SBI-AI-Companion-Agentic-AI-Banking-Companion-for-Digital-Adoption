@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SBI AI Companion - Rewards</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://code.iconify.design/iconify-icon/1.0.7/iconify-icon.min.js"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <script src="navigation.js"></script>
+    <style>
+        @import url('https://fonts.cdnfonts.com/css/satoshi');
+        
+        body {
+            font-family: 'Plus Jakarta Sans', 'Satoshi', sans-serif;
+            background-color: #080C10;
+            color: #FFFFFF;
+        }
+
+        .glass-card {
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            backdrop-filter: blur(10px);
+        }
+
+        .teal-gradient-text {
+            background: linear-gradient(135deg, #2DD4BF 0%, #0D9488 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .teal-btn {
+            background: linear-gradient(135deg, #14B8A6 0%, #0D9488 100%);
+        }
+
+        ::-webkit-scrollbar {
+            display: none;
+        }
+
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+
+        .reward-badge-glow {
+            filter: drop-shadow(0 0 8px rgba(20, 184, 166, 0.4));
+        }
+        
+        .active-tab-indicator {
+            position: absolute;
+            bottom: -2px;
+            left: 0;
+            right: 0;
+            height: 2px;
+            background: linear-gradient(90deg, #14B8A6, #0D9488);
+            border-radius: 99px;
+        }
+    </style>
+    <script src="theme.js"></script>
+</head>
+<body>
+    <div class="w-full h-screen flex flex-col bg-[#080C10]">
+        
+        <!-- Reusable Dashboard Header -->
+        <header class="shrink-0 pt-14 px-6 pb-4 flex items-center justify-between bg-[#080C10]">
+            <div class="flex items-center gap-3 cursor-pointer" onclick="goTo('profile.html')">
+                <div class="relative">
+                    <img src="https://api.dicebear.com/7.x/avataaars/svg?seed=Priya&backgroundColor=b6e3f4" alt="Priya" class="w-10 h-10 rounded-full border-2 border-teal-500/30">
+                    <div class="absolute bottom-0 right-0 w-2.5 h-2.5 bg-green-500 border-2 border-[#080C10] rounded-full shadow-[0_0_8px_#14B8A6]"></div>
+                </div>
+                <div>
+                    <h1 class="text-sm font-medium text-gray-400">Hello Priya 👋</h1>
+                    <p class="text-base font-bold text-white tracking-tight">Digital Success: <span class="text-teal-400">82/100</span></p>
+                </div>
+            </div>
+            <div class="flex items-center gap-4">
+                <button onclick="goTo('global-search.html')" class="w-11 h-11 flex items-center justify-center rounded-full bg-white/[0.03] border border-white/[0.08] backdrop-blur-[10px] active:scale-95 transition-all">
+                    <iconify-icon icon="lucide:search" class="text-xl text-white"></iconify-icon>
+                </button>
+                <div class="relative">
+                    <button onclick="goTo('notifications.html')" class="w-11 h-11 flex items-center justify-center rounded-full bg-white/[0.03] border border-white/[0.08] backdrop-blur-[10px] active:scale-95 transition-all">
+                        <iconify-icon icon="lucide:bell" class="text-xl text-white"></iconify-icon>
+                    </button>
+                    <span class="absolute top-2.5 right-2.5 w-2 h-2 bg-red-500 rounded-full border border-[#080C10]"></span>
+                </div>
+            </div>
+        </header>
+        
+        <!-- Main Scrollable Content -->
+        <main class="flex-1 overflow-y-auto px-6 space-y-6 pb-32 pt-2">
+            
+            <!-- Rewards Summary Section -->
+            <section class="grid grid-cols-2 gap-3">
+                <div class="glass-card rounded-2xl p-4 flex flex-col justify-between h-32 relative overflow-hidden">
+                    <div class="absolute -right-4 -top-4 w-16 h-16 bg-teal-500/10 blur-2xl rounded-full"></div>
+                    <div class="flex items-center gap-2">
+                        <iconify-icon icon="lucide:award" class="text-teal-400 text-lg"></iconify-icon>
+                        <span class="text-[10px] font-bold text-gray-400 uppercase tracking-widest">Total XP</span>
+                    </div>
+                    <div>
+                        <p class="text-2xl font-extrabold text-white">1,250</p>
+                        <p class="text-[10px] text-teal-400 font-bold">+250 this week</p>
+                    </div>
+                </div>
+                <div class="glass-card rounded-2xl p-4 flex flex-col justify-between h-32 relative overflow-hidden">
+                    <div class="absolute -right-4 -top-4 w-16 h-16 bg-yellow-500/10 blur-2xl rounded-full"></div>
+                    <div class="flex items-center gap-2">
+                        <iconify-icon icon="lucide:coins" class="text-yellow-400 text-lg"></iconify-icon>
+                        <span class="text-[10px] font-bold text-gray-400 uppercase tracking-widest">SBI Coins</span>
+                    </div>
+                    <div>
+                        <p class="text-2xl font-extrabold text-white">4,800</p>
+                        <p class="text-[10px] text-yellow-400 font-bold">≈ ₹48.00 Value</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Daily Streak Counter -->
+            <div class="glass-card rounded-2xl p-4 flex items-center justify-between border-teal-500/20 bg-teal-500/5">
+                <div class="flex items-center gap-4">
+                    <div class="w-12 h-12 rounded-full bg-gradient-to-tr from-orange-500 to-yellow-400 flex items-center justify-center shadow-lg shadow-orange-500/20">
+                        <iconify-icon icon="lucide:flame" class="text-2xl text-white"></iconify-icon>
+                    </div>
+                    <div>
+                        <h3 class="text-sm font-bold text-white">12 Day Streak!</h3>
+                        <p class="text-[11px] text-gray-400">Next reward in 2 days</p>
+                    </div>
+                </div>
+                <div class="flex gap-1">
+                    <div class="w-1.5 h-6 bg-teal-500 rounded-full"></div>
+                    <div class="w-1.5 h-6 bg-teal-500 rounded-full"></div>
+                    <div class="w-1.5 h-6 bg-teal-500 rounded-full"></div>
+                    <div class="w-1.5 h-6 bg-white/10 rounded-full"></div>
+                    <div class="w-1.5 h-6 bg-white/10 rounded-full"></div>
+                </div>
+            </div>
+
+            <!-- Tabs Section -->
+            <div class="flex items-center gap-6 border-b border-white/5 px-2">
+                <button class="pb-3 text-xs font-bold text-teal-400 relative">
+                    Achievements
+                    <div class="active-tab-indicator"></div>
+                </button>
+                <button onclick="goTo('rewards-leaderboard.html')" class="pb-3 text-xs font-bold text-gray-500 active:scale-95 transition-all">Leaderboard</button>
+                <button onclick="goTo('rewards-store.html')" class="pb-3 text-xs font-bold text-gray-500 active:scale-95 transition-all">Store</button>
+            </div>
+
+            <!-- Badges Earned (Horizontal Scroll) -->
+            <section class="space-y-4">
+                <div class="flex items-center justify-between">
+                    <h2 class="text-xs font-bold text-white uppercase tracking-wider">Your Badges</h2>
+                    <span class="text-[10px] font-bold text-teal-400">8 / 24</span>
+                </div>
+                <div class="flex gap-4 overflow-x-auto no-scrollbar pb-2">
+                    <div class="shrink-0 flex flex-col items-center gap-2 cursor-pointer active:scale-95 transition-all" onclick="goTo('badge-details.html')">
+                        <div class="w-16 h-16 rounded-full glass-card flex items-center justify-center reward-badge-glow border-teal-500/40">
+                            <iconify-icon icon="lucide:shield-check" class="text-3xl text-teal-400"></iconify-icon>
+                        </div>
+                        <span class="text-[10px] font-bold text-white">Security Pro</span>
+                    </div>
+                    <div class="shrink-0 flex flex-col items-center gap-2 cursor-pointer active:scale-95 transition-all" onclick="goTo('badge-details.html')">
+                        <div class="w-16 h-16 rounded-full glass-card flex items-center justify-center reward-badge-glow border-indigo-500/40">
+                            <iconify-icon icon="lucide:trending-up" class="text-3xl text-indigo-400"></iconify-icon>
+                        </div>
+                        <span class="text-[10px] font-bold text-white">SIP Master</span>
+                    </div>
+                    <div class="shrink-0 flex flex-col items-center gap-2 cursor-pointer active:scale-95 transition-all" onclick="goTo('badge-details.html')">
+                        <div class="w-16 h-16 rounded-full glass-card flex items-center justify-center reward-badge-glow border-yellow-500/40">
+                            <iconify-icon icon="lucide:zap" class="text-3xl text-yellow-400"></iconify-icon>
+                        </div>
+                        <span class="text-[10px] font-bold text-white">UPI Flash</span>
+                    </div>
+                    <div class="shrink-0 flex flex-col items-center gap-2 opacity-30 grayscale cursor-pointer active:scale-95 transition-all" onclick="goTo('badge-preview.html')">
+                        <div class="w-16 h-16 rounded-full glass-card flex items-center justify-center border-white/10">
+                            <iconify-icon icon="lucide:umbrella" class="text-3xl text-gray-400"></iconify-icon>
+                        </div>
+                        <span class="text-[10px] font-bold text-white">Insured</span>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Achievements Grid -->
+            <section class="space-y-4">
+                <h2 class="text-xs font-bold text-white uppercase tracking-wider">Active Missions</h2>
+                <div class="space-y-3">
+                    <!-- Achievement Card 1 -->
+                    <div class="glass-card rounded-2xl p-4 space-y-3">
+                        <div class="flex items-center justify-between">
+                            <div class="flex items-center gap-3">
+                                <div class="w-10 h-10 rounded-xl bg-teal-500/10 flex items-center justify-center">
+                                    <iconify-icon icon="lucide:target" class="text-teal-400 text-xl"></iconify-icon>
+                                </div>
+                                <div>
+                                    <h4 class="text-[13px] font-bold text-white">SIP Pioneer</h4>
+                                    <p class="text-[11px] text-gray-500">Start your first SIP of min ₹1,000</p>
+                                </div>
+                            </div>
+                            <div class="text-right">
+                                <span class="text-[11px] font-bold text-teal-400">+500 XP</span>
+                            </div>
+                        </div>
+                        <div class="w-full bg-white/5 h-1.5 rounded-full overflow-hidden">
+                            <div class="w-0 bg-teal-500 h-full rounded-full"></div>
+                        </div>
+                        <div class="flex justify-between items-center pt-1">
+                            <span class="text-[10px] font-bold text-gray-500">0 / 1 Completed</span>
+                            <a href="investments.html" id="achieve-sip-link" class="text-[11px] font-bold text-teal-400">Go to Invest</a>
+                        </div>
+                    </div>
+
+                    <!-- Achievement Card 2 -->
+                    <div class="glass-card rounded-2xl p-4 space-y-3">
+                        <div class="flex items-center justify-between">
+                            <div class="flex items-center gap-3">
+                                <div class="w-10 h-10 rounded-xl bg-orange-500/10 flex items-center justify-center">
+                                    <iconify-icon icon="lucide:user-check" class="text-orange-400 text-xl"></iconify-icon>
+                                </div>
+                                <div>
+                                    <h4 class="text-[13px] font-bold text-white">Data Sovereign</h4>
+                                    <p class="text-[11px] text-gray-500">Complete Full KYC verification</p>
+                                </div>
+                            </div>
+                            <div class="text-right">
+                                <span class="text-[11px] font-bold text-orange-400">+300 XP</span>
+                            </div>
+                        </div>
+                        <div class="w-full bg-white/5 h-1.5 rounded-full overflow-hidden">
+                            <div class="w-3/4 bg-orange-500 h-full rounded-full"></div>
+                        </div>
+                        <div class="flex justify-between items-center pt-1">
+                            <span class="text-[10px] font-bold text-gray-500">75% Progress</span>
+                            <a href="kyc.html" id="achieve-kyc-link" class="text-[11px] font-bold text-orange-400">Resume KYC</a>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Reward Store -->
+            <section class="space-y-4">
+                <div class="flex items-center justify-between">
+                    <h2 class="text-xs font-bold text-white uppercase tracking-wider">Reward Store</h2>
+                    <a href="rewards-store.html" id="view-all-store" class="text-[10px] font-bold text-teal-400">All Items</a>
+                </div>
+                <div class="grid grid-cols-2 gap-4">
+                    <div class="glass-card rounded-2xl p-4 flex flex-col items-center text-center gap-3">
+                        <div class="w-12 h-12 bg-indigo-500/20 rounded-2xl flex items-center justify-center">
+                            <iconify-icon icon="lucide:ticket" class="text-2xl text-indigo-400"></iconify-icon>
+                        </div>
+                        <div>
+                            <p class="text-[11px] font-bold text-white">₹500 Amazon Voucher</p>
+                            <p class="text-[10px] text-gray-500 font-medium">50,000 Coins</p>
+                        </div>
+                        <button id="redeem-amazon-btn" disabled class="w-full py-2 rounded-xl bg-white/5 border border-white/10 text-[10px] font-bold text-white opacity-50 cursor-not-allowed">Insufficient Coins</button>
+                    </div>
+                    <div class="glass-card rounded-2xl p-4 flex flex-col items-center text-center gap-3">
+                        <div class="w-12 h-12 bg-green-500/20 rounded-2xl flex items-center justify-center">
+                            <iconify-icon icon="lucide:percent" class="text-2xl text-green-400"></iconify-icon>
+                        </div>
+                        <div>
+                            <p class="text-[11px] font-bold text-white">0.25% FD Rate Boost</p>
+                            <p class="text-[10px] text-gray-500 font-medium">2,500 Coins</p>
+                        </div>
+                        <button onclick="goTo('reward-redemption.html')" id="redeem-fd-btn" class="w-full py-2 rounded-xl teal-btn text-[10px] font-bold text-white shadow-lg shadow-teal-500/20 active:scale-95 transition-all">Redeem Now</button>
+                    </div>
+                </div>
+            </section>
+            
+        </main>
+
+        <!-- Fixed Bottom Navigation -->
+        <nav class="fixed bottom-0 left-0 right-0 h-[84px] bg-[#080C10]/95 backdrop-blur-[24px] border-t border-white/5 px-6 flex items-center justify-between pb-[24px] z-50">
+            <a href="dashboard.html" class="flex flex-col items-center gap-1 transition-colors duration-[250ms] text-gray-500 hover:text-white" data-nav="home">
+                <iconify-icon icon="lucide:layout-dashboard" class="text-xl"></iconify-icon>
+                <span class="text-[10px] font-bold">Home</span>
+            </a>
+            <a href="investments.html" class="flex flex-col items-center gap-1 transition-colors duration-[250ms] text-gray-500 hover:text-white" data-nav="invest">
+                <iconify-icon icon="lucide:line-chart" class="text-xl"></iconify-icon>
+                <span class="text-[10px] font-bold">Invest</span>
+            </a>
+            <div class="relative -top-6">
+                <button onclick="goTo('ai-companion.html')" class="w-[68px] h-[68px] rounded-full bg-gradient-to-br from-[#14B8A6] to-[#0D9488] shadow-[0_0_40px_rgba(20,184,166,0.45)] flex items-center justify-center border-[6px] border-[#080C10] transition-transform active:scale-95">
+                    <iconify-icon icon="lucide:sparkles" class="text-2xl text-white"></iconify-icon>
+                </button>
+            </div>
+            <a href="payments.html" class="flex flex-col items-center gap-1 transition-colors duration-[250ms] text-gray-500 hover:text-white" data-nav="pay">
+                <iconify-icon icon="lucide:send" class="text-xl"></iconify-icon>
+                <span class="text-[10px] font-bold">Pay</span>
+            </a>
+            <a href="menu.html" class="flex flex-col items-center gap-1 transition-colors duration-[250ms] text-gray-500 hover:text-white" data-nav="menu">
+                <iconify-icon icon="lucide:settings-2" class="text-xl"></iconify-icon>
+                <span class="text-[10px] font-bold">Menu</span>
+            </a>
+        </nav>
+
+    </div>
+</body>
+</html>

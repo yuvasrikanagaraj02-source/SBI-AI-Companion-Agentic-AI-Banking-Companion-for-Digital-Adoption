@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SBI AI Companion - Login</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://code.iconify.design/iconify-icon/1.0.7/iconify-icon.min.js"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <script src="navigation.js"></script>
+    <style>
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background-color: #0F1419;
+            color: #FFFFFF;
+        }
+        .glass-panel {
+            background: rgba(255, 255, 255, 0.03);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+        }
+        .teal-gradient {
+            background: linear-gradient(135deg, #1DB884 0%, #16A375 100%);
+        }
+        .input-focus-effect:focus-within {
+            border-color: #1DB884;
+            box-shadow: 0 0 0 1px #1DB884;
+        }
+        .role-tab-active {
+            color: #1DB884;
+            position: relative;
+        }
+        .role-tab-active::after {
+            content: '';
+            position: absolute;
+            bottom: -8px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 4px;
+            height: 4px;
+            background: #1DB884;
+            border-radius: 50%;
+        }
+    </style>
+    <script src="theme.js"></script>
+</head>
+<body>
+    <!-- Root Container (Mobile viewport 375x812 scale) -->
+    <div class="w-full min-h-screen flex flex-col bg-[#0F1419] overflow-hidden">
+        
+        <!-- Header Section -->
+        <header class="shrink-0 pt-14 px-8 pb-8 flex flex-col items-center">
+            <div class="flex items-center space-x-2 mb-3">
+                <div class="w-10 h-10 bg-white rounded-full flex items-center justify-center">
+                    <iconify-icon icon="logos:sbi" class="text-2xl"></iconify-icon>
+                </div>
+                <div class="h-6 w-[1px] bg-gray-700"></div>
+                <div class="flex flex-col">
+                    <span class="text-sm font-bold tracking-tight text-white/90">AI Companion</span>
+                </div>
+            </div>
+            <h1 id="login-heading" class="text-2xl font-extrabold text-center tracking-tight text-white">
+                Customer Login
+            </h1>
+            <p class="text-xs text-gray-400 mt-1 font-medium">Your Intelligent Banking Partner</p>
+        </header>
+
+        <!-- Main Content -->
+        <main class="flex-1 px-8 flex flex-col">
+            
+            <!-- Role Selection -->
+            <div class="flex justify-between items-center mb-10 px-4">
+                <button class="role-tab-active text-sm font-semibold transition-all" id="role-customer">Customer</button>
+                <button class="text-gray-500 text-sm font-semibold hover:text-gray-300 transition-all" id="role-rm">RM</button>
+                <button class="text-gray-500 text-sm font-semibold hover:text-gray-300 transition-all" id="role-admin">Admin</button>
+            </div>
+
+            <!-- Login Tabs -->
+            <div class="flex space-x-6 mb-8 border-b border-white/5">
+                <button class="pb-3 text-sm font-bold border-b-2 border-teal-500 text-white" id="tab-password">Password</button>
+                <button class="pb-3 text-sm font-medium text-gray-500" id="tab-otp">Login with OTP</button>
+            </div>
+
+            <!-- Auth Form -->
+            <form class="space-y-5" onsubmit="event.preventDefault();">
+                <!-- Username/CIF -->
+                <!-- Username / CIF -->
+                <div class="space-y-2" id="username-container">
+                    <label id="username-label" class="text-xs font-semibold text-gray-400 ml-1 uppercase tracking-wider">Username / CIF</label>
+                    <div class="glass-panel input-focus-effect rounded-2xl flex items-center px-4 h-14 transition-all">
+                        <iconify-icon id="username-icon" icon="lucide:user" class="text-gray-500 text-xl mr-3"></iconify-icon>
+                        <input id="username-input" type="text" placeholder="Enter your CIF number" class="bg-transparent border-none outline-none w-full text-sm font-medium placeholder:text-gray-600">
+                    </div>
+                </div>
+
+                <!-- Password -->
+                <div class="space-y-2" id="password-container">
+                    <label class="text-xs font-semibold text-gray-400 ml-1 uppercase tracking-wider">Password</label>
+                    <div class="glass-panel input-focus-effect rounded-2xl flex items-center px-4 h-14 transition-all">
+                        <iconify-icon icon="lucide:lock" class="text-gray-500 text-xl mr-3"></iconify-icon>
+                        <input type="password" placeholder="••••••••" class="bg-transparent border-none outline-none w-full text-sm font-medium placeholder:text-gray-600">
+                        <button type="button" class="ml-2 text-gray-500 hover:text-teal-500 transition-colors">
+                            <iconify-icon icon="lucide:eye-off" class="text-xl"></iconify-icon>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Forgot Password -->
+                <div class="flex justify-end">
+                    <a href="forgot-password.html" id="forgot-password-link" class="text-xs font-semibold text-teal-500 hover:text-teal-400 transition-colors">Forgot Password?</a>
+                </div>
+
+                <!-- Login Button -->
+                <button id="login-cta-btn" class="w-full h-14 rounded-2xl teal-gradient shadow-lg shadow-teal-900/20 text-white font-bold text-base flex items-center justify-center space-x-2 active:scale-[0.98] transition-all mt-4">
+                    <span id="login-btn-text">Login Securely</span>
+                    <iconify-icon icon="lucide:chevron-right"></iconify-icon>
+                </button>
+            </form>
+
+            <!-- Face ID Demo Section -->
+            <div class="mt-10 flex flex-col items-center">
+                <p class="text-xs font-medium text-gray-500 mb-4">Quick Login with Biometrics</p>
+                <button id="face-id-btn" class="w-16 h-16 rounded-full glass-panel flex items-center justify-center hover:bg-white/10 active:scale-90 transition-all border-none">
+                    <iconify-icon icon="lucide:scan-face" class="text-3xl text-teal-500"></iconify-icon>
+                </button>
+                <span class="text-[10px] text-gray-600 mt-2 font-bold uppercase tracking-[2px]">Face ID</span>
+            </div>
+
+            <!-- Settings / Config -->
+            <div class="mt-auto pt-10 grid grid-cols-2 gap-4 pb-8">
+                <div class="glass-panel rounded-xl h-12 flex items-center justify-between px-4">
+                    <iconify-icon icon="lucide:languages" class="text-gray-400"></iconify-icon>
+                    <select onchange="showToast('Language changed to ' + this.value)" class="bg-transparent text-[11px] font-bold outline-none text-gray-300 w-full ml-2">
+                        <option>English</option>
+                        <option>Hindi</option>
+                        <option>Marathi</option>
+                    </select>
+                </div>
+                <div onclick="showToast('Theme preference updated');" class="glass-panel rounded-xl h-12 flex items-center justify-center px-4 space-x-3 cursor-pointer active:scale-95 transition-transform">
+                    <iconify-icon icon="lucide:sun" class="text-gray-500 text-sm"></iconify-icon>
+                    <div class="w-8 h-4 bg-teal-500/20 rounded-full relative p-0.5">
+                        <div class="w-3 h-3 bg-teal-500 rounded-full absolute right-0.5"></div>
+                    </div>
+                    <iconify-icon icon="lucide:moon" class="text-teal-500 text-sm"></iconify-icon>
+                </div>
+            </div>
+        </main>
+
+        <!-- Footer -->
+        <footer class="shrink-0 pb-[34px] px-8 flex flex-col items-center">
+            <div class="flex items-center space-x-4 text-[11px] font-semibold text-gray-500 mb-4">
+                <a href="privacy.html" id="footer-privacy-link">Privacy Policy</a>
+                <span class="w-1 h-1 bg-gray-700 rounded-full"></span>
+                <a href="terms.html" id="footer-terms-link">T&C</a>
+                <span class="w-1 h-1 bg-gray-700 rounded-full"></span>
+                <a href="support.html" id="footer-support-link">Support</a>
+            </div>
+            <p class="text-[10px] text-gray-700 text-center font-medium">
+                Official Digital Banking Platform of SBI<br>
+                © 2026 State Bank of India. All rights reserved.
+            </p>
+        </footer>
+
+    </div>
+
+    <!-- Simple Interactivity Script for Demo -->
+    <script>
+        // State
+        let currentRole = 'role-customer';
+        let currentMode = 'tab-password';
+
+        // Elements
+        const heading = document.getElementById('login-heading');
+        const usernameLabel = document.getElementById('username-label');
+        const usernameInput = document.getElementById('username-input');
+        const usernameIcon = document.getElementById('username-icon');
+        const passwordContainer = document.getElementById('password-container');
+        const loginBtnText = document.getElementById('login-btn-text');
+        const forgotPasswordLink = document.getElementById('forgot-password-link');
+
+        // Role configs
+        const roleConfigs = {
+            'role-customer': {
+                heading: 'Customer Login',
+                label: 'Username / CIF',
+                placeholder: 'Enter your CIF number',
+                btnText: 'Login Securely',
+                route: 'dashboard.html',
+                roleValue: 'customer'
+            },
+            'role-rm': {
+                heading: 'Relationship Manager Login',
+                label: 'Employee ID',
+                placeholder: 'Enter Employee ID',
+                btnText: 'Access RM Workspace',
+                route: 'rm-dashboard.html',
+                roleValue: 'rm'
+            },
+            'role-admin': {
+                heading: 'Administrator Login',
+                label: 'Admin ID',
+                placeholder: 'Enter Admin ID',
+                btnText: 'Access Admin Panel',
+                route: 'admin-dashboard.html',
+                roleValue: 'admin'
+            }
+        };
+
+        function updateUI() {
+            // Update Role Specifics
+            const config = roleConfigs[currentRole];
+            heading.innerText = config.heading;
+            
+            if (currentMode === 'tab-password') {
+                usernameLabel.innerText = config.label;
+                usernameInput.placeholder = config.placeholder;
+                usernameIcon.setAttribute('icon', 'lucide:user');
+                passwordContainer.style.display = 'block';
+                forgotPasswordLink.style.display = 'inline';
+                loginBtnText.innerText = config.btnText;
+            } else {
+                usernameLabel.innerText = 'Mobile Number';
+                usernameInput.placeholder = 'Enter Mobile Number';
+                usernameIcon.setAttribute('icon', 'lucide:phone');
+                passwordContainer.style.display = 'none';
+                forgotPasswordLink.style.display = 'none';
+                loginBtnText.innerText = 'Verify OTP';
+            }
+        }
+
+        // Tab switching logic for Role Selection
+        const roles = ['role-customer', 'role-rm', 'role-admin'];
+        roles.forEach(roleId => {
+            document.getElementById(roleId).addEventListener('click', function() {
+                roles.forEach(r => document.getElementById(r).classList.remove('role-tab-active', 'text-white'));
+                roles.forEach(r => document.getElementById(r).classList.add('text-gray-500'));
+                
+                this.classList.add('role-tab-active', 'text-white');
+                this.classList.remove('text-gray-500');
+
+                currentRole = roleId;
+                updateUI();
+            });
+        });
+
+        // Tab switching logic for Password/OTP
+        const loginTabs = ['tab-password', 'tab-otp'];
+        loginTabs.forEach(tabId => {
+            document.getElementById(tabId).addEventListener('click', function() {
+                loginTabs.forEach(t => {
+                    const el = document.getElementById(t);
+                    el.classList.remove('border-b-2', 'border-teal-500', 'text-white');
+                    el.classList.add('text-gray-500', 'font-medium');
+                });
+                this.classList.add('border-b-2', 'border-teal-500', 'text-white');
+                this.classList.remove('text-gray-500', 'font-medium');
+                this.classList.add('font-bold');
+
+                currentMode = tabId;
+                updateUI();
+            });
+        });
+
+        // Mock Login Interaction
+        document.getElementById('login-cta-btn').addEventListener('click', function() {
+            const btn = this;
+            const originalContent = btn.innerHTML;
+            btn.innerHTML = `<iconify-icon icon="lucide:loader-2" class="animate-spin text-xl"></iconify-icon><span>Authenticating...</span>`;
+            btn.disabled = true;
+            btn.style.opacity = '0.8';
+
+            setTimeout(() => {
+                const config = roleConfigs[currentRole];
+                if (typeof setActiveRole === 'function') setActiveRole(config.roleValue);
+                else localStorage.setItem('selectedRole', config.roleValue);
+                window.location.href = config.route;
+            }, 1000);
+        });
+
+        // Face ID Demo
+        document.getElementById('face-id-btn').addEventListener('click', function() {
+            this.classList.add('scale-95');
+            const icon = this.querySelector('iconify-icon');
+            icon.setAttribute('icon', 'lucide:refresh-cw');
+            icon.classList.add('animate-spin');
+            
+            setTimeout(() => {
+                icon.setAttribute('icon', 'lucide:check-circle-2');
+                icon.classList.remove('animate-spin');
+                icon.classList.add('text-green-500');
+                setTimeout(() => {
+                    const config = roleConfigs[currentRole];
+                    if (typeof setActiveRole === 'function') setActiveRole(config.roleValue);
+                    else localStorage.setItem('selectedRole', config.roleValue);
+                    window.location.href = config.route;
+                }, 800);
+            }, 1200);
+        });
+
+        // Initialize UI on load
+        updateUI();
+    </script>
+</body>
+</html>

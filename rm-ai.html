@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SBI RM AI Companion</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://code.iconify.design/iconify-icon/1.0.7/iconify-icon.min.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <script src="navigation.js"></script>
+    <style>
+        @import url('https://fonts.cdnfonts.com/css/satoshi');
+        body { font-family: 'Plus Jakarta Sans', 'Satoshi', sans-serif; background-color: #080C10; color: #FFFFFF; }
+        .glass-card { background: rgba(255, 255, 255, 0.03); border: 1px solid rgba(255, 255, 255, 0.08); backdrop-filter: blur(10px); }
+        .teal-gradient { background: linear-gradient(135deg, #14B8A6 0%, #0D9488 100%); }
+        .pulse-ring { animation: pulse-ring 2s cubic-bezier(0.4, 0, 0.6, 1) infinite; }
+        @keyframes pulse-ring {
+            0% { box-shadow: 0 0 0 0 rgba(20, 184, 166, 0.4); }
+            70% { box-shadow: 0 0 0 20px rgba(20, 184, 166, 0); }
+            100% { box-shadow: 0 0 0 0 rgba(20, 184, 166, 0); }
+        }
+        /* Hide scrollbar */
+        .no-scrollbar::-webkit-scrollbar { display: none; }
+        .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+        
+        /* Typing animation */
+        .typing-dot {
+            animation: typing 1.4s infinite ease-in-out both;
+            fill: #14B8A6;
+        }
+        .typing-dot:nth-child(1) { animation-delay: -0.32s; }
+        .typing-dot:nth-child(2) { animation-delay: -0.16s; }
+        @keyframes typing {
+
+        @keyframes pulse {
+            0% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(20, 184, 166, 0.7); }
+            70% { transform: scale(1); box-shadow: 0 0 0 10px rgba(20, 184, 166, 0); }
+            100% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(20, 184, 166, 0); }
+        }
+    </style>
+    <script src="theme.js"></script>
+</head>
+<body class="w-full h-screen flex flex-col bg-[#080C10]">
+    
+    <!-- Header -->
+    <header class="shrink-0 pt-14 px-6 pb-4 flex items-center gap-4 bg-[#080C10] border-b border-white/5 relative z-20">
+        <button onclick="window.history.back()" class="w-10 h-10 flex items-center justify-center rounded-full glass-card active:scale-95 transition-all">
+            <iconify-icon icon="lucide:arrow-left" class="text-xl text-white"></iconify-icon>
+        </button>
+        <div class="flex-1 flex items-center gap-3">
+            <div class="w-10 h-10 rounded-full teal-gradient flex items-center justify-center">
+                <iconify-icon icon="lucide:sparkles" class="text-xl text-white"></iconify-icon>
+            </div>
+            <div>
+                <h1 class="text-sm font-bold text-white tracking-tight leading-none mb-1">AI Assistant</h1>
+                <p class="text-[10px] text-teal-400 font-bold uppercase tracking-widest">Online</p>
+            </div>
+        </div>
+        <button onclick="showToast('AI Settings')" class="w-10 h-10 flex items-center justify-center rounded-full glass-card active:scale-95 transition-all">
+            <iconify-icon icon="lucide:more-vertical" class="text-xl text-white"></iconify-icon>
+        </button>
+    </header>
+
+    <!-- Chat Area -->
+    <main id="chat-container" class="flex-1 overflow-y-auto px-6 py-6 space-y-6">
+        
+        <!-- Welcome Message -->
+        <div class="flex gap-3 max-w-[85%]">
+            <div class="w-8 h-8 rounded-full teal-gradient flex flex-shrink-0 items-center justify-center mt-1">
+                <iconify-icon icon="lucide:sparkles" class="text-sm text-white"></iconify-icon>
+            </div>
+            <div class="glass-card rounded-2xl rounded-tl-sm p-4 text-sm text-gray-200 leading-relaxed shadow-lg">
+                Hello Priya! 👋 I'm your SBI AI Companion. I can help you with:
+                <ul class="mt-3 space-y-2 text-xs text-gray-400 font-medium">
+                    <li class="flex items-center gap-2"><iconify-icon icon="lucide:check-circle" class="text-teal-400"></iconify-icon> Account & Balance queries</li>
+                    <li class="flex items-center gap-2"><iconify-icon icon="lucide:check-circle" class="text-teal-400"></iconify-icon> Bill payments & transfers</li>
+                    <li class="flex items-center gap-2"><iconify-icon icon="lucide:check-circle" class="text-teal-400"></iconify-icon> Smart investment advice</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- Sample Insight -->
+        <div class="flex gap-3 max-w-[85%]">
+            <div class="w-8 h-8 rounded-full teal-gradient flex flex-shrink-0 items-center justify-center mt-1">
+                <iconify-icon icon="lucide:sparkles" class="text-sm text-white"></iconify-icon>
+            </div>
+            <div class="glass-card rounded-2xl rounded-tl-sm p-4 shadow-lg border-teal-500/20">
+                <div class="flex items-center gap-2 mb-2">
+                    <iconify-icon icon="lucide:alert-circle" class="text-teal-400 text-sm"></iconify-icon>
+                    <span class="text-[10px] font-bold uppercase tracking-widest text-teal-400">Action Required</span>
+                </div>
+                <p class="text-sm text-gray-200 leading-relaxed">You have 3 pending loan approvals in your queue that require your attention today.</p>
+                <button onclick="goTo('rm-loan-approvals.html')" class="mt-3 h-8 px-4 rounded-xl teal-gradient text-[11px] font-bold text-white active:scale-95 transition-all w-full">Review Now</button>
+            </div>
+        </div>
+
+        <!-- User Message -->
+        <div class="flex gap-3 justify-end ml-auto max-w-[85%]">
+            <div class="bg-white/10 border border-white/20 rounded-2xl rounded-tr-sm p-4 text-sm text-white leading-relaxed shadow-lg">
+                Show me my upcoming meetings.
+            </div>
+            <img src="https://api.dicebear.com/7.x/avataaars/svg?seed=RahulMehta&backgroundColor=b6e3f4" alt="User" class="w-8 h-8 rounded-full border border-teal-500/30 flex-shrink-0 mt-1">
+        </div>
+
+        <!-- AI Typing Indicator (Hidden by default) -->
+        <div id="typing-indicator" class="hidden flex gap-3 max-w-[85%]">
+            <div class="w-8 h-8 rounded-full teal-gradient flex flex-shrink-0 items-center justify-center mt-1">
+                <iconify-icon icon="lucide:sparkles" class="text-sm text-white"></iconify-icon>
+            </div>
+            <div class="glass-card rounded-2xl rounded-tl-sm p-4 flex items-center justify-center h-[52px] shadow-lg">
+                <svg width="24" height="10" viewBox="0 0 24 10" xmlns="http://www.w3.org/2000/svg">
+                    <circle class="typing-dot" cx="4" cy="5" r="3" />
+                    <circle class="typing-dot" cx="12" cy="5" r="3" />
+                    <circle class="typing-dot" cx="20" cy="5" r="3" />
+                </svg>
+            </div>
+        </div>
+
+    </main>
+
+    <!-- Input Area -->
+    <div class="shrink-0 bg-[#080C10]/90 backdrop-blur-xl border-t border-white/5 pb-8 pt-4 px-4 z-20">
+        
+        <!-- Suggestions -->
+        <div class="flex gap-2 overflow-x-auto no-scrollbar mb-4">
+            <button onclick="sendSimulatedMessage('Show my top HNI clients')" class="shrink-0 px-4 py-2 rounded-xl glass-card text-[11px] font-bold text-teal-400 border-teal-500/20 hover:bg-teal-500/10 transition-all">Top HNI Clients</button>
+            <button onclick="sendSimulatedMessage('Any pending loan approvals?')" class="shrink-0 px-4 py-2 rounded-xl glass-card text-[11px] font-bold text-gray-300 hover:text-white transition-all">Pending Approvals</button>
+            <button onclick="sendSimulatedMessage('Summarize my meetings today')" class="shrink-0 px-4 py-2 rounded-xl glass-card text-[11px] font-bold text-gray-300 hover:text-white transition-all">Today's Meetings</button>
+        </div>
+
+        <!-- Input Box -->
+        <div class="flex items-center gap-3">
+            <button id="voice-btn" class="w-12 h-12 rounded-full glass-card flex items-center justify-center flex-shrink-0 transition-all active:scale-95 text-gray-400">
+                <iconify-icon icon="lucide:mic" class="text-xl"></iconify-icon>
+            </button>
+            <div class="flex-1 h-12 glass-card rounded-2xl flex items-center px-4 focus-within:border-teal-500/50 transition-all">
+                <input type="text" id="chat-input" placeholder="Ask anything..." class="bg-transparent border-none outline-none w-full text-sm font-medium text-white placeholder:text-gray-500" onkeypress="handleEnter(event)">
+            </div>
+            <button onclick="handleSend()" class="w-12 h-12 rounded-2xl teal-gradient flex items-center justify-center flex-shrink-0 shadow-lg shadow-teal-900/30 active:scale-95 transition-all text-white">
+                <iconify-icon icon="lucide:send" class="text-lg"></iconify-icon>
+            </button>
+        </div>
+    </div>
+
+    <script>
+        const chatContainer = document.getElementById('chat-container');
+        const typingIndicator = document.getElementById('typing-indicator');
+        const chatInput = document.getElementById('chat-input');
+        const voiceBtn = document.getElementById('voice-btn');
+        let isRecording = false;
+
+        // Voice button animation
+        voiceBtn.addEventListener('click', () => {
+            isRecording = !isRecording;
+            if (isRecording) {
+                voiceBtn.classList.add('pulse-ring', 'text-red-400', 'border-red-500/30');
+                voiceBtn.classList.remove('text-gray-400');
+            } else {
+                voiceBtn.classList.remove('pulse-ring', 'text-red-400', 'border-red-500/30');
+                voiceBtn.classList.add('text-gray-400');
+                showToast('Voice processing complete');
+            }
+        });
+
+        function scrollToBottom() {
+            chatContainer.scrollTop = chatContainer.scrollHeight;
+        }
+
+        function handleEnter(e) {
+            if (e.key === 'Enter' && chatInput.value.trim() !== '') {
+                sendSimulatedMessage(chatInput.value.trim());
+                chatInput.value = '';
+            }
+        }
+
+        function handleSend() {
+            if (chatInput.value.trim() !== '') {
+                sendSimulatedMessage(chatInput.value.trim());
+                chatInput.value = '';
+            }
+        }
+
+        function sendSimulatedMessage(text) {
+            // Add user message
+            const userMsg = document.createElement('div');
+            userMsg.className = 'flex gap-3 justify-end ml-auto max-w-[85%] opacity-0 transform translate-y-4 transition-all duration-300';
+            userMsg.innerHTML = \`
+                <div class="bg-white/10 border border-white/20 rounded-2xl rounded-tr-sm p-4 text-sm text-white leading-relaxed shadow-lg">
+                    \${text}
+                </div>
+                <img src="https://api.dicebear.com/7.x/avataaars/svg?seed=RahulMehta&backgroundColor=b6e3f4" alt="User" class="w-8 h-8 rounded-full border border-teal-500/30 flex-shrink-0 mt-1">
+            \`;
+            
+            chatContainer.insertBefore(userMsg, typingIndicator);
+            
+            // Trigger animation
+            setTimeout(() => {
+                userMsg.classList.remove('opacity-0', 'translate-y-4');
+                scrollToBottom();
+            }, 10);
+
+            // Show typing indicator
+            typingIndicator.classList.remove('hidden');
+            scrollToBottom();
+
+            // Simulate AI response
+            setTimeout(() => {
+                typingIndicator.classList.add('hidden');
+                
+                const aiMsg = document.createElement('div');
+                aiMsg.className = 'flex gap-3 max-w-[85%] opacity-0 transform translate-y-4 transition-all duration-300';
+                aiMsg.innerHTML = \`
+                    <div class="w-8 h-8 rounded-full teal-gradient flex flex-shrink-0 items-center justify-center mt-1 relative">
+                        <iconify-icon icon="lucide:sparkles" class="text-sm text-white"></iconify-icon>
+                        <span class="absolute -bottom-1 -right-1 flex h-3 w-3">
+                            <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-teal-400 opacity-75"></span>
+                            <span class="relative inline-flex rounded-full h-3 w-3 bg-teal-500 border-2 border-[#080C10]"></span>
+                        </span>
+                    </div>
+                    <div class="flex flex-col gap-1 w-full">
+                        <div class="glass-card rounded-2xl rounded-tl-sm p-4 text-sm text-gray-200 leading-relaxed shadow-lg">
+                            I've processed your request for "\${text}". Here is the detailed summary you requested. Let me know if you need anything else!
+                        </div>
+                        <div class="flex items-center gap-2 pl-2 mt-1">
+                            <iconify-icon icon="lucide:volume-2" class="text-xs text-teal-400 animate-pulse"></iconify-icon>
+                            <span class="text-[10px] font-bold text-teal-400 uppercase tracking-widest animate-pulse">Speaking</span>
+                            <div class="w-1 h-1 rounded-full bg-gray-600 mx-1"></div>
+                            <button class="text-[10px] font-bold text-gray-400 uppercase tracking-widest cursor-pointer hover:text-white transition-colors flex items-center gap-1"><iconify-icon icon="lucide:type"></iconify-icon> Text Mode</button>
+                        </div>
+                    </div>
+                \`;
+                
+                chatContainer.insertBefore(aiMsg, typingIndicator);
+                
+                setTimeout(() => {
+                    aiMsg.classList.remove('opacity-0', 'translate-y-4');
+                    scrollToBottom();
+                }, 10);
+
+            }, 1500);
+        }
+
+        // Initial scroll
+        scrollToBottom();
+    </script>
+</body>
+</html>

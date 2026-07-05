@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin - Employee Directory</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://code.iconify.design/iconify-icon/1.0.7/iconify-icon.min.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <script src="navigation.js"></script>
+    <style>
+        @import url('https://fonts.cdnfonts.com/css/satoshi');
+        body { font-family: 'Plus Jakarta Sans', 'Satoshi', sans-serif; background-color: #080C10; color: #FFFFFF; }
+        .glass-card { background: rgba(255, 255, 255, 0.03); border: 1px solid rgba(255, 255, 255, 0.08); backdrop-filter: blur(12px); }
+        .teal-accent { color: #14B8A6; }
+        .status-dot { box-shadow: 0 0 8px currentColor; }
+        ::-webkit-scrollbar { display: none; }
+    </style>
+    <script src="theme.js"></script>
+</head>
+<body class="w-full h-screen flex flex-col bg-[#080C10] overflow-hidden">
+    
+    <!-- Admin Header -->
+    <header class="shrink-0 pt-14 px-5 pb-4 flex items-center justify-between z-40 bg-[#080C10]">
+        <div class="flex items-center gap-4">
+            <button onclick="safeBack('admin-dashboard.html')" class="w-10 h-10 flex items-center justify-center rounded-full glass-card active:scale-95 transition-all">
+                <iconify-icon icon="lucide:arrow-left" class="text-xl text-white"></iconify-icon>
+            </button>
+            <h1 class="text-lg font-bold text-white tracking-tight">Employee Directory</h1>
+        </div>
+        <div class="flex items-center gap-2">
+            <button class="w-10 h-10 flex items-center justify-center rounded-full glass-card active:scale-90 transition-transform">
+                <iconify-icon icon="lucide:search" class="text-lg"></iconify-icon>
+            </button>
+            <button class="w-10 h-10 flex items-center justify-center rounded-full glass-card active:scale-90 transition-transform">
+                <iconify-icon icon="lucide:filter" class="text-lg"></iconify-icon>
+            </button>
+        </div>
+    </header>
+
+    <!-- Main Workspace -->
+    <main class="flex-1 overflow-y-auto px-5 space-y-4 pt-2 pb-8">
+        
+        <!-- Metrics -->
+        <div class="grid grid-cols-2 gap-3 mb-2">
+            <div class="glass-card rounded-2xl p-4">
+                <p class="text-[10px] font-bold text-gray-500 uppercase tracking-widest mb-1">Total RMs</p>
+                <p class="text-xl font-black text-white">342</p>
+            </div>
+            <div class="glass-card rounded-2xl p-4">
+                <p class="text-[10px] font-bold text-gray-500 uppercase tracking-widest mb-1">Branch Mgrs</p>
+                <p class="text-xl font-black text-white">48</p>
+            </div>
+        </div>
+
+        <button class="w-full h-12 rounded-xl bg-teal-500/10 border border-teal-500/20 text-teal-400 text-sm font-bold flex items-center justify-center gap-2 active:scale-95 transition-all">
+            <iconify-icon icon="lucide:user-plus"></iconify-icon> Add New Employee
+        </button>
+
+        <!-- Filters -->
+        <div class="flex gap-2 overflow-x-auto pb-2 pt-2 scrollbar-hide border-b border-white/5">
+            <button class="px-4 py-2 rounded-xl bg-teal-500 text-white text-xs font-bold shrink-0">All Staff</button>
+            <button class="px-4 py-2 rounded-xl glass-card text-gray-400 text-xs font-bold shrink-0 hover:bg-white/5 transition-all">Relationship Mgrs</button>
+            <button class="px-4 py-2 rounded-xl glass-card text-gray-400 text-xs font-bold shrink-0 hover:bg-white/5 transition-all">Branch Mgrs</button>
+            <button class="px-4 py-2 rounded-xl glass-card text-gray-400 text-xs font-bold shrink-0 hover:bg-white/5 transition-all">Support</button>
+        </div>
+
+        <!-- Employee List -->
+        <div class="space-y-3">
+            
+            <div class="glass-card rounded-2xl p-4 relative overflow-hidden">
+                <div class="flex justify-between items-start mb-4">
+                    <div class="flex items-center gap-3">
+                        <img src="https://api.dicebear.com/7.x/avataaars/svg?seed=RahulMehta&backgroundColor=b6e3f4" class="w-10 h-10 rounded-xl border border-teal-500/30">
+                        <div>
+                            <h3 class="text-sm font-bold text-white flex items-center gap-2">Rahul Mehta <iconify-icon icon="lucide:shield-check" class="text-teal-400 text-xs"></iconify-icon></h3>
+                            <p class="text-[10px] text-teal-400 mt-0.5 uppercase tracking-widest font-bold">Premium RM</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="grid grid-cols-2 gap-2 mb-4">
+                    <div>
+                        <p class="text-[9px] font-bold text-gray-500 uppercase tracking-widest mb-1">Portfolio</p>
+                        <p class="text-xs font-bold text-white">142 Clients</p>
+                    </div>
+                    <div>
+                        <p class="text-[9px] font-bold text-gray-500 uppercase tracking-widest mb-1">Satisfaction</p>
+                        <p class="text-xs font-bold text-green-400">4.9/5.0</p>
+                    </div>
+                </div>
+                <div class="flex gap-2 border-t border-white/5 pt-3">
+                    <button class="flex-1 h-9 rounded-xl bg-white/5 text-white text-xs font-bold active:scale-95 transition-all border border-white/5 hover:bg-white/10">Manage Roles</button>
+                    <button class="flex-1 h-9 rounded-xl bg-white/5 text-white text-xs font-bold active:scale-95 transition-all border border-white/5 hover:bg-white/10">View Audits</button>
+                </div>
+            </div>
+
+            <div class="glass-card rounded-2xl p-4 relative overflow-hidden">
+                <div class="flex justify-between items-start mb-4">
+                    <div class="flex items-center gap-3">
+                        <img src="https://api.dicebear.com/7.x/avataaars/svg?seed=PriyaSharma&backgroundColor=c0aede" class="w-10 h-10 rounded-xl border border-purple-500/30">
+                        <div>
+                            <h3 class="text-sm font-bold text-white">Priya Sharma</h3>
+                            <p class="text-[10px] text-purple-400 mt-0.5 uppercase tracking-widest font-bold">Branch Manager</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="grid grid-cols-2 gap-2 mb-4">
+                    <div>
+                        <p class="text-[9px] font-bold text-gray-500 uppercase tracking-widest mb-1">Location</p>
+                        <p class="text-xs font-bold text-white">Mumbai Central</p>
+                    </div>
+                    <div>
+                        <p class="text-[9px] font-bold text-gray-500 uppercase tracking-widest mb-1">Staff Under</p>
+                        <p class="text-xs font-bold text-white">24</p>
+                    </div>
+                </div>
+                <div class="flex gap-2 border-t border-white/5 pt-3">
+                    <button class="flex-1 h-9 rounded-xl bg-white/5 text-white text-xs font-bold active:scale-95 transition-all border border-white/5 hover:bg-white/10">Manage Roles</button>
+                    <button class="flex-1 h-9 rounded-xl bg-white/5 text-white text-xs font-bold active:scale-95 transition-all border border-white/5 hover:bg-white/10">View Audits</button>
+                </div>
+            </div>
+
+        </div>
+
+    </main>
+
+    <!-- Real-time Status Bar (Admin Footer) -->
+    <footer class="shrink-0 pb-[34px] px-5 pt-3 bg-[#080C10]/95 backdrop-blur-xl border-t border-white/5 z-50">
+        <div class="flex items-center justify-between">
+            <div class="flex items-center gap-4">
+                <div class="flex items-center gap-1.5">
+                    <div class="w-1.5 h-1.5 rounded-full bg-green-500 status-dot text-green-500"></div>
+                    <span class="text-[9px] font-black text-gray-500 uppercase tracking-tighter">API</span>
+                </div>
+                <div class="flex items-center gap-1.5">
+                    <div class="w-1.5 h-1.5 rounded-full bg-green-500 status-dot text-green-500"></div>
+                    <span class="text-[9px] font-black text-gray-500 uppercase tracking-tighter">DB</span>
+                </div>
+                <div class="flex items-center gap-1.5">
+                    <div class="w-1.5 h-1.5 rounded-full bg-green-500 status-dot text-green-500"></div>
+                    <span class="text-[9px] font-black text-gray-500 uppercase tracking-tighter">Cache</span>
+                </div>
+            </div>
+            <div class="flex items-center gap-1.5">
+                <iconify-icon icon="lucide:globe" class="text-[10px] text-teal-400"></iconify-icon>
+                <span class="text-[9px] font-black text-white uppercase tracking-tighter">Global Active</span>
+            </div>
+        </div>
+    </footer>
+
+</body>
+</html>
